@@ -1,0 +1,41 @@
+# Publica la web en GitHub Pages con cada cambio (desde /admin o desde GitHub Desktop)
+# En el repositorio: Settings > Pages > Source: GitHub Actions
+name: Publicar la web
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# si llegan varios cambios seguidos, se termina el que está en marcha y después se publica el último
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+
+      # las secciones son parte de la misma página (js/main.js, 5.2): una copia de index.html por cada url.
+      # 404.html: cualquier otra dirección abre la home
+      - name: Urls de las secciones
+        run: |
+          for seccion in about work contact play 404; do cp index.html "$seccion.html"; done
+          rm -rf _headers _redirects admin/optimizar.*
+
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: .
+      - id: pages
+        uses: actions/deploy-pages@v5

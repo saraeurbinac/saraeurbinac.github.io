@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8">
+        <meta name="keywords" content="Sara Urbina, diseño gráfico, graphic designer, portfolio, dirección de arte, identidad, editorial, Caracas, Venezuela">
+        <meta name="description" content="Sara Urbina, diseñadora gráfica de Caracas, Venezuela. Portfolio de dirección de arte, identidad, editorial y fotografía.">
+        <meta name="author" content="Sara Urbina">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <title>Sara Urbina — Graphic designer</title>
+
+        <!-- cada sección tiene su url (/about, /work...): así los archivos se buscan siempre desde la raíz -->
+        <base href="/">
+
+        <!-- favicon -->
+        <link rel="icon" type="image/png" href="img/favicon/favicon-96x96.png" sizes="96x96" />
+        <link rel="icon" type="image/svg+xml" href="img/favicon/favicon.svg" />
+        <link rel="shortcut icon" href="img/favicon/favicon.ico" />
+        <link rel="apple-touch-icon" sizes="180x180" href="img/favicon/apple-touch-icon.png" />
+        <meta name="apple-mobile-web-app-title" content="Sara Urbina" />
+        <link rel="manifest" href="img/favicon/site.webmanifest" />
+
+        <!-- fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+
+        <!-- CSS -->
+        <link href="css/init.css" rel="stylesheet" type="text/css">
+        <link href="css/main.css" rel="stylesheet" type="text/css">
+        <link href="css/boxes.css" rel="stylesheet" type="text/css">
+        <link href="css/units.css" rel="stylesheet" type="text/css">
+
+        <!-- JS -->
+        <script type="importmap">
+            { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }
+        </script>
+        <script src="js/main.js" type="module"></script>
+    </head>
+    <body>
+
+        <!--
+            - Estructura general:
+                1. Main
+                2. Footer
+            ---------------------
+            - unit-halftone: el texto es HTML real (se cambia aquí, en el h1).
+              El canvas de three.js lo dibuja como semitono CMYK.
+            - Atributos (opcionales). Los px son px de un lienzo de 3000px, como en Photoshop:
+                data-halftone-blur              desenfoque mín,máx (field blur)
+                data-halftone-blur-s            desenfoque mín,máx en móvil (size-s)
+                data-halftone-field             tamaño de las zonas del field blur
+                data-halftone-seed              variación del field blur
+                data-halftone-dot               radio máximo del punto ("max radius")
+                data-halftone-dot-s             radio máximo del punto en móvil (size-s)
+                data-halftone-base              ángulo base de los 4 canales
+                data-halftone-density           carga de tinta C,M,Y,K (0-1)
+                data-halftone-intro             duración de la entrada en segundos (0 = sin entrada)
+                data-halftone-intro-random      0 = barrido izquierda-derecha, 1 = al azar
+                data-halftone-intro-grow        parte de la entrada que tarda cada punto en crecer (0-1)
+                data-halftone-auto              velocidad del cursor automático (0 = apagado)
+                data-halftone-radius            radio de influencia del ratón
+                data-halftone-radius-s          radio de influencia (del dedo) en móvil (size-s)
+                data-halftone-softness          suavidad del borde del radio (0-1)
+                data-halftone-angles            ángulos C,M,Y,K dentro del radio
+        -->
+
+        <main class="main">
+
+            <header class="header">
+                <div class="col-main center">
+                    <div class="row f-row j-b a-s p-h">
+                        <!-- unit loader: contador 0-100% y, al terminar, las líneas de abajo (una detrás de otra con data-view-delay) -->
+                        <div class="unit-loader">
+                            <div class="txt-h3" data-view="box" data-view-manual data-loader-count>
+                                <p data-loader-number>0%</p>
+                            </div>
+                            <!-- header-logo: lleva a la home (cierra todos los popups). header-name: sale en una sección (con un popup abierto): en escritorio solo en Work y Play, en size-s en todas (HEADER_NAME_POPUPS en main.js).
+                                 header-rotate: sus líneas van rotando con el efecto de data-view="box" (cada 5s; al pasar el ratón por el logo, cambia a la otra) -->
+                            <a href="/" class="header-logo">
+                                <div class="header-name" data-view="box" data-view-manual>
+                                    <h1>Sara Urbina</h1>
+                                </div>
+                                <div class="txt-h3" data-view="box" data-view-manual data-loader-next>
+                                    <p>Graphic designer</p>
+                                </div>
+                                <div class="txt-h3 header-rotate" data-view="box" data-view-manual data-view-delay="0.2" data-loader-next>
+                                    <p class="is-current">From Caracas, Venezuela</p>
+                                    <p>Based in Madrid, Spain</p>
+                                </div>
+                            </a>
+                        </div>
+                        <!-- header inks: en size-s las 4 tintas forman el botón de menú y se despliegan en columna -->
+                        <div class="header-inks txt-h3">
+                            <button type="button" class="header-inks-toggle" aria-label="Menú" aria-expanded="false"></button>
+                            <a href="/about" class="ink ink-c" data-popup="about"><span class="txt">About</span></a>
+                            <a href="/work" class="ink ink-m" data-popup="work"><span class="txt">Work</span></a>
+                            <a href="/contact" class="ink ink-y" data-popup="contact"><span class="txt">Contact</span></a>
+                            <a href="/play" class="ink ink-k" data-popup="play"><span class="txt">Play</span></a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- box halftone -->
+            <section class="box box-halftone">
+                <!-- unit halftone -->
+                <div class="unit-halftone"
+                     data-halftone
+                     data-halftone-blur="0,11"
+                     data-halftone-blur-s="0,22"
+                     data-halftone-field="290"
+                     data-halftone-seed="5"
+                     data-halftone-dot="12"
+                     data-halftone-dot-s="18"
+                     data-halftone-base="45"
+                     data-halftone-density="0.75,0.68,0.67,0.9"
+                     data-halftone-intro="4"
+                     data-halftone-intro-random="0.75"
+                     data-halftone-intro-grow="0.35"
+                     data-halftone-auto="1"
+                     data-halftone-radius="360"
+                     data-halftone-radius-s="950"
+                     data-halftone-softness="1"
+                     data-halftone-angles="75,45,15,0">
+                    <!--
+                        El h1 puede ser:
+                          - texto:  <h1 class="unit-halftone-txt">Sara<br>Urbina</h1>
+                          - svg en línea (ocupa el 50% del contenedor). Pega aquí tu svg con el texto
+                            convertido a contornos. Se usa su silueta (no sus colores).
+                            Pon role="img" y aria-label con el texto para SEO y accesibilidad.
+                          - o un archivo: <img src="img/logo.svg" alt="Sara Urbina">
+                    -->
+                    <h1 class="unit-halftone-txt">
+                        <svg viewBox="0 0 604 340" role="img" aria-label="Sara Urbina">
+                            <path d="M542.867 339.497C535.53 339.497 528.922 338.191 523.042 335.578C517.213 332.914 512.589 328.995 509.172 323.818C505.805 318.642 504.122 312.26 504.122 304.672C504.122 298.139 505.328 292.737 507.74 288.465C510.152 284.194 513.444 280.777 517.615 278.214C521.786 275.651 526.484 273.716 531.711 272.409C536.987 271.053 542.44 270.073 548.068 269.47C554.852 268.766 560.355 268.138 564.576 267.585C568.798 266.982 571.863 266.077 573.773 264.871C575.732 263.615 576.712 261.68 576.712 259.067V258.615C576.712 252.936 575.029 248.539 571.662 245.423C568.295 242.308 563.446 240.75 557.114 240.75C550.43 240.75 545.128 242.207 541.208 245.122C537.339 248.037 534.726 251.479 533.369 255.449L507.891 251.831C509.901 244.795 513.217 238.916 517.841 234.192C522.464 229.418 528.118 225.85 534.801 223.488C541.485 221.076 548.872 219.87 556.963 219.87C562.541 219.87 568.094 220.523 573.622 221.83C579.15 223.136 584.2 225.297 588.773 228.312C593.346 231.277 597.015 235.322 599.779 240.448C602.593 245.574 604 251.981 604 259.67V337.161H577.768V321.256H576.863C575.205 324.472 572.868 327.487 569.853 330.301C566.888 333.065 563.144 335.301 558.621 337.01C554.149 338.668 548.897 339.497 542.867 339.497ZM549.953 319.446C555.43 319.446 560.179 318.366 564.199 316.205C568.22 313.994 571.31 311.079 573.471 307.461C575.682 303.843 576.788 299.898 576.788 295.626V281.983C575.933 282.686 574.476 283.339 572.416 283.942C570.406 284.546 568.144 285.073 565.632 285.525C563.119 285.978 560.631 286.38 558.169 286.732C555.707 287.083 553.571 287.385 551.762 287.636C547.691 288.189 544.048 289.093 540.832 290.35C537.615 291.606 535.078 293.365 533.218 295.626C531.359 297.838 530.429 300.702 530.429 304.22C530.429 309.245 532.263 313.039 535.932 315.602C539.6 318.165 544.274 319.446 549.953 319.446Z" fill="black"/>
+                            <path d="M418.098 269.319V337.161H390.811V221.377H416.892V241.051H418.249C420.912 234.569 425.159 229.418 430.988 225.598C436.868 221.779 444.129 219.87 452.773 219.87C460.763 219.87 467.723 221.578 473.653 224.995C479.633 228.413 484.256 233.363 487.523 239.845C490.84 246.328 492.473 254.193 492.423 263.439V337.161H465.135V267.66C465.135 259.921 463.125 253.866 459.105 249.494C455.135 245.122 449.632 242.936 442.597 242.936C437.822 242.936 433.576 243.991 429.857 246.102C426.189 248.162 423.299 251.152 421.189 255.072C419.128 258.992 418.098 263.741 418.098 269.319Z" fill="black"/>
+                            <path d="M346.076 337.161V221.377H373.363V337.161H346.076ZM359.795 204.944C355.473 204.944 351.755 203.512 348.639 200.648C345.523 197.733 343.965 194.24 343.965 190.17C343.965 186.049 345.523 182.557 348.639 179.692C351.755 176.777 355.473 175.32 359.795 175.32C364.167 175.32 367.886 176.777 370.951 179.692C374.067 182.557 375.625 186.049 375.625 190.17C375.625 194.24 374.067 197.733 370.951 200.648C367.886 203.512 364.167 204.944 359.795 204.944Z" fill="black"/>
+                            <path d="M224.191 337.161V182.783H251.478V240.524H252.609C254.016 237.709 256.001 234.719 258.564 231.553C261.127 228.337 264.595 225.598 268.967 223.337C273.339 221.025 278.917 219.87 285.701 219.87C294.646 219.87 302.712 222.156 309.898 226.729C317.134 231.252 322.863 237.961 327.084 246.856C331.356 255.7 333.492 266.555 333.492 279.42C333.492 292.134 331.406 302.938 327.235 311.833C323.064 320.728 317.386 327.512 310.199 332.186C303.013 336.859 294.872 339.196 285.776 339.196C279.143 339.196 273.64 338.09 269.268 335.879C264.896 333.668 261.378 331.005 258.715 327.889C256.102 324.723 254.066 321.733 252.609 318.919H251.026V337.161H224.191ZM250.951 279.269C250.951 286.757 252.006 293.315 254.117 298.943C256.278 304.571 259.368 308.969 263.388 312.135C267.459 315.25 272.384 316.808 278.163 316.808C284.193 316.808 289.244 315.2 293.314 311.984C297.385 308.717 300.45 304.27 302.511 298.642C304.621 292.963 305.677 286.505 305.677 279.269C305.677 272.083 304.646 265.701 302.586 260.122C300.526 254.544 297.46 250.172 293.39 247.006C289.319 243.84 284.244 242.257 278.163 242.257C272.334 242.257 267.384 243.79 263.313 246.856C259.243 249.921 256.152 254.218 254.041 259.746C251.981 265.273 250.951 271.781 250.951 279.269Z" fill="black"/>
+                            <path d="M149.437 337.161V221.377H175.895V240.674H177.101C179.212 233.991 182.83 228.84 187.956 225.222C193.132 221.553 199.036 219.719 205.67 219.719C207.178 219.719 208.861 219.794 210.72 219.945C212.63 220.045 214.213 220.221 215.469 220.473V245.574C214.313 245.172 212.479 244.82 209.967 244.519C207.504 244.167 205.117 243.991 202.805 243.991C197.83 243.991 193.358 245.072 189.388 247.232C185.468 249.343 182.378 252.283 180.116 256.052C177.855 259.821 176.724 264.168 176.724 269.093V337.161H149.437Z" fill="black"/>
+                            <path d="M102.894 182.783H130.859V283.641C130.859 294.697 128.246 304.421 123.02 312.813C117.844 321.205 110.557 327.763 101.16 332.487C91.7624 337.161 80.7821 339.497 68.2188 339.497C55.6052 339.497 44.5998 337.161 35.2024 332.487C25.8051 327.763 18.5183 321.205 13.3423 312.813C8.16617 304.421 5.57812 294.697 5.57812 283.641V182.783H33.5441V281.304C33.5441 287.737 34.9512 293.465 37.7653 298.491C40.6298 303.516 44.65 307.461 49.8261 310.325C55.0022 313.14 61.1331 314.547 68.2188 314.547C75.3045 314.547 81.4354 313.14 86.6115 310.325C91.8378 307.461 95.8581 303.516 98.6723 298.491C101.486 293.465 102.894 287.737 102.894 281.304V182.783Z" fill="black"/>
+                            <path d="M347.678 158.825C340.341 158.825 333.733 157.519 327.853 154.906C322.024 152.242 317.401 148.322 313.984 143.146C310.617 137.97 308.933 131.588 308.933 124C308.933 117.467 310.139 112.065 312.551 107.793C314.964 103.522 318.255 100.104 322.426 97.5416C326.597 94.9786 331.296 93.0439 336.522 91.7373C341.799 90.3805 347.251 89.4005 352.88 88.7975C359.664 88.0939 365.166 87.4658 369.388 86.913C373.609 86.31 376.674 85.4054 378.584 84.1993C380.544 82.943 381.524 81.0082 381.524 78.3951V77.9428C381.524 72.2642 379.84 67.867 376.473 64.7513C373.106 61.6356 368.257 60.0778 361.925 60.0778C355.241 60.0778 349.94 61.5351 346.02 64.4498C342.151 67.3645 339.537 70.8068 338.18 74.7768L312.702 71.1586C314.712 64.1231 318.029 58.2435 322.652 53.5197C327.276 48.7456 332.929 45.1777 339.613 42.8158C346.296 40.4036 353.684 39.1975 361.774 39.1975C367.353 39.1975 372.905 39.8508 378.433 41.1574C383.961 42.464 389.012 44.6249 393.585 47.6401C398.158 50.605 401.826 54.6504 404.59 59.7762C407.404 64.9021 408.811 71.3094 408.811 78.9981V156.489H382.579V140.583H381.675C380.016 143.8 377.68 146.815 374.664 149.629C371.699 152.393 367.956 154.629 363.433 156.338C358.96 157.996 353.709 158.825 347.678 158.825ZM354.764 138.774C360.242 138.774 364.991 137.694 369.011 135.533C373.031 133.322 376.122 130.407 378.283 126.789C380.494 123.171 381.599 119.226 381.599 114.954V101.311C380.745 102.014 379.288 102.667 377.227 103.27C375.217 103.873 372.956 104.401 370.443 104.853C367.93 105.306 365.443 105.708 362.98 106.059C360.518 106.411 358.382 106.713 356.573 106.964C352.503 107.517 348.859 108.421 345.643 109.678C342.427 110.934 339.889 112.693 338.03 114.954C336.17 117.165 335.241 120.03 335.241 123.548C335.241 128.573 337.075 132.367 340.743 134.93C344.412 137.493 349.085 138.774 354.764 138.774Z" fill="black"/>
+                            <path d="M242.885 156.489V40.7051H269.344V60.0024H270.55C272.66 53.3187 276.279 48.1678 281.404 44.5495C286.58 40.881 292.485 39.0468 299.119 39.0468C300.626 39.0468 302.31 39.1222 304.169 39.2729C306.079 39.3734 307.662 39.5493 308.918 39.8006V64.9021C307.762 64.5001 305.928 64.1483 303.415 63.8468C300.953 63.495 298.566 63.3191 296.254 63.3191C291.279 63.3191 286.807 64.3996 282.837 66.5604C278.917 68.6711 275.826 71.6109 273.565 75.3799C271.303 79.1489 270.173 83.4958 270.173 88.4206V156.489H242.885Z" fill="black"/>
+                            <path d="M164.927 158.825C157.59 158.825 150.982 157.519 145.102 154.906C139.273 152.242 134.649 148.322 131.232 143.146C127.865 137.97 126.182 131.588 126.182 124C126.182 117.467 127.388 112.065 129.8 107.793C132.212 103.522 135.504 100.104 139.675 97.5416C143.846 94.9786 148.544 93.0439 153.771 91.7373C159.047 90.3805 164.5 89.4005 170.128 88.7975C176.912 88.0939 182.415 87.4658 186.636 86.913C190.858 86.31 193.923 85.4054 195.833 84.1993C197.793 82.943 198.772 81.0082 198.772 78.3951V77.9428C198.772 72.2642 197.089 67.867 193.722 64.7513C190.355 61.6356 185.506 60.0778 179.174 60.0778C172.49 60.0778 167.188 61.5351 163.269 64.4498C159.399 67.3645 156.786 70.8068 155.429 74.7768L129.951 71.1586C131.961 64.1231 135.277 58.2435 139.901 53.5197C144.524 48.7456 150.178 45.1777 156.861 42.8158C163.545 40.4036 170.932 39.1975 179.023 39.1975C184.601 39.1975 190.154 39.8508 195.682 41.1574C201.21 42.464 206.26 44.6249 210.833 47.6401C215.406 50.605 219.075 54.6504 221.839 59.7762C224.653 64.9021 226.06 71.3094 226.06 78.9981V156.489H199.828V140.583H198.923C197.265 143.8 194.928 146.815 191.913 149.629C188.948 152.393 185.204 154.629 180.681 156.338C176.209 157.996 170.957 158.825 164.927 158.825ZM172.013 138.774C177.49 138.774 182.239 137.694 186.259 135.533C190.28 133.322 193.37 130.407 195.531 126.789C197.742 123.171 198.848 119.226 198.848 114.954V101.311C197.994 102.014 196.536 102.667 194.476 103.27C192.466 103.873 190.204 104.401 187.692 104.853C185.179 105.306 182.691 105.708 180.229 106.059C177.767 106.411 175.631 106.713 173.822 106.964C169.751 107.517 166.108 108.421 162.892 109.678C159.675 110.934 157.138 112.693 155.278 114.954C153.419 117.165 152.489 120.03 152.489 123.548C152.489 128.573 154.323 132.367 157.992 134.93C161.66 137.493 166.334 138.774 172.013 138.774Z" fill="black"/>
+                            <path d="M89.4759 44.5495C88.7724 37.9663 85.8074 32.8405 80.5811 29.172C75.405 25.5035 68.6711 23.6693 60.3793 23.6693C54.5499 23.6693 49.5497 24.5487 45.3787 26.3076C41.2077 28.0664 38.0166 30.4535 35.8054 33.4687C33.5943 36.4839 32.4636 39.9262 32.4133 43.7957C32.4133 47.0119 33.142 49.801 34.5994 52.1629C36.107 54.5248 38.1422 56.5349 40.7051 58.1933C43.268 59.8014 46.1074 61.1582 49.2231 62.2638C52.3388 63.3693 55.4796 64.299 58.6455 65.0528L73.1185 68.6711C78.9479 70.0279 84.5511 71.8621 89.9282 74.1738C95.3555 76.4855 100.205 79.4001 104.477 82.9179C108.798 86.4356 112.215 90.682 114.728 95.6571C117.241 100.632 118.497 106.462 118.497 113.145C118.497 122.191 116.186 130.156 111.562 137.041C106.939 143.875 100.255 149.227 91.5112 153.097C82.8174 156.916 72.2893 158.825 59.927 158.825C47.9165 158.825 37.4889 156.966 28.6444 153.247C19.85 149.529 12.9653 144.101 7.99027 136.965C3.06545 129.829 0.402026 121.135 0 110.884H27.5137C27.9157 116.261 29.574 120.733 32.4887 124.301C35.4034 127.869 39.1975 130.533 43.8711 132.292C48.5949 134.051 53.8715 134.93 59.7009 134.93C65.7815 134.93 71.1083 134.025 75.6814 132.216C80.3047 130.357 83.9229 127.794 86.5361 124.528C89.1493 121.211 90.481 117.341 90.5312 112.919C90.481 108.899 89.3 105.582 86.9884 102.969C84.6767 100.305 81.4354 98.0943 77.2644 96.3355C73.1436 94.5264 68.3193 92.9183 62.7914 91.5112L45.2279 86.9884C32.5139 83.7219 22.4632 78.772 15.076 72.1385C7.739 65.4549 4.07051 56.5852 4.07051 45.5294C4.07051 36.4336 6.53292 28.4685 11.4577 21.634C16.4328 14.7996 23.1919 9.49787 31.7349 5.72887C40.278 1.90962 49.9517 0 60.7562 0C71.7114 0 81.3098 1.90962 89.5513 5.72887C97.8431 9.49787 104.351 14.7493 109.075 21.4833C113.798 28.1669 116.236 35.8557 116.387 44.5495H89.4759Z" fill="black"/>
+                        </svg>
+                    </h1>
+                </div>
+            </section>
+
+            <!-- box text (about): se abre con el enlace "About" del header (mismo data-popup)
+                 data-view="window": la media se abre como una ventana
+                 data-view-lines: el texto entra línea a línea (data-view="box") -->
+            <section class="box-text" data-popup="about">
+                <div class="col-main center">
+                    <div class="f-row a-s j-e">
+                        <div class="box-text-in col6-12 col12-12-s p-h">
+                            <div class="row f-row j-e">
+                                <div class="col4-6 col12-12-s f-col a-e a-s-s g-10">
+                                    <div class="unit-txt" data-view-lines data-view-manual data-content="about-text">
+                                        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Incidunt veritatis cumque quaerat iste sit, mollitia recusandae illum sequi dignissimos, laudantium exercitationem suscipit error quisquam voluptas distinctio tempora necessitatibus itaque eveniet.</p>
+                                        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Dicta similique consequuntur placeat. Repudiandae, distinctio quas? Nulla perferendis adipisci quos ullam asperiores at, tempore totam maxime quae nisi nam quo voluptate.</p>
+                                    </div>
+                                    <div class="f-col a-e col3-4 col4-4-s">
+                                        <!-- <div class="unit-media" data-view="window" data-view-manual>
+                                            <video data-src="video/about-me.mov" playsinline autoplay muted loop></video>
+                                        </div> -->
+                                        <div class="unit-media" data-view="window" data-view-manual>
+                                            <img src="img/about-me.jpg" alt="Sara Urbina" data-content="about-photo">
+                                        </div>
+                                        <div class="unit-txt p-t-3" data-view-lines data-view-manual>
+                                            <p>I love live music btw</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- box text (contact): como la de about, con el texto en txt-h3; se abre con el enlace "Contact" del header
+                 Texto, correo y vídeo salen de content.json (se editan en /admin); lo de aquí es lo que se ve si faltan.
+                 data-src: el vídeo se descarga la primera vez que se abre -->
+            <section class="box-text box-contact" data-popup="contact">
+                <div class="col-main center">
+                    <div class="f-row a-s j-e">
+                        <div class="box-text-in col6-12 col12-12-s p-h">
+                            <div class="row f-row j-e">
+                                <div class="col4-6 col5-6-m col12-12-s f-col a-e a-s-s g-10">
+                                    <div class="box-text-contact txt-h3 col3-4 col4-4-m f-row a-b j-b f-w g-4" data-view-lines data-view-manual>
+                                        <p>Say hi :)</p>
+                                        <div class="f-col a-e">
+                                            <p><a href="mailto:saraeurbinac@gmail.com">Email me</a></p>
+                                            <p><a href="#">DM me</a></p>
+                                        </div>
+                                    </div>
+                                    <div class="box-contact-media f-col a-e col3-4 col4-4-m">
+                                        <div class="unit-media" data-view="window" data-view-manual>
+                                            <video data-src="video/parkour.mp4" playsinline autoplay muted loop data-content="contact-video"></video>
+                                        </div>
+                                        <div class="unit-txt p-t-3 row" data-view-lines data-view-manual>
+                                            <p>Michael Scott is me</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- box works: se abre con el enlace "Work" del header (mismo data-popup)
+                 Los proyectos están en content.json (se editan en /admin): el JS crea el slider y la vista de proyecto.
+                 unit-marquee: slider infinito (ver js/marquee.js); se para al pasar el ratón.
+                 Al clicar una imagen se abre su proyecto (works-project): el slider hace fundido y entran
+                 la info y las imágenes del proyecto en masonry. Se cierra con la X, Esc, la tinta Work, el logo
+                 (y en size-s con el botón del menú). Al cerrar, vuelve el slider. -->
+            <section class="box box-works" data-popup="work">
+                <!-- capa blanca con blur: detrás del slider y del proyecto -->
+                <div class="works-bg"></div>
+                <div class="col-main center">
+                    <div class="unit-marquee works-slider" data-marquee-direction="left" data-marquee-speed="4" data-marquee-stop="true" data-marquee-scroll="true" data-marquee-manual>
+                        <div class="unit-marquee-in" data-works-slider></div>
+                    </div>
+                </div>
+                <div class="works-project" data-view-own>
+                    <div class="works-scroll">
+                        <div class="col-main center">
+                            <div class="works-project-in f-row j-b">
+                                <div class="works-info col3-12 col5-12-m col12-12-s p-h" data-works-info></div>
+                                <div class="works-grid-wrap col8-12 col7-12-m col12-12-s p-h">
+                                    <div class="works-grid" data-works-grid></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- box play (data-popup="play"): espacio de juego. El "Bitmap" de Photoshop: texto -> blur -> trama.
+                 .play-txt: el texto es HTML editable (contenteditable, color transparente): se escribe directamente y el lienzo se dibuja en vivo.
+                 .play-panel: barra de controles abajo. data-play="ajuste" (inputs de número) · data-play-options="ajuste" (botones .cta-box con icono)
+                 Inputs con data-scrub: se arrastran como en Adobe. Botones con data-cursor-txt: su nombre sale junto al ratón (#cursor)
+                 .play-hint: avisos con la estética del cursor-txt; entran al abrir Play y se van al usarse lo que señalan
+                 .play-row: agrupa los controles en filas (solo en size-s; en escritorio van todos seguidos). En size-s los abre .play-controls-toggle sobre .play-backdrop
+                 js/play.js: PlayBitmap dibuja en .play-stage; createPlay conecta la barra. -->
+            <section class="box-play" data-popup="play">
+                <div class="play-stage" data-play-stage>
+                    <div class="play-txt-wrap">
+                        <div class="play-txt" contenteditable="plaintext-only" spellcheck="false" autocorrect="off" autocapitalize="off" aria-label="Text" role="textbox">type here!</div>
+                        <!-- aviso: "Type anything here", debajo del texto (se va al escribir) -->
+                        <p class="play-hint play-hint-txt" aria-hidden="true">Type anything here</p>
+                    </div>
+                </div>
+                <!-- capa con blur detrás de los controles (solo size-s, al abrirlos) -->
+                <div class="play-backdrop" data-play-controls></div>
+                <div class="play-panel" id="play-panel">
+                    <div class="play-row">
+                        <label class="play-group">
+                            <span class="play-label txt-h3">Font weight</span>
+                            <input type="number" class="play-input input-box" data-scrub data-play="weight" min="100" max="900" step="1" inputmode="numeric">
+                        </label>
+                    </div>
+                    <div class="play-row">
+                        <div class="play-group">
+                            <span class="play-label txt-h3">Blur type</span>
+                            <div class="play-options" data-play-options="blur">
+                                <button type="button" class="play-option cta-box icon icon-s icon-b-blur-uniform" data-value="uniform" aria-label="Uniform" data-cursor-txt="Uniform"></button>
+                                <button type="button" class="play-option cta-box icon icon-s icon-b-blur-irregular" data-value="irregular" aria-label="Irregular" data-cursor-txt="Irregular"></button>
+                            </div>
+                        </div>
+                        <label class="play-group">
+                            <span class="play-label txt-h3">Blur</span>
+                            <input type="number" class="play-input input-box" data-scrub data-play="amount" min="0" max="100" step="1" inputmode="numeric">
+                        </label>
+                    </div>
+                    <div class="play-row">
+                        <div class="play-group">
+                            <span class="play-label txt-h3">Shape</span>
+                            <div class="play-options" data-play-options="shape">
+                                <button type="button" class="play-option cta-box icon icon-s icon-b-shape-circle" data-value="circle" aria-label="Circle" data-cursor-txt="Circle"></button>
+                                <button type="button" class="play-option cta-box icon icon-s icon-b-shape-line" data-value="line" aria-label="Line" data-cursor-txt="Line"></button>
+                                <button type="button" class="play-option cta-box icon icon-s icon-b-shape-cross" data-value="cross" aria-label="Cross" data-cursor-txt="Cross"></button>
+                                <button type="button" class="play-option cta-box icon icon-s icon-b-shape-diamond" data-value="diamond" aria-label="Diamond" data-cursor-txt="Diamond"></button>
+                                <button type="button" class="play-option cta-box icon icon-s icon-b-shape-square" data-value="square" aria-label="Square" data-cursor-txt="Square"></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="play-row">
+                        <label class="play-group">
+                            <span class="play-label txt-h3">Angle</span>
+                            <input type="number" class="play-input input-box" data-scrub data-play="angle" min="0" max="180" step="1" inputmode="numeric">
+                        </label>
+                        <label class="play-group">
+                            <span class="play-label txt-h3">Frequency</span>
+                            <input type="number" class="play-input input-box" data-scrub data-play="frequency" min="4" max="60" step="1" inputmode="numeric">
+                        </label>
+                    </div>
+                </div>
+                <!-- aviso: "Control everything here", encima de la barra (en size-s, encima del botón Controls). Se va al usar los controles -->
+                <p class="play-hint play-hint-controls" aria-hidden="true">Control everything here</p>
+                <!-- size-s: abre y cierra los controles (Controls / Close) -->
+                <button type="button" class="play-controls-toggle txt-h3" data-play-controls aria-controls="play-panel" aria-expanded="false"><span class="txt" data-open="Close" data-closed="Controls">Controls</span></button>
+            </section>
+
+        </main>
+        <!-- cursor (de 1-EstructuraHTML): muestra el data-cursor-txt del elemento bajo el ratón (js/main.js, sección 4) -->
+        <div id="cursor"><div class="cursor-txt"></div></div>
+
+
+
+    </body>
+</html>

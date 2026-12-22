@@ -1,0 +1,206 @@
+/*
+	Autor:
+		Sara Urbina
+
+	Index:
+		1 -- Boxes
+			-- Halftone
+*/
+
+@charset "UTF-8";
+
+
+/* 1 -- Boxes */
+
+.box { padding: var(--h-header) 0 var(--unit-6);}
+
+/* -- Halftone */
+/* sin padding arriba: su alto no depende de --h-header (si cambia el header, p. ej. al salir .header-name,
+   el canvas no tiene que redimensionarse; el texto va abajo, así que no hace falta) */
+.box-halftone { position: fixed; top: 0; left: 0; z-index: 1; width: 100%; height: 100dvh; padding-top: 0;}
+
+.box-text { position: fixed; top: 0; left: 0; z-index: 2; width: 100%; height: 100dvh;}
+
+/* contenido que se abre con data-popup (main.js añade .active):
+   oculto hasta que se abre; al cerrar espera a que terminen las animaciones (1.3s) antes de ocultarse.
+   La sección deja pasar el ratón al halftone, salvo en el contenido. */
+.box-text { opacity: 0; pointer-events: none; transition: opacity .4s var(--bezier) .9s;}
+.box-text.active { opacity: 1; transition: opacity .8s var(--bezier);}
+/* si se cierra porque se abre otra sección, hace fundido enseguida para no cruzarse con ella */
+.popup-active .box-text:not(.active) { transition: opacity .8s var(--bezier);}
+@media (prefers-reduced-motion: reduce) {
+	.box-text:not(.active) { transition-delay: 0s;}
+}
+.box-text.active .box-text-in > * { pointer-events: auto;}
+.box-text .col-main,
+.box-text .col-main > .f-row { height: 100%;} 
+.box-text .box-text-in { padding-top: var(--h-header); padding-bottom: var(--unit-6); height: 100%; overflow: auto;}
+.box-text .unit-media video { aspect-ratio: 16/9;}
+/* contact: texto en txt-h3, a todo el ancho de la columna (como el de about) */
+.box-text-contact a { text-decoration: underline; text-decoration-thickness: 0.05em; text-underline-offset: 0.15em;}
+
+@container style(--size-s: true) {
+	.box-text { background-color: #f1f1f190; -webkit-backdrop-filter: blur(1rem); backdrop-filter: blur(1rem);}
+	/* el iPhone solo hace scroll si se puede tocar la caja que lo hace (aquí el halftone de detrás no se usa) */
+	.box-text.active,
+	.box-text.active .box-text-in { pointer-events: auto;}
+	/* al hacer scroll, el contenido se desvanece antes de llegar al header */
+	.box-text .box-text-in {
+		touch-action: pan-y pinch-zoom; overscroll-behavior: contain;
+		-webkit-mask-image: linear-gradient(transparent calc(var(--h-header) - var(--unit-6)), #000 var(--h-header));
+		mask-image: linear-gradient(transparent calc(var(--h-header) - var(--unit-6)), #000 var(--h-header));
+	}
+}
+/* -- Works (data-popup="work"): slider + proyecto. main.js (7) crea el contenido y pone las clases:
+	.active        el slider entra: cada imagen hace fundido, una detrás de otra según su posición en pantalla (--i)
+	.is-project    hay un proyecto abierto: las imágenes del slider hacen fundido,
+	               entra el proyecto (la capa blanca con blur, .works-bg, ya está desde que se abre el slider)
+*/
+.box-works { position: fixed; top: 0; left: 0; z-index: 3; width: 100%; height: 100dvh; padding: 0; overflow: hidden; visibility: hidden; pointer-events: none; transition: visibility 0s 1.8s;}
+.box-works.active { visibility: visible; transition-delay: 0s;}
+.box-works > .col-main { position: relative; display: flex; align-items: center; height: 100%;}
+
+/* slider: centrado en la vertical de la pantalla; cada item 60dvh de alto (ancho por col*-12) */
+.works-slider { height: auto; touch-action: pinch-zoom; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;}
+.works-item { display: block; height: 60dvh; transition: opacity .6s var(--bezier); transition-delay: calc(var(--i, 0) * .06s);}
+.works-item .unit-media { position: relative; display: block; opacity: 0; transition: opacity 1s var(--bezier); transition-delay: calc(var(--i, 0) * .15s);}
+.box-works.active .works-item { pointer-events: auto;}
+.box-works.active .works-item .unit-media { opacity: 1;}
+.box-works.is-project .works-item { opacity: 0; pointer-events: none;}
+
+/* proyecto */
+.works-project { position: absolute; top: 0; left: 0; width: 100%; height: 100%; visibility: hidden; transition: visibility 0s 1s;}
+.box-works.is-project .works-project { visibility: visible; pointer-events: auto; transition-delay: 0s;}
+.works-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: #f1f1f190; backdrop-filter: blur(1rem); opacity: 0; transition: opacity .8s var(--bezier);}
+.box-works.active .works-bg { opacity: 1;}
+.works-scroll { position: absolute; height: 100%; width: 100%;}
+.works-project-in { flex-direction: row-reverse; height: 100dvh;}
+
+/* info: en desktop se queda abajo (sticky) mientras bajan las imágenes */
+.works-info { display: flex; flex-direction: column; align-items: flex-start; gap: var(--unit-4); padding-top: var(--h-header);}
+.works-info-in { height: 100%;}
+.works-info-scroll { display: flex; flex-direction: column; overflow: auto;}
+.works-info-scroll::before { content: ''; flex-grow: 1;}
+.works-info-scroll .unit-txt:last-child { padding-bottom: var(--unit-6);}
+/* créditos (credits en content.json): una línea por dato, sin espacio entre ellas */
+.works-credits p { margin-bottom: 0;}
+.works-info .works-close { display: flex; align-items: center; gap: var(--unit-2); font-size: var(--txt-tag);}
+.works-info .works-close::before { content: ''; display: block; width: var(--unit-4); height: var(--unit-4); background-color: var(--c-grey); border-radius: 100%;}
+
+/* masonry: main.js coloca cada imagen (position absolute) en la columna más baja
+--cols: columnas · column-gap: separación (también la vertical) */
+.works-grid-wrap { height: 100%; overflow: auto; padding-top: var(--h-header); padding-bottom: var(--unit-6);}
+.works-grid { --cols: 2; position: relative; column-gap: var(--gutter);}
+.works-cell { position: absolute; opacity: 0; transition: opacity .6s var(--bezier); transition-delay: calc(var(--i, 0) * .08s);}
+.works-cell.is-in { opacity: 1;}
+.works-cell.is-out { opacity: 0; transition-delay: 0s; transition-duration: .6s;}
+
+@container style(--size-s: true) {
+	.works-project { overflow: auto;}
+	.works-project-in { flex-direction: column; gap: var(--unit-8);}
+	.works-grid { --cols: 1;}
+	.works-grid-wrap { height: auto; overflow: visible; padding-top: 0; padding-bottom: var(--unit-6);}
+	.works-info { padding-top: calc(var(--h-header) + var(--unit-6));}
+	.works-info .works-close {flex-direction: row-reverse; position: fixed; top: var(--h-header); right: calc(var(--padd) + var(--padd-main)); z-index: 5;}
+	.works-info-scroll .unit-txt { padding-bottom: 0;}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.works-item,
+	.works-item .unit-media,
+	.works-cell { transition-duration: 0s !important;}
+}
+
+/* -- Play (data-popup="play"): espacio de juego (js/play.js)
+	.active        se abre: el halftone de la home sale (su entrada al revés), luego entran el texto y la barra
+	.play-txt      texto editable: se escribe directamente sobre el lienzo (color transparente, solo se ve el cursor)
+	.play-panel    barra de controles abajo (botones .cta-box con icono, inputs .input-box, de main.css)
+	Para ajustar, cambia las variables de .box-play:
+		--play-font      tipografía del texto (y --play-weight, --play-size, --play-lh, --play-ls)
+		--play-selection color del fondo al seleccionar el texto
+		--play-gap       separación entre grupos de la barra
+		--play-bottom    distancia de la barra al borde de abajo
+*/
+.box-play {
+	--play-font: var(--font);
+	--play-weight: 700;
+	--play-size: 11vw;
+	--play-lh: .9em;
+	--play-ls: -0.04em;
+	--play-selection: color-mix(in srgb, var(--ink-c) 25%, transparent);
+	--play-gap: var(--unit-6);
+	--play-bottom: var(--unit-10);
+	position: fixed; top: 0; left: 0; z-index: 2; width: 100%; height: 100dvh;
+	visibility: hidden; pointer-events: none; transition: visibility 0s 1s;
+}
+.box-play.active { visibility: visible; pointer-events: auto; transition-delay: 0s;}
+
+/* lienzo y texto: entran cuando el halftone ya ha salido */
+.play-stage { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; padding: var(--h-header) calc(var(--padd-main) + var(--padd)); opacity: 0; transition: opacity .6s var(--bezier);}
+.box-play.active .play-stage { opacity: 1; transition: opacity 1s var(--bezier) 1.2s;}
+.play-canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: block; pointer-events: none;}
+.play-txt { position: relative; z-index: 1; min-width: .5em; max-width: 100%; font-family: var(--play-font); font-weight: var(--play-weight); font-size: var(--play-size); line-height: var(--play-lh); letter-spacing: var(--play-ls); text-align: center; white-space: pre-wrap; overflow-wrap: break-word; color: transparent; -webkit-text-fill-color: transparent; caret-color: var(--ink-k); outline: none; cursor: text; mix-blend-mode: multiply;}
+/* selección: el texto sigue transparente (si no, el navegador lo pinta) y el fondo se multiplica con la trama (el negro sigue negro) */
+.play-txt::selection { color: transparent; -webkit-text-fill-color: transparent; background-color: var(--play-selection);}
+
+/* barra de controles */
+.play-panel { position: absolute; bottom: var(--play-bottom); left: 0; z-index: 2; width: 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--unit-3) var(--play-gap); padding: 0 calc(var(--padd-main) + var(--padd)); opacity: 0; translate: 0 var(--unit-4); transition: opacity .4s var(--bezier), translate .6s var(--bezier);}
+.box-play.active .play-panel { opacity: 1; translate: 0 0; transition-delay: 1.4s;}
+.play-group { display: flex; align-items: center; gap: var(--unit-2);}
+.play-options { display: flex; gap: var(--unit);}
+.play-row { display: contents;}   /* en escritorio los controles van seguidos; en size-s, una fila cada .play-row */
+.play-backdrop,
+.play-controls-toggle { display: none;}
+
+/* avisos (.play-hint): con la estética del cursor-txt (píldora negra, texto blanco, txt-h6)
+	.is-in: se ve (los pone js/play.js al abrir Play; se quitan al escribir o al usar los controles)
+	.play-hint-txt         debajo del texto
+	.play-hint-controls    encima de la barra (--play-panel-h lo pone el JS con el alto de la barra); en size-s, encima del botón Controls
+*/
+.play-txt-wrap { position: relative; max-width: 100%;}   /* sin z-index: el multiply de la selección tiene que mezclarse con el lienzo */
+.play-hint { position: absolute; z-index: 1; margin: 0; padding: var(--unit) var(--unit-3); border-radius: var(--unit-10); background-color: var(--c-black); color: var(--c-white); font-size: var(--txt-h6); line-height: var(--txt-h6-lh); white-space: nowrap; pointer-events: none; opacity: 0; transform: scale(0); transition: opacity .3s var(--bezier), transform .3s var(--bezier);}
+.play-hint.is-in { opacity: 1; transform: scale(1);}
+.play-hint-txt { top: calc(100% + var(--unit-6)); left: 50%; translate: -50% 0; transform-origin: center top;}
+.play-hint-controls { left: 50%; bottom: calc(var(--play-bottom) + var(--play-panel-h, var(--unit-8)) + var(--unit-4)); translate: -50% 0; transform-origin: center bottom;}
+
+/* size-s: los controles se abren con .play-controls-toggle ("Controls" / "Close", abajo a la derecha, como las tintas del header)
+	.is-controls (en .box-play): se ven los controles, en filas, sobre .play-backdrop (blanco con blur, como .works-bg)
+	--play-row-gap   separación entre filas
+	--play-toggle    distancia del botón al borde de abajo (la misma que las tintas al de arriba)
+*/
+@container style(--size-m: true) {
+	.box-play {
+		--play-size: 18vw;
+		--play-gap: var(--unit-8);
+		--play-row-gap: var(--unit-7);
+		--play-toggle: var(--unit-6);
+		--play-bottom: calc(var(--play-toggle) + var(--unit-6) + var(--unit-6));   /* encima del botón: su distancia + su alto + separación */
+	}
+
+	.play-backdrop { display: block; position: fixed; top: 0; left: 0; z-index: 1; width: 100%; height: 100%; background-color: #f1f1f190; backdrop-filter: blur(1rem); opacity: 0; visibility: hidden; transition: opacity .6s var(--bezier), visibility 0s .6s;}
+	.box-play.is-controls .play-backdrop { opacity: 1; visibility: visible; transition-delay: 0s;}
+
+	.play-panel { flex-direction: column; flex-wrap: nowrap; align-items: flex-start; gap: var(--play-row-gap); visibility: hidden; transition: opacity .4s var(--bezier), translate .6s var(--bezier), visibility 0s .6s;}
+	.box-play.active .play-panel { opacity: 0; translate: 0 var(--unit-4); transition-delay: 0s, 0s, .6s;}
+	.box-play.active.is-controls .play-panel { opacity: 1; translate: 0 0; visibility: visible; transition-delay: .15s, .15s, 0s;}
+	.play-row { display: flex; align-items: center; gap: var(--play-gap);}
+
+	.play-controls-toggle { position: absolute; left: calc(var(--padd-main) + var(--padd)); bottom: var(--play-toggle); z-index: 3; display: flex; align-items: center; gap: var(--unit-2); opacity: 0; cursor: pointer; transition: opacity .4s var(--bezier);}
+	.play-controls-toggle::after { content: ''; display: block; width: var(--unit-6); height: var(--unit-6); border-radius: 100%; background-color: var(--c-grey);}
+	.box-play.active .play-controls-toggle { opacity: 1; transition-delay: 1.4s;}
+	.play-hint-controls { left: auto; right: calc(var(--padd-main) + var(--padd)); bottom: calc(var(--play-toggle) + var(--unit-6) + var(--unit-3)); translate: 0 0; transform-origin: right bottom;}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.play-stage,
+	.play-panel,
+	.play-backdrop,
+	.play-controls-toggle,
+	.play-hint { transition-duration: 0s !important;}
+}
+
+.box-contact .box-text-in > div,
+.box-contact .box-contact-media { height: 100%;}
+.box-contact .box-contact-media { display: flex; flex-direction: column;}
+.box-contact .box-contact-media::before { content: ''; flex-grow: 1;}
+.box-contact .box-contact-media .unit-media { aspect-ratio: 16/9; height: auto;}

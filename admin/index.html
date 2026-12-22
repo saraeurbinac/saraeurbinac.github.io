@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="robots" content="noindex, nofollow">
+
+        <title>Admin — Sara Urbina</title>
+        <base href="/admin/">
+
+        <!-- no se abre dentro de otra página (para que nadie pueda engañar con una copia) -->
+        <script>if (window.top !== window.self) document.documentElement.innerHTML = "";</script>
+
+        <link rel="icon" type="image/svg+xml" href="../img/favicon/favicon.svg" />
+
+        <!-- fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&family=Inter:opsz,wght@14..32,100..900&display=swap" rel="stylesheet">
+
+        <!-- CSS: las variables y piezas de la web (cta-box, input-box...) + las del gestor -->
+        <link href="../css/init.css" rel="stylesheet" type="text/css">
+        <link href="../css/main.css" rel="stylesheet" type="text/css">
+        <link href="admin.css" rel="stylesheet" type="text/css">
+
+        <!-- Live Server (VS Code) recarga la página cada vez que cambia un archivo de la carpeta. Aquí no puede:
+             el gestor escribe en ella al añadir fotos y al guardar, y la recarga lo cortaba a medias.
+             Se anula solo su conexión (la que acaba en /ws), antes de que la abra. -->
+        <script>
+            window.WebSocket = new Proxy(window.WebSocket, {
+                construct: (Socket, args) => (String(args[0]).endsWith("/ws") ? {} : new Socket(...args)),
+            });
+        </script>
+
+        <!-- JS -->
+        <script type="module" src="admin.js"></script>
+    </head>
+
+    <!--
+        Gestor del contenido (/admin)
+        Edita content.json y las fotos de img/. Dos formas:
+        - GitHub (en la web, cualquier navegador): se entra con el repositorio y una clave de GitHub; al pulsar Publicar,
+          los cambios van al repositorio y GitHub Pages actualiza la web.
+        - Carpeta (en local, Chrome o Edge): escribe en la carpeta del proyecto (la que tiene index.html y content.json).
+          Para que esos cambios salgan en la web hay que subirlos a GitHub.
+    -->
+
+    <body>
+        <!-- inicio: entrar con GitHub o elegir la carpeta del proyecto -->
+        <div class="admin-start" data-start>
+            <div class="admin-start-in">
+                <h1 class="admin-title">Content</h1>
+                <form class="admin-login" data-github-form>
+                    <label class="admin-field">
+                        <span class="admin-label txt-h3">Repositorio de GitHub</span>
+                        <input type="text" class="admin-input" name="repo" placeholder="usuario/repositorio" autocomplete="username" autocapitalize="off" spellcheck="false">
+                    </label>
+                    <label class="admin-field">
+                        <span class="admin-label txt-h3">Clave</span>
+                        <input type="password" class="admin-input" name="token" autocomplete="current-password">
+                    </label>
+                    <label class="admin-check">
+                        <input type="checkbox" name="remember">
+                        <span class="txt-body">Recordar en este ordenador</span>
+                    </label>
+                    <div class="admin-actions">
+                        <button type="submit" class="cta-box txt-h3">Entrar</button>
+                    </div>
+                </form>
+                <p class="txt-body admin-note" data-start-error role="alert" hidden></p>
+                <div class="admin-local" data-folder>
+                    <p class="admin-help">O edita la carpeta del proyecto en este ordenador:</p>
+                    <div class="admin-actions">
+                        <button type="button" class="cta-box txt-h3" data-folder-resume hidden></button>
+                        <button type="button" class="cta-box txt-h3" data-folder-pick>Elegir carpeta</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- gestor -->
+        <div class="admin" data-admin hidden>
+            <aside class="admin-side">
+                <a href="../" class="admin-brand" target="_blank" rel="noopener">
+                    <span class="admin-brand-name">Sara Urbina</span>
+                    <span class="txt-h3">Content</span>
+                </a>
+
+                <nav class="admin-nav">
+                    <button type="button" class="admin-nav-item ink-c txt-h3" data-nav="about">About</button>
+                    <div class="admin-nav-group">
+                        <button type="button" class="admin-nav-item ink-m txt-h3" data-nav="work">Work</button>
+                        <ul class="admin-projects" data-project-list></ul>
+                        <button type="button" class="admin-add txt-h3" data-project-add>+ New project</button>
+                    </div>
+                    <button type="button" class="admin-nav-item ink-y txt-h3" data-nav="contact">Contact</button>
+                </nav>
+
+                <div class="admin-side-foot">
+                    <p class="admin-status txt-h3" data-status></p>
+                    <button type="button" class="cta-box txt-h3 admin-save" data-save disabled>Guardar</button>
+                    <p class="admin-folder" data-folder-name></p>
+                    <button type="button" class="admin-exit" data-github-exit hidden>Salir</button>
+                </div>
+            </aside>
+
+            <main class="admin-main" data-view-host></main>
+        </div>
+
+        <!-- vistas (admin.js las copia en .admin-main) -->
+
+        <template data-tpl="about">
+            <section class="admin-view">
+                <header class="admin-view-head">
+                    <h2 class="admin-title">About</h2>
+                </header>
+                <div class="admin-cols">
+                    <label class="admin-field admin-col-wide">
+                        <span class="admin-label txt-h3">Texto</span>
+                        <textarea class="admin-input admin-textarea" rows="14" data-field="about.text" placeholder="Un párrafo por bloque. Deja una línea en blanco entre párrafos."></textarea>
+                        <span class="admin-help">Deja una línea en blanco entre párrafos. Admite enlaces y negritas en HTML: &lt;a href="..."&gt;, &lt;strong&gt;.</span>
+                    </label>
+                    <div class="admin-field">
+                        <span class="admin-label txt-h3">Foto</span>
+                        <div class="admin-photo" data-about-photo>
+                            <img alt="" data-about-photo-img>
+                            <span class="admin-photo-empty txt-h3">Sin foto</span>
+                        </div>
+                        <div class="admin-actions">
+                            <label class="cta-box txt-h3">
+                                Cambiar foto
+                                <input type="file" accept="image/*" data-about-photo-input hidden>
+                            </label>
+                        </div>
+                        <span class="admin-help">También puedes arrastrar una imagen encima. Se guarda en img/ (máx. 2000px de lado).</span>
+                    </div>
+                </div>
+            </section>
+        </template>
+
+        <template data-tpl="contact">
+            <section class="admin-view">
+                <header class="admin-view-head">
+                    <h2 class="admin-title">Contact</h2>
+                </header>
+                <div class="admin-cols">
+                    <div class="admin-col-form">
+                        <label class="admin-field">
+                            <span class="admin-label txt-h3">Texto</span>
+                            <textarea class="admin-input admin-textarea admin-textarea-s" rows="3" data-field="contact.text"></textarea>
+                            <span class="admin-help">Deja una línea en blanco entre párrafos.</span>
+                        </label>
+                        <label class="admin-field">
+                            <span class="admin-label txt-h3">Correo</span>
+                            <input type="email" class="admin-input" data-field="contact.email">
+                            <span class="admin-help">Sale debajo del texto, como enlace.</span>
+                        </label>
+                    </div>
+                    <div class="admin-field">
+                        <span class="admin-label txt-h3">Vídeo</span>
+                        <div class="admin-photo admin-video" data-contact-video>
+                            <video muted loop autoplay playsinline data-contact-video-media></video>
+                            <span class="admin-photo-empty txt-h3">Sin vídeo</span>
+                        </div>
+                        <div class="admin-actions">
+                            <label class="cta-box txt-h3">
+                                Cambiar vídeo
+                                <input type="file" accept="video/mp4,video/webm,video/quicktime" data-contact-video-input hidden>
+                            </label>
+                        </div>
+                        <span class="admin-help">También puedes arrastrar un vídeo encima. Se guarda en video/ tal cual, así que mejor que pese poco (MP4). En la web sale en 16/9 y sin sonido.</span>
+                    </div>
+                </div>
+            </section>
+        </template>
+
+        <template data-tpl="work">
+            <section class="admin-view">
+                <header class="admin-view-head">
+                    <h2 class="admin-title">Work</h2>
+                    <button type="button" class="cta-box txt-h3" data-project-add>+ New project</button>
+                </header>
+                <p class="admin-help">El orden de la lista es el de la web (afecta a cómo se mezclan las imágenes del slider). Arrastra para cambiarlo.</p>
+                <ul class="admin-work-list" data-work-list></ul>
+            </section>
+        </template>
+
+        <template data-tpl="project">
+            <section class="admin-view">
+                <header class="admin-view-head">
+                    <h2 class="admin-title" data-project-title></h2>
+                    <button type="button" class="cta-box txt-h3 admin-danger" data-project-delete>Eliminar proyecto</button>
+                </header>
+
+                <div class="admin-cols">
+                    <div class="admin-col-form">
+                        <label class="admin-field">
+                            <span class="admin-label txt-h3">Título</span>
+                            <input type="text" class="admin-input" data-field="title">
+                        </label>
+                        <label class="admin-field">
+                            <span class="admin-label txt-h3">Año</span>
+                            <input type="text" class="admin-input admin-input-s" data-field="year" inputmode="numeric">
+                        </label>
+                        <div class="admin-field">
+                            <span class="admin-label txt-h3">Categorías</span>
+                            <div class="admin-tags" data-tags>
+                                <input type="text" class="admin-tags-input" data-tags-input placeholder="Escribe y pulsa Enter">
+                            </div>
+                            <span class="admin-help">Enter o coma para añadir. Arrastra para ordenar.</span>
+                        </div>
+                        <label class="admin-field">
+                            <span class="admin-label txt-h3">Descripción</span>
+                            <textarea class="admin-input admin-textarea" rows="10" data-field="description"></textarea>
+                            <span class="admin-help">Deja una línea en blanco entre párrafos. Admite &lt;a&gt; y &lt;strong&gt;.</span>
+                        </label>
+                        <div class="admin-field">
+                            <span class="admin-label txt-h3">Créditos <span class="admin-optional">(opcional)</span></span>
+                            <div class="admin-credits" data-credits></div>
+                            <div class="admin-actions">
+                                <button type="button" class="cta-box txt-h3" data-credit-add>+ Añadir crédito</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="admin-col-grid">
+                        <div class="admin-grid-head">
+                            <span class="admin-label txt-h3">Fotos <span class="admin-count" data-media-count></span></span>
+                            <div class="admin-grid-views" role="group" aria-label="Vista del grid">
+                                <button type="button" class="cta-box txt-h3" data-grid-cols="2">Escritorio</button>
+                                <button type="button" class="cta-box txt-h3" data-grid-cols="1">Móvil</button>
+                            </div>
+                            <label class="cta-box txt-h3">
+                                + Añadir fotos
+                                <input type="file" accept="image/*,video/mp4,video/webm,video/quicktime" multiple data-media-input hidden>
+                            </label>
+                        </div>
+                        <p class="admin-help">Así se ve en la web. Arrastra las fotos para cambiar el orden; suelta archivos encima para añadirlos. La primera es la portada del proyecto en el slider.</p>
+                        <div class="admin-grid" data-grid></div>
+                        <p class="admin-grid-empty txt-h3" data-grid-empty hidden>Suelta aquí las fotos del proyecto</p>
+                    </div>
+                </div>
+            </section>
+        </template>
+
+        <div class="admin-toast txt-h3" data-toast></div>
+    </body>
+</html>

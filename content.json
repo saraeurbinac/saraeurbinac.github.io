@@ -1,0 +1,409 @@
+{
+	"about": {
+		"text": [
+			"Hi, I'm Sara :)",
+			"I like working across everything: branding, editorial, printmaking, photography, web and apps. I studied Graphic Design at IED Madrid, then spent two years at PUM! Estudio designing and building websites and apps. Right now I'm doing a master's in Digital Arts and Creative Technologies, also at IED, because I want to bring creative coding into my work.",
+			"I care a lot about the details, from the grain of a print to every pixel on a screen. I like how each medium asks for something different, and I enjoy moving between them.",
+			"I see design as a tool for people and social issues, both on screen and on paper. I'm drawn to projects about migration, memory and sustainability, and I try to give each one a form that feels close to the people behind it."
+		],
+		"photo": "img/about-me.jpg"
+	},
+	"contact": {
+		"text": [
+			"Talk to me ;)"
+		],
+		"email": "saraeurbinac@gmail.com",
+		"video": "video/parkour.mp4"
+	},
+	"projects": [
+		{
+			"id": "9132000",
+			"title": "9.132.000 – Historias de reconstrucción",
+			"year": "2025",
+			"description": [
+				"9.132.000 is an editorial and photographic project in which I explore the Venezuelan diaspora in Madrid from an intimate and human perspective. Through portraits, personal testimonies and archival material, the project seeks to transform a massive statistic into individual stories, giving a face and a voice to those who have migrated.",
+				"The proposal takes the form of a box containing envelopes dedicated to each participant. When opened, the reader accesses publications designed as personal archives, including photographs, texts and slides that invite slow and reflective reading. The project uses design as a narrative tool to reflect on identity, adaptation and reconstruction, creating a close connection between the migrant and the viewer."
+			],
+			"tags": [
+				"Documentary",
+				"Editorial",
+				"Photography",
+				"Screen printing"
+			],
+			"credits": [
+				[
+					"Tutors",
+					"Irene Estrella, Aitor Baigorri, Jaime Narváez"
+				]
+			],
+			"folder": "9.132.000",
+			"media": [
+				{
+					"src": "caja.jpg",
+					"wide": true,
+					"slider": false
+				},
+				"9-132-000-09.jpg",
+				"9-132-000-75.jpg",
+				"9-132-000-07.jpg",
+				{
+					"src": "9-132-000-30.jpg",
+					"slider": false
+				},
+				{
+					"src": "9-132-000-34.jpg",
+					"wide": true,
+					"slider": false
+				},
+				"9-132-000-31.jpg",
+				"9-132-000-24.jpg",
+				{
+					"src": "9-132-000-71.jpg",
+					"wide": true,
+					"slider": false
+				},
+				"9132000-publicaciones-2.mp4",
+				{
+					"src": "9-132-000-38.jpg",
+					"slider": false
+				},
+				{
+					"src": "9-132-000-40.jpg",
+					"slider": false
+				},
+				{
+					"src": "9-132-000-48.jpg",
+					"wide": true
+				},
+				"9-132-000-65.jpg",
+				{
+					"src": "9-132-000-59.jpg",
+					"slider": false
+				},
+				{
+					"src": "9-132-000-67.jpg",
+					"wide": true
+				}
+			]
+		},
+		{
+			"id": "point-of-reference",
+			"title": "Point of Reference Studio",
+			"year": "2026",
+			"description": [
+				"Point of Reference Studio is a multidisciplinary studio based in Madrid, working across four continents with clients invested in the power of good design.",
+				"In this project, motion is how the studio's identity comes together. On the home page, 3D arrows, like the one in the logo, form the name POR. When the cursor approaches, they scatter and then find their way back. The same idea runs through the rest of the site. Titles rise into view word by word, the logo rewrites itself with the name of each section as pages load, and project images unfold on hover. Elements are constantly assembling and settling into place, giving the site the experimental spirit of the studio.",
+				"Project made at PUM! Estudio",
+				"<a href=\"https://pointofreference.studio/\">Go to site</a>"
+			],
+			"tags": [
+				"Front-end development"
+			],
+			"credits": [
+				[
+					"Design",
+					"Point of Reference Studio"
+				]
+			],
+			"folder": "point-of-reference",
+			"media": [
+				{
+					"src": "por-arrows.mp4",
+					"wide": true
+				},
+				"por-project.mp4",
+				"por-logo.mp4",
+				"por-menu.mp4",
+				"por-3d.mp4"
+			]
+		},
+		{
+			"id": "neo",
+			"title": "Taller Neo",
+			"year": "2021",
+			"description": [
+				"Taller Neo is a recycling center based in Caracas where waste is transformed into valuable objects. It was founded in 2021 by Gabriel Santana and specializes in sustainable products such as planters, eyewear and T-shirts made from recycled materials, promoting a circular economy.",
+				"The logo uses a clean, versatile sans-serif typeface suitable for a wide range of products. The letter “o” incorporates an arrow detail that references the recycling symbol, reinforcing the brand’s commitment to sustainability and environmental responsibility."
+			],
+			"tags": [
+				"Branding"
+			],
+			"credits": [
+				[
+					"Software",
+					"Illustrator"
+				],
+				[
+					"Merch production",
+					"Recycled fibers, cotton and plastic"
+				]
+			],
+			"folder": "neo",
+			"media": [
+				{
+					"src": "Neo-3.jpg",
+					"wide": true
+				},
+				"taller-neo.mp4",
+				"Neo-2.jpg",
+				"Neo-PF-03.jpg",
+				{
+					"src": "Neo-PF-01.jpg",
+					"slider": false
+				},
+				{
+					"src": "Neo-1.jpg",
+					"wide": true
+				},
+				"Neo-PF-02.jpg",
+				"Neo-PF-04.jpg"
+			]
+		},
+		{
+			"id": "capsa",
+			"title": "Capsa",
+			"year": "2023",
+			"description": [
+				"Capsa is a conceptual project that explores how human beings behave inside and outside their comfort zone. Through a capsule collection of two garments, the project symbolizes these opposing states: one piece represents the calm and security of staying within the comfort zone, while the other reflects the anxiety and rigidity experienced when stepping outside of it. It shows how these two worlds collide when the barrier between the familiar and the unknown is broken.",
+				"The collection plays with graphic elements, imagery and physical formats to create rhythm and contrast, using linear text to generate visual continuity, inspired by the language of advertising banners."
+			],
+			"tags": [
+				"Branding",
+				"Fashion",
+				"Art direction",
+				"Screen printing",
+				"Editorial",
+				"Photography"
+			],
+			"credits": [
+				[
+					"Participants",
+					"Anna Jin, Javier Sánchez, Paula Pérez, Sara Urbina"
+				],
+				[
+					"Tutors",
+					"Raúl Iglesias, Diego Iglesias, Aitor Baigorri, Irene Estrella, Davit Ruiz"
+				],
+				[
+					"Framework",
+					"Proyecto de OVVIEW"
+				]
+			],
+			"folder": "capsa",
+			"media": [
+				"capsa-01-2.jpg",
+				"capsa-02-2.jpg",
+				"capsa-03-2.jpg",
+				"capsa-04-2.jpg",
+				"capsa-06-2.jpg",
+				"capsa-05-2.jpg",
+				{
+					"src": "capsa-07-2.jpg",
+					"wide": true,
+					"slider": false
+				}
+			]
+		},
+		{
+			"id": "resourcied",
+			"title": "Resourcied",
+			"year": "2022",
+			"description": [
+				"Resourcied is an innovative platform for designers that brings together a wide variety of editorial mockups in different sizes and binding types. Its goal is to help designers present their work in a realistic and professional way.",
+				"The platform functions as a visual resource bank, offering .psd files that can be used by any user.",
+				"<a href=\"https://resourcied.cargo.site/\">Go to site</a>"
+			],
+			"tags": [
+				"Web design",
+				"Editorial",
+				"Photography"
+			],
+			"credits": [
+				[
+					"Participants",
+					"Group workshop"
+				],
+				[
+					"Role",
+					"Printing, production"
+				],
+				[
+					"Software",
+					"InDesign, Illustrator, Photoshop"
+				],
+				[
+					"Printing technique",
+					"Risography"
+				],
+				[
+					"Tutors",
+					"Aitor Baigorri, The Kids Are Right"
+				]
+			],
+			"folder": "resourcied",
+			"media": [
+				{
+					"src": "Resourcied-PF-02.jpg",
+					"wide": true
+				},
+				"Resourcied-PF-03.jpg",
+				"resourcied-02.jpg",
+				"resourcied-03.jpg",
+				"resourcied-04.jpg",
+				{
+					"src": "resourcied-05.jpg",
+					"slider": false
+				},
+				"resourcied-06.jpg",
+				{
+					"src": "resourcied-07.jpg",
+					"slider": false
+				},
+				{
+					"src": "resourcied-08.jpg",
+					"slider": false
+				},
+				{
+					"src": "resourcied-09.jpg",
+					"slider": false
+				},
+				{
+					"src": "resourcied-11.jpg",
+					"wide": true
+				}
+			]
+		},
+		{
+			"id": "trans",
+			"title": "TRANS",
+			"year": "2026",
+			"description": [
+				"TRANS is the website of a research group at the Polytechnic University of Madrid focused on transdisciplinary practices in architecture. Built on the brand identity by Maria Carmona, the site turns its constant transformation into movement. The logo cycles endlessly through different forms.",
+				"That idea reaches every interaction. Content is organized as overlapping windows that open over one another, from projects to sub-projects and members, so the page is always changing layers. On the home page, each project has its own color: hovering over it changes the background and places a figure at a random position behind the title, so no two visits look the same. The structure is designed to grow as new projects and members join.",
+				"Project made at PUM! Estudio"
+			],
+			"tags": [
+				"UX/UI",
+				"Front-end development"
+			],
+			"credits": [
+				[
+					"Brand identity",
+					"Maria Carmona"
+				]
+			],
+			"folder": "",
+			"media": []
+		},
+		{
+			"id": "museo-migrante-migrante",
+			"title": "Museo Migrante Migrante",
+			"year": "2026",
+			"description": [
+				"Museo Migrante Migrante is an itinerant and participatory art project led by the artist Angélica Dass to collect, preserve and activate migrant memories in Spain. Through portraits, personal testimonies and meaningful objects, it builds a living archive that presents the diversity of migratory journeys as part of our social and cultural reality.",
+				"Animation receives special attention in this project. On the home page, a grid of all the archive's stories follows the cursor, revealing a different part of the collection as it moves across the screen. In the archive list, a blue block glides between entries, adjusting to the height of each one as the cursor passes over it. The icons and the menu are animated as well, down to the smallest detail. These details make exploring the archive feel like moving through a collection of memories.",
+				"Project made at PUM! Estudio",
+				"<a href=\"https://museomigrantemigrante.es/\">Go to site</a>"
+			],
+			"tags": [
+				"Front-end development"
+			],
+			"credits": [
+				[
+					"Design",
+					"Paseo Studio"
+				]
+			],
+			"folder": "museo-migrante-migrante",
+			"media": [
+				"menu.mp4",
+				"home.mp4",
+				{
+					"src": "scroll.mp4",
+					"wide": true
+				},
+				"archive.mp4",
+				"footer.mp4"
+			]
+		},
+		{
+			"id": "caracas-print",
+			"title": "Caracas Print",
+			"year": "2024",
+			"description": [
+				"Caracas Print is an experimental project in which I explore different printing techniques to portray my hometown. Working from my own photographs, I developed two four-color prints of Caracas, using screen printing and risography to bring each scene to life. The project plays with the power of color and overlay. Built from flat inks, the images take shape gradually as the layers mix, one over another.",
+				"I also made risograph cards as a tribute to Carlos Cruz-Diez's iconic floor design at Maiquetía Airport. Their overlapping vertical lines nod to a space and an artwork that capture the visual and cultural essence of Venezuela."
+			],
+			"tags": [
+				"Risography",
+				"Screen printing",
+				"Photography"
+			],
+			"folder": "caracas-print",
+			"media": [
+				{
+					"src": "animacionfinal.mp4",
+					"slider": false
+				},
+				"fotosfinales.jpg",
+				{
+					"src": "chacao-02-3.jpg",
+					"slider": false
+				},
+				"mg-8063.jpg",
+				{
+					"src": "mg-8055-copy-2.jpg",
+					"slider": false
+				},
+				"mg-8052.jpg",
+				{
+					"src": "mg-8047-copy-4.jpg",
+					"slider": false
+				}
+			]
+		},
+		{
+			"id": "basura-o-riqueza",
+			"title": "Basura o Riqueza",
+			"year": "2026",
+			"description": [
+				"Basura o Riqueza is the first book by Gabriel Santana, founder of Taller Neo, a recycling center in Caracas. It is not a book about recycling but about decisions, and about how the way we look at mistakes, crises and failures can change what we do with them. The author dedicates it to his father.",
+				"The cover begins with a drawing Gabriel made at the age of two, in which he portrays him. From a photograph of that drawing, I extracted the brushstrokes and kept them untouched. The yellow, blue and green strokes grow across the front, spine and back cover, as a nod to the drawing rather than a literal reproduction. A bold, condensed grotesque typeface contrasts with the free strokes and stays legible over the colors. As in the book, something kept from the past finds a new purpose."
+			],
+			"tags": [
+				"Editorial",
+				"Cover design"
+			],
+			"credits": [
+				[
+					"Autor",
+					"Gabriel Santana"
+				],
+				[
+					"Software",
+					"InDesign, Photoshop"
+				]
+			],
+			"folder": "basura-o-riqueza",
+			"media": [
+				{
+					"src": "bor-01-3.jpg",
+					"wide": true
+				},
+				"BoR-04.jpg",
+				"BoR-05.jpg",
+				"BoR-11.jpg",
+				{
+					"src": "BoR-07.jpg",
+					"wide": true
+				},
+				"BoR-08.jpg",
+				{
+					"src": "img-3680.jpg",
+					"wide": true,
+					"slider": false
+				}
+			]
+		}
+	]
+}

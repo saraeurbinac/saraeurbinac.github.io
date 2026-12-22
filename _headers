@@ -1,0 +1,7 @@
+# Netlify: las versiones ligeras (con nombre único) se guardan en el navegador y no se vuelven a pedir en cada visita
+/img/projects-web/:folder/web/*
+  Cache-Control: public, max-age=604800
+# el gestor: ni en buscadores ni dentro de otras páginas
+/admin/*
+  X-Robots-Tag: noindex
+  X-Frame-Options: DENY

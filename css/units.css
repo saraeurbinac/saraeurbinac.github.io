@@ -1,0 +1,83 @@
+/*
+	Autor:
+		Sara Urbina
+
+	Index:
+		1 -- Components
+			-- Loader
+			-- Media
+			-- Halftone
+*/
+
+@charset "UTF-8";
+
+
+/* 1 -- Components */
+
+/* -- Loader: el contador se coloca encima de la primera línea */
+.unit-loader { position: relative;}
+.unit-loader [data-loader-count] { position: absolute; top: 0; left: 0;}
+.unit-loader [data-loader-number] { font-variant-numeric: tabular-nums;}
+
+/* -- Media (de 1-EstructuraHTML): img, video o iframe que llena su contenedor
+	.obj-contain      la imagen / vídeo se ve entero, sin recortar
+	.unit-media-play  añade el botón de play encima
+	Hace zoom al pasar el ratón si la media (o su enlace) tiene .hover
+*/
+.unit-media { width: 100%; height: 100%; overflow: hidden; border-radius: var(--unit);}
+.unit-media img,
+.unit-media video,
+.unit-media iframe { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .4s var(--bezier);}
+.unit-media iframe { aspect-ratio: 16/9;}
+.hover .unit-media img,
+.unit-media.hover img,
+.hover .unit-media video,
+.unit-media.hover video { transform: scale(1.05);}
+
+/* vídeo que se mueve solo: aparece encima de su primer fotograma cuando ya se está moviendo (main.js, 2.3) */
+.unit-media-video { position: absolute; top: 0; left: 0;}
+.unit-media-video,
+[data-content="contact-video"] { pointer-events: none; opacity: 0;}
+.unit-media-video.is-playing,
+[data-content="contact-video"].is-playing { opacity: 1;}
+/* sin los botones de iOS */
+video:not([controls])::-webkit-media-controls,
+video:not([controls])::-webkit-media-controls-start-playback-button { display: none !important; -webkit-appearance: none;}
+
+.unit-media.obj-contain img,
+.unit-media.obj-contain video { object-fit: contain;}
+
+.unit-media-play { position: relative; cursor: pointer;}
+.unit-media-play::after { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: var(--unit-10); height: var(--unit-10); background-color: var(--c-black); background-image: var(--icon-w-play); background-position: center; background-repeat: no-repeat; background-size: var(--unit-5) var(--unit-5); z-index: 1; border-radius: 50%}
+
+/* -- Halftone */
+.unit-halftone { touch-action: pinch-zoom; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; position: relative; width: 100%; height: 100%; display: flex; align-items: end; justify-content: start; padding: 0 calc(var(--padd-main) + var(--padd)); background-color: var(--paper); overflow: hidden;}
+
+/* canvas three.js: por debajo del texto */
+.unit-halftone-canvas { position: absolute; top: 0; left: 0; z-index: 1; width: 100%; height: 100%; display: block; pointer-events: none;}
+
+/* texto real: invisible (lo dibuja el canvas), pero sigue en el HTML para SEO y accesibilidad */
+.unit-halftone-txt { position: relative; z-index: 2; max-width: 100%; margin: 0; font-family: var(--font); font-weight: 700; font-size: 18vw; line-height: .85em; letter-spacing: -0.05em; text-align: left; color: transparent; overflow-wrap: break-word; user-select: none;}
+
+/* h1 con svg: ocupa el 50% del contenedor; el svg también es invisible (lo dibuja el canvas) */
+.unit-halftone-txt:has(svg, img) { width: 50%; font-size: 0; line-height: 0;}
+.unit-halftone-txt svg,
+.unit-halftone-txt img { display: block; width: 100%; height: auto; opacity: 0;}
+
+/* sin webgl: se ve el texto (o el svg) normal */
+.unit-halftone.no-webgl .unit-halftone-txt { color: var(--ink-k);}
+.unit-halftone.no-webgl .unit-halftone-txt svg,
+.unit-halftone.no-webgl .unit-halftone-txt img { opacity: 1; fill: var(--ink-k);}
+
+@container style(--size-s: true) {
+	.unit-halftone-txt:has(svg, img) { width: 100%;}
+
+}
+
+/* -- Marquee (de 1-EstructuraHTML): cinta infinita, la mueve js/marquee.js
+	.unit-marquee-in ocupa el ancho del contenedor: los items pueden usar col*-12 y se salen por la derecha.
+	El JS añade los clones (.is-clone) y el translate.
+*/
+.unit-marquee { width: 100%;}
+.unit-marquee .unit-marquee-in { display: flex; flex-wrap: nowrap; width: 100%; height: 100%; will-change: transform;}
+.unit-marquee .unit-marquee-item { flex-shrink: 0;}

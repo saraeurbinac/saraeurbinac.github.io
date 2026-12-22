@@ -1,0 +1,231 @@
+/*
+	Autor:
+		Sara Urbina
+
+	Gestor del contenido (/admin). Usa las variables y piezas de la web (init.css, main.css):
+	cta-box, tintas, tipografías. Aquí solo lo propio del gestor.
+
+	Index:
+		0 -- Base
+		1 -- Inicio (elegir carpeta)
+		2 -- Estructura: barra lateral + vista
+		3 -- Campos
+		4 -- Categorías y créditos
+		5 -- Lista de proyectos
+		6 -- Grid de fotos
+		7 -- Avisos
+		8 -- size-s
+*/
+
+@charset "UTF-8";
+
+
+/* 0 -- Base */
+
+:root {
+	--admin-side: 26rem;          /* ancho de la barra lateral */
+	--admin-line: var(--c-grey);
+	--admin-grey-2: #d6d6d6;      /* hover de cta-box */
+	--admin-txt-2: #8a8a8a;       /* textos de ayuda */
+}
+
+html, body { height: 100%;}
+body { overflow: hidden; font-family: var(--font);}
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer;}
+[hidden] { display: none !important;}
+
+.admin-title { font-size: var(--txt-h2); line-height: 1.2em; font-weight: var(--fw-strong); letter-spacing: -0.02em;}
+.admin-help { display: block; font-family: var(--font-2); font-size: 1.1rem; line-height: 1.5em; color: var(--admin-txt-2);}
+.admin-note { color: var(--admin-txt-2);}
+.admin-actions { display: flex; flex-wrap: wrap; gap: var(--unit-2);}
+.cta-box[disabled] { opacity: .4; cursor: default; pointer-events: none;}
+.cta-box.admin-danger:hover { background-color: var(--ink-m); color: var(--paper);}
+
+
+/* 1 -- Inicio (elegir carpeta) */
+
+.admin-start { height: 100%; display: flex; align-items: center; justify-content: center; padding: var(--unit-10);}
+.admin-start-in { max-width: 44rem; display: flex; flex-direction: column; gap: var(--unit-6);}
+.admin-start .admin-title { font-size: var(--txt-h1); line-height: 1em;}
+.admin-login { display: flex; flex-direction: column; gap: var(--unit-4); width: 36rem; max-width: 100%;}
+.admin-check { display: flex; align-items: center; gap: var(--unit-2); cursor: pointer;}
+.admin-check input { appearance: auto; width: var(--unit-4); height: var(--unit-4); margin: 0; accent-color: var(--ink-k);}
+.admin-local { display: flex; flex-direction: column; gap: var(--unit-3); margin-top: var(--unit-4);}
+.admin-local[hidden] { display: none;}
+.admin-exit { align-self: flex-start; padding: 0; background: none; border: 0; font-family: var(--font-2); font-size: 1.2rem; color: var(--admin-txt-2); text-decoration: underline; cursor: pointer;}
+.admin-exit[hidden] { display: none;}
+
+
+/* 2 -- Estructura: barra lateral + vista */
+
+.admin { height: 100%; display: grid; grid-template-columns: var(--admin-side) 1fr;}
+
+.admin-side { display: flex; flex-direction: column; gap: var(--unit-10); padding: var(--unit-6); border-right: .1rem solid var(--admin-line); overflow: auto;}
+.admin-brand { display: flex; flex-direction: column; text-decoration: none; color: inherit;}
+.admin-brand-name { font-size: 1.8rem; line-height: 1.5em; font-weight: var(--fw-strong);}
+
+/* navegación: con las tintas del header (C About, M Work, Y Contact) */
+.admin-nav { display: flex; flex-direction: column; gap: var(--unit-4); flex-grow: 1;}
+.admin-nav-item { display: flex; align-items: center; gap: var(--unit-2); text-align: left;}
+.admin-nav-item::before { content: ''; flex-shrink: 0; width: var(--unit-6); height: var(--unit-6); border-radius: 100%; transition: transform .3s var(--bezier);}
+.admin-nav-item.ink-c::before { background-color: var(--ink-c);}
+.admin-nav-item.ink-m::before { background-color: var(--ink-m);}
+.admin-nav-item.ink-y::before { background-color: var(--ink-y);}
+.admin-nav-item:hover::before { transform: scale(1.2);}
+.admin-nav-item.active { font-weight: 500;}
+.admin-nav-group { display: flex; flex-direction: column; gap: var(--unit-2);}
+
+/* proyectos en la barra */
+.admin-projects { display: flex; flex-direction: column; list-style: none; padding-left: var(--unit-8);}
+.admin-projects button { display: block; width: 100%; padding: var(--unit) 0; text-align: left; font-family: var(--font-2); font-size: 1.2rem; line-height: 1.4em; color: var(--admin-txt-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: color .3s var(--bezier);}
+.admin-projects button:hover,
+.admin-projects button.active { color: var(--c-txt);}
+.admin-add { padding-left: var(--unit-8); text-align: left; font-size: 1.2rem; color: var(--admin-txt-2);}
+.admin-add:hover { color: var(--c-txt);}
+
+.admin-side-foot { display: flex; flex-direction: column; gap: var(--unit-2);}
+.admin-save { width: 100%;}
+.admin-save:not([disabled]) { background-color: var(--ink-k); color: var(--paper);}
+.admin-save:not([disabled]):hover { background-color: var(--ink-m);}
+.admin-status { font-size: 1.2rem; color: var(--admin-txt-2);}
+.admin-status.is-dirty { color: var(--ink-m);}
+.admin-folder { font-family: var(--font-2); font-size: 1.1rem; color: var(--admin-txt-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;}
+
+/* vista */
+.admin-main { overflow: auto; padding: var(--unit-6) var(--unit-10) var(--unit-20);}
+.admin-view { display: flex; flex-direction: column; gap: var(--unit-6);}
+.admin-view-head { display: flex; align-items: center; justify-content: space-between; gap: var(--unit-4); min-height: var(--unit-10);}
+
+/* columnas: formulario + foto(s) */
+.admin-cols { display: grid; grid-template-columns: minmax(28rem, 5fr) 7fr; gap: var(--unit-10); align-items: start;}
+.admin-col-form { display: flex; flex-direction: column; gap: var(--unit-6);}
+.admin-col-grid { display: flex; flex-direction: column; gap: var(--unit-3); position: sticky; top: 0;}
+.admin-col-wide { grid-column: auto;}
+
+
+/* 3 -- Campos */
+
+.admin-field { display: flex; flex-direction: column; gap: var(--unit-2);}
+.admin-label { display: flex; align-items: baseline; gap: var(--unit);}
+.admin-optional,
+.admin-count { color: var(--admin-txt-2);}
+.admin-input { width: 100%; min-height: var(--unit-10); padding: var(--unit-2) var(--unit-3); background-color: var(--c-grey); border: 0; border-radius: var(--unit); font-family: var(--font-2); font-size: 1.4rem; line-height: 1.5em; font-weight: 300; color: var(--c-txt); outline: none; transition: box-shadow .2s var(--bezier);}
+.admin-input:focus { box-shadow: inset 0 0 0 .1rem var(--ink-k);}
+.admin-input-s { width: 12rem;}
+.admin-textarea { resize: vertical; field-sizing: content; min-height: 16rem;}
+.admin-textarea-s { min-height: var(--unit-20);}
+
+/* foto del about */
+.admin-photo { position: relative; aspect-ratio: 3 / 4; width: 100%; max-width: 32rem; background-color: var(--c-grey); border-radius: var(--unit); overflow: hidden;}
+.admin-photo img { width: 100%; height: 100%; object-fit: cover;}
+.admin-photo img:not([src]) { display: none;}
+.admin-photo-empty { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--admin-txt-2);}
+.admin-photo img[src] + .admin-photo-empty { display: none;}
+/* vídeo de contact */
+.admin-video { aspect-ratio: 16 / 9; max-width: 48rem;}
+.admin-video video { width: 100%; height: 100%; object-fit: cover;}
+.admin-video video:not([src]) { display: none;}
+.admin-video video[src] + .admin-photo-empty { display: none;}
+.admin-photo.is-drop { box-shadow: inset 0 0 0 .2rem var(--ink-c);}
+
+
+/* 4 -- Categorías y créditos */
+
+/* categorías: como .cta-box pequeñas, dentro de una caja de input */
+.admin-tags { display: flex; flex-wrap: wrap; align-items: center; gap: var(--unit-2); min-height: var(--unit-10); padding: var(--unit-2); background-color: var(--c-grey); border-radius: var(--unit);}
+.admin-tags:focus-within { box-shadow: inset 0 0 0 .1rem var(--ink-k);}
+.admin-tag { display: inline-flex; align-items: center; gap: var(--unit); padding: var(--unit) var(--unit-2); background-color: var(--paper); border-radius: var(--unit); font-family: var(--font-2); font-size: 1.2rem; line-height: 1.5em; cursor: grab; user-select: none;}
+.admin-tag.is-drag { opacity: .4;}
+.admin-tag button { width: var(--unit-4); height: var(--unit-4); display: flex; align-items: center; justify-content: center; border-radius: 100%; font-size: 1.2rem; line-height: 1; color: var(--admin-txt-2);}
+.admin-tag button:hover { background-color: var(--ink-k); color: var(--paper);}
+.admin-tags-input { flex: 1 1 12rem; min-width: 0; height: var(--unit-6); padding: 0 var(--unit); background: none; border: 0; outline: none; font-family: var(--font-2); font-size: 1.4rem; font-weight: 300;}
+
+/* créditos: etiqueta + valor por fila */
+.admin-credits { display: flex; flex-direction: column; gap: var(--unit-2);}
+.admin-credits:empty { display: none;}
+.admin-credit { display: grid; grid-template-columns: 12rem 1fr auto; gap: var(--unit-2); align-items: start;}
+.admin-icon-btn { width: var(--unit-10); height: var(--unit-10); display: flex; align-items: center; justify-content: center; border-radius: var(--unit); background-color: var(--c-grey); font-size: 1.6rem; line-height: 1; transition: background-color .3s var(--bezier), color .3s var(--bezier);}
+.admin-icon-btn:hover { background-color: var(--ink-k); color: var(--paper);}
+
+
+/* 5 -- Lista de proyectos (vista Work) */
+
+.admin-work-list { display: flex; flex-direction: column; list-style: none; border-top: .1rem solid var(--admin-line);}
+.admin-work-item { display: grid; grid-template-columns: var(--unit-6) var(--unit-16) 1fr auto; gap: var(--unit-4); align-items: center; padding: var(--unit-3) 0; border-bottom: .1rem solid var(--admin-line); background-color: var(--paper); cursor: pointer;}
+.admin-work-item:hover .admin-work-title { text-decoration: underline; text-underline-offset: .15em;}
+.admin-work-item.is-drag { opacity: .4;}
+.admin-handle { width: var(--unit-6); height: var(--unit-6); display: flex; align-items: center; justify-content: center; color: var(--admin-txt-2); cursor: grab; font-size: 1.6rem; line-height: 1; touch-action: none;}
+.admin-work-thumb { width: var(--unit-16); aspect-ratio: 4 / 3; border-radius: var(--unit); background-color: var(--c-grey); overflow: hidden;}
+.admin-work-thumb img { width: 100%; height: 100%; object-fit: cover;}
+.admin-work-title { font-size: 1.6rem; line-height: 1.4em; font-weight: 500;}
+.admin-work-meta { font-family: var(--font-2); font-size: 1.2rem; color: var(--admin-txt-2);}
+
+
+/* 6 -- Grid de fotos
+	Las posiciones (left, top, width, height) las pone admin.js con js/grid.js, el mismo cálculo que la web.
+	Al arrastrar, la foto sigue al ratón (.is-drag) y las demás se recolocan (transición de left/top).
+*/
+
+.admin-grid-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--unit-4);}
+/* vista del grid: escritorio (2 columnas) o móvil (1 columna, ancho de un teléfono) */
+.admin-grid-views { display: flex; gap: var(--unit); margin-left: auto;}
+.admin-grid.is-mobile { width: 100%; max-width: 36rem; margin: 0 auto;}
+.admin-grid { position: relative; column-gap: var(--gutter); min-height: var(--unit-20); border-radius: var(--unit); transition: box-shadow .2s var(--bezier);}
+.admin-grid.is-drop { box-shadow: 0 0 0 .2rem var(--ink-c);}
+.admin-grid-empty { padding: var(--unit-10); text-align: center; color: var(--admin-txt-2); background-color: var(--c-grey); border-radius: var(--unit); margin-top: calc(var(--unit-20) * -1);}
+
+.admin-cell { position: absolute; overflow: hidden; background-color: var(--c-grey); cursor: grab; user-select: none; touch-action: none; transition: left .35s var(--bezier), top .35s var(--bezier), width .35s var(--bezier), height .35s var(--bezier), opacity .3s var(--bezier);}
+.admin-cell img,
+.admin-cell video { width: 100%; height: 100%; object-fit: cover; pointer-events: none; -webkit-user-drag: none;}
+.admin-cell.is-drag { z-index: 10; cursor: grabbing; transition: width .35s var(--bezier), height .35s var(--bezier); box-shadow: 0 var(--unit-3) var(--unit-10) rgba(0, 0, 0, .25); opacity: .9;}
+.admin-cell.is-placeholder::after { content: ''; position: absolute; inset: 0; box-shadow: inset 0 0 0 .2rem var(--ink-c);}
+.admin-grid.is-dragging .admin-cell:not(.is-drag) { cursor: grabbing;}
+.admin-cell.is-missing::before { content: 'No encontrada'; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: var(--font-2); font-size: 1.1rem; color: var(--admin-txt-2);}
+.admin-cell.is-off img,
+.admin-cell.is-off video { opacity: .5;}
+
+/* número de orden y botones de cada foto (aparecen al pasar el ratón) */
+.admin-cell-num { position: absolute; top: var(--unit-2); left: var(--unit-2); min-width: var(--unit-6); height: var(--unit-6); padding: 0 var(--unit); display: flex; align-items: center; justify-content: center; border-radius: var(--unit-3); background-color: var(--paper); font-family: var(--font-2); font-size: 1.1rem; line-height: 1;}
+.admin-cell-tools { position: absolute; right: var(--unit-2); bottom: var(--unit-2); display: flex; gap: var(--unit); opacity: 0; transition: opacity .2s var(--bezier);}
+.admin-cell:hover .admin-cell-tools,
+.admin-cell:focus-within .admin-cell-tools { opacity: 1;}
+.admin-grid.is-dragging .admin-cell-tools { opacity: 0;}
+.admin-cell-tool { height: var(--unit-6); padding: 0 var(--unit-2); border-radius: var(--unit); background-color: var(--paper); font-family: var(--font-2); font-size: 1.1rem; line-height: 1; white-space: nowrap; transition: background-color .2s var(--bezier), color .2s var(--bezier);}
+.admin-cell-tool:hover { background-color: var(--admin-grey-2);}
+.admin-cell-tool.active { background-color: var(--ink-k); color: var(--paper);}
+.admin-cell-tool.admin-cell-delete:hover { background-color: var(--ink-m); color: var(--paper);}
+.admin-cell-badges { position: absolute; top: var(--unit-2); right: var(--unit-2); display: flex; gap: var(--unit);}
+.admin-cell-badge { height: var(--unit-6); padding: 0 var(--unit-2); display: flex; align-items: center; border-radius: var(--unit-3); background-color: var(--ink-k); color: var(--paper); font-family: var(--font-2); font-size: 1.1rem; line-height: 1;}
+
+
+/* 7 -- Avisos */
+
+.admin-toast { position: fixed; left: 50%; bottom: var(--unit-6); z-index: 100; padding: var(--unit) var(--unit-3); border-radius: var(--unit-10); background-color: var(--c-black); color: var(--c-white); font-size: 1.2rem; transform: translate(-50%, 0) scale(0); transition: transform .3s var(--bezier); pointer-events: none;}
+.admin-toast.is-in { transform: translate(-50%, 0) scale(1); pointer-events: auto;}
+.admin-toast button { margin-left: var(--unit-3); text-decoration: underline; text-underline-offset: .15em;}
+.admin-toast.is-error { background-color: var(--ink-m);}
+
+
+/* 8 -- size-m y size-s */
+
+@container style(--size-m: true) {
+	.admin-cols { grid-template-columns: 1fr;}
+	.admin-col-grid { position: static;}
+}
+
+@container style(--size-s: true) {
+	body { overflow: auto;}
+	.admin { height: auto; grid-template-columns: 1fr;}
+	.admin-side { position: sticky; top: 0; z-index: 20; gap: var(--unit-4); padding: var(--unit-4); background-color: var(--paper); border-right: 0; border-bottom: .1rem solid var(--admin-line); overflow: visible;}
+	.admin-nav { flex-direction: row; flex-wrap: wrap; gap: var(--unit-4);}
+	.admin-projects,
+	.admin-add { display: none;}
+	.admin-side-foot { flex-direction: row; align-items: center;}
+	.admin-save { width: auto;}
+	.admin-folder { display: none;}
+	.admin-main { overflow: visible; padding: var(--unit-6) var(--unit-4) var(--unit-20);}
+	.admin-view-head { flex-wrap: wrap;}
+	.admin-credit { grid-template-columns: 1fr auto;}
+	.admin-credit .admin-input:first-child { grid-column: 1 / -1;}
+	.admin-cell-tools { opacity: 1;}
+}

@@ -1,0 +1,329 @@
+/*
+	Autor:
+		Sara Urbina
+
+	Index:
+		0 -- Variables
+		1 -- Structure
+			1.1 -- Header
+			1.2 -- Popup
+			1.3 -- Icons
+		2 -- Text
+		3 -- Animation
+			3.1 -- View box
+			3.2 -- View window
+			3.3 -- View lines
+			3.4 -- Cursor
+			3.5 -- Header: líneas que rotan
+*/
+
+@charset "UTF-8";
+
+
+/* 0 -- Variables */
+
+:root {
+	/* tintas (mismas que lee el shader) */
+	--ink-c: #00a0e3;
+	--ink-m: #ec4a96;
+	--ink-y: #ffe600;
+	--ink-k: #1a1a1a;
+
+	--paper: #ffffff;
+
+	--h-header: 9.6rem;
+}
+
+
+/* 1 -- Structure */
+
+html { background-color: var(--paper);}
+body { background-color: var(--paper); font-family: var(--font); color: var(--c-txt);}
+
+.col-main { width: 100%; padding: 0 var(--padd-main);}
+
+
+/* 1.1 -- Header */
+
+/* el header deja pasar el ratón al canvas (efecto halftone), salvo en sus enlaces y botones */
+.header { position: fixed; left: 0; top: 0; z-index: 1000; width: 100%; padding: var(--unit-6) 0; pointer-events: none;}
+.header a,
+.header button { pointer-events: auto; text-decoration: none;}
+
+.header-name { font-family: var(--font); font-size: 1.8rem; line-height: 1.5em; font-weight: var(--fw-strong);}
+
+/* nombre pequeño: plegado en la home (no deja hueco); en una sección (popup abierto) se despliega y entra (main.js le pone .view) */
+.header .header-name { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .6s var(--bezier);}
+.header .header-name.view { grid-template-rows: 1fr;}
+.header .header-name > * { min-height: 0;}
+
+.header-inks { display: flex; gap: var(--unit-4); list-style: none;}
+.header-inks .ink { display: flex; align-items: center;}
+.header-inks .ink::before { content: ''; display: block; width: var(--unit-6); height: var(--unit-6); border-radius: 100%;}
+.header-inks .ink.ink-c::before { background-color: var(--ink-c);}
+.header-inks .ink.ink-m::before { background-color: var(--ink-m);}
+.header-inks .ink.ink-y::before { background-color: var(--ink-y);}
+.header-inks .ink.ink-k::before { background-color: var(--ink-k);}
+
+.header-inks .ink .txt { max-width: 0; overflow: hidden; transition: all .4s var(--bezier);}
+.header-inks .ink.hover .txt,
+.header-inks .ink.active .txt { padding-left: var(--unit-2); max-width: 10em;}
+
+/* entrada de las tintas: crecen de 0 a 1 en orden C, M, Y, K (main.js añade .is-in) */
+.header-inks .ink { transform: scale(0);}
+.header-inks.is-in .ink { animation: ink-in .6s var(--bezier) forwards;}
+.header-inks.is-in .ink.ink-c { animation-delay: .6s;}
+.header-inks.is-in .ink.ink-m { animation-delay: 1s;}
+.header-inks.is-in .ink.ink-y { animation-delay: 1.4s;}
+.header-inks.is-in .ink.ink-k { animation-delay: 1.8s;}
+
+@keyframes ink-in {
+	from { transform: scale(0);}
+	to { transform: scale(1);}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.header-inks .ink { transform: scale(1);}
+	.header-inks.is-in .ink { animation: none;}
+}
+
+/* -- Menú de tintas (size-s)
+	Las 4 tintas apiladas forman el botón (var(--unit-6) x var(--unit-9)): cada una 4px más abajo
+	que la anterior, C detrás y K delante.
+	main.js pone las clases en .header-inks (los tiempos están en MENU_TIMES de main.js):
+		Abrir:  1. .is-col     se despliegan hacia abajo en columna C, M, Y, K
+		        2. .is-labels  aparecen los textos, uno por uno
+		Cerrar: lo mismo al revés (se van los textos, se vuelven a apilar).
+		Elegir un ítem con popup: .is-pick + .selected en la tinta: se van los demás textos y las
+		tintas se solapan en la esquina superior derecha, con la elegida delante y su texto.
+		Al cerrar el popup: 1. se va su texto con las tintas aún solapadas (.is-stack)
+		                    2. vuelven a la pila del botón
+	.open está puesto mientras el menú no está en su forma de botón.
+	Las posiciones van en "translate" para no chocar con el "transform" de la animación de entrada.
+	--y: posición en el botón · --oy: posición en la columna · --i: orden
+*/
+.header-inks-toggle { display: none;}
+
+@container style(--size-s: true) {
+	.header-name { font-size: 1.4rem;}
+	
+	.header-inks { position: relative; display: block; width: var(--unit-6); height: var(--unit-9);}
+	.header-inks-toggle { position: absolute; top: 0; left: 0; z-index: 2; display: block; width: 100%; height: 100%; cursor: pointer;}
+	.header-inks.open .header-inks-toggle { pointer-events: none;}
+
+	.header-inks .ink { position: absolute; top: 0; right: 0; height: var(--unit-6); flex-direction: row-reverse; translate: 0 var(--y); transition: translate .5s var(--bezier) calc((3 - var(--i)) * .04s);}
+	.header-inks .ink.ink-c { --i: 0; --y: 0; --oy: 0;}
+	.header-inks .ink.ink-m { --i: 1; --y: var(--unit); --oy: var(--unit-10);}
+	.header-inks .ink.ink-y { --i: 2; --y: var(--unit-2); --oy: var(--unit-20);}
+	.header-inks .ink.ink-k { --i: 3; --y: var(--unit-3); --oy: var(--unit-30);}
+	/* 1. se despliegan hacia abajo */
+	.header-inks.is-col .ink { translate: 0 var(--oy); transition-delay: calc(var(--i) * .04s);}
+
+	/* 2. textos: cerrados (aunque haya hover o .active); al abrir salen C -> K, al cerrar se van K -> C */
+	.header-inks .ink .txt,
+	.header-inks .ink.hover .txt,
+	.header-inks .ink.active .txt { max-width: 0; padding-left: 0; padding-right: 0; transition-delay: calc((3 - var(--i)) * .04s);}
+	.header-inks.is-labels .ink .txt { max-width: 10em; padding-right: var(--unit-2); transition-delay: calc(var(--i) * .06s);}
+
+	/* en una sección (ítem elegido que abre un popup, .selected): las 4 tintas se solapan en la esquina
+	   superior derecha, con la elegida delante y con su texto */
+	.header-inks.is-pick:not(.is-col) .ink,
+	.header-inks.is-stack .ink { translate: 0 0;}
+	/* la elegida sigue delante hasta que vuelven al botón (también mientras se va su texto, .is-stack) */
+	.header-inks .ink.selected { z-index: 1;}
+	.header-inks.is-pick .ink.selected .txt { max-width: 10em; padding-right: var(--unit-2); transition-delay: 0s;}
+}
+
+/* 1.2 -- Popup (de 1-EstructuraHTML) */
+/* z-index por encima del header (1000) */
+.popup { position: fixed; top: 0; left: 0; z-index: 1001; width: 100%; height: 100dvh; display: flex; flex-direction: column; align-items: center; padding: var(--unit-10); opacity: 0; visibility: hidden; pointer-events: none; overflow: auto; transition: all .4s var(--bezier);}
+.popup::after,
+.popup::before { content: ''; display: block; flex-grow: 1;}
+.popup.active { opacity: 1; visibility: visible; pointer-events: auto;}
+.popup .popup-content { position: relative; z-index: 2; width: 100%; max-width: var(--max-w-main); padding: var(--padd-main); border-radius: var(--unit); background-color: var(--c-white);}
+.popup .popup-close { position: fixed; z-index: 3; top: var(--unit-10); right: var(--unit-10); width: var(--unit-10); height: var(--unit-10); display: flex; align-items: center; justify-content: center; background-color: var(--c-white); border-radius: 100%; overflow: hidden; text-indent: -9999px; color: transparent; cursor: pointer; transition: all .4s var(--bezier);}
+.popup .popup-close::after { position: absolute;}
+.popup .popup-bg { position: fixed; top: 0; left: 0; z-index: 1; width: 100%; height: 100%; opacity: 0; background-color: #ffffff88; backdrop-filter: blur(var(--unit-10));}
+.popup .popup-bg.active { opacity: 1;}
+.popup-active,
+.popup-active body { overflow: hidden;}
+
+@container style(--size-s: true) {
+	.popup { padding: var(--unit-10) var(--unit-3);}
+	.popup .popup-content { padding: var(--unit-4);}
+	.popup .popup-close { top: var(--unit-3); right: var(--unit-3);}
+}
+
+/* 1.3 -- Icons (de 1-EstructuraHTML, solo los que se usan) */
+.icon::after { content: ''; display: block; width: var(--unit-6); height: var(--unit-6); background-position: center; background-repeat: no-repeat; background-size: contain; flex-shrink: 0;}
+.icon-b-cross::after { background-image: var(--icon-b-cross);}
+.icon-w-cross::after { background-image: var(--icon-w-cross);}
+.icon-s::after { width: var(--icon-s); height: var(--icon-s);}
+.icon-b-blur-uniform::after { background-image: var(--icon-b-blur-uniform);}
+.icon-b-blur-irregular::after { background-image: var(--icon-b-blur-irregular);}
+.icon-b-shape-circle::after { background-image: var(--icon-b-shape-circle);}
+.icon-b-shape-line::after { background-image: var(--icon-b-shape-line);}
+.icon-b-shape-cross::after { background-image: var(--icon-b-shape-cross);}
+.icon-b-shape-diamond::after { background-image: var(--icon-b-shape-diamond);}
+.icon-b-shape-square::after { background-image: var(--icon-b-shape-square);}
+.icon-w-blur-uniform::after { background-image: var(--icon-w-blur-uniform);}
+.icon-w-blur-irregular::after { background-image: var(--icon-w-blur-irregular);}
+.icon-w-shape-circle::after { background-image: var(--icon-w-shape-circle);}
+.icon-w-shape-line::after { background-image: var(--icon-w-shape-line);}
+.icon-w-shape-cross::after { background-image: var(--icon-w-shape-cross);}
+.icon-w-shape-diamond::after { background-image: var(--icon-w-shape-diamond);}
+.icon-w-shape-square::after { background-image: var(--icon-w-shape-square);}
+
+
+/* 2 -- Text */
+
+html, body, input, button, select, textarea { font-family: var(--font); font-style: normal; color: var(--c-txt);}
+html { font-size: var(--txt-html);}
+body { font-size: var(--txt-body); line-height: var(--txt-body-lh); font-weight: var(--txt-body-fw); letter-spacing: var(--txt-body-ls);}
+a, button { color: var(--c-txt);}
+
+.unit-txt h1, .txt-h1				{ font-size: var(--txt-h1); line-height: var(--txt-h1-lh); font-weight: var(--txt-h1-fw); letter-spacing: var(--txt-h1-ls);}
+.unit-txt h2, .txt-h2				{ font-size: var(--txt-h2); line-height: var(--txt-h2-lh); font-weight: var(--txt-h2-fw); letter-spacing: var(--txt-h2-ls);}
+.unit-txt h3, .txt-h3				{ font-family: var(--font-2); font-size: var(--txt-h3); line-height: var(--txt-h3-lh); font-weight: var(--txt-h3-fw); letter-spacing: var(--txt-h3-ls);}
+.unit-txt h4, .txt-h4 	 			{ font-size: var(--txt-h4); line-height: var(--txt-h4-lh); font-weight: var(--txt-h4-fw); letter-spacing: var(--txt-h4-ls);}
+.unit-txt h5, .txt-h5	 			{ font-size: var(--txt-h5); line-height: var(--txt-h5-lh); font-weight: var(--txt-h5-fw); letter-spacing: var(--txt-h5-ls);}
+.unit-txt h6, .txt-h6 	 			{ font-size: var(--txt-h6); line-height: var(--txt-h6-lh); font-weight: var(--txt-h6-fw); letter-spacing: var(--txt-h6-ls);}
+.unit-txt p, 
+.unit-txt ul, 
+.unit-txt ol, .txt-body				{ font-family: var(--font-2); font-size: var(--txt-body); line-height: var(--txt-body-lh); font-weight: var(--txt-body-fw); letter-spacing: var(--txt-body-ls);}
+.cta								{ font-family: var(--font-2); font-size: var(--txt-cta); line-height: var(--txt-cta-lh); font-weight: var(--txt-cta-fw); letter-spacing: var(--txt-cta-ls); text-decoration: none;}	 	
+.tag								{ font-size: var(--txt-tag); line-height: var(--txt-tag-lh); font-weight: var(--txt-tag-fw); letter-spacing: var(--txt-tag-ls);}	 	
+input[type=submit]					{ font-size: var(--txt-submit); line-height: var(--txt-submit-lh); font-weight: var(--txt-submit-fw); letter-spacing: var(--txt-submit-ls);}
+
+.unit-txt h1,
+.unit-txt h2,
+.unit-txt h3 { margin-bottom: var(--unit-4); margin-top: var(--unit-8);}
+.unit-txt h4 { margin-bottom: 0; margin-top: 0;}
+.unit-txt h5 { margin-bottom: var(--txt-h5-lh);}
+.unit-txt h6 { margin-bottom: var(--txt-h6-lh);}
+.unit-txt p,
+.unit-txt ul, 
+.unit-txt ol { margin-bottom: var(--txt-body-lh);}
+.unit-txt ul, 
+.unit-txt ol	{ padding-left: var(--unit-4);}
+.unit-txt li { margin-bottom: var(--unit-2);}
+.unit-txt h1:first-child,
+.unit-txt h2:first-child,
+.unit-txt h3:first-child { margin-top: 0;}
+.unit-txt h3 + h4 { margin-top: calc(0 - var(--unit-2));}
+.unit-txt p + ul { margin-top: calc(0 - var(--txt-body-lh));}
+.unit-txt :last-child { margin-bottom: 0;}
+
+/* -- Table */
+.unit-txt table { width: 100%;  border-radius: var(--unit);}
+.unit-txt tr th,
+.unit-txt tr td { padding: var(--unit-2); vertical-align: top; border: var(--border-1-b); max-width: 33%;}
+.unit-txt tr th { background-color: var(--c-black-200); text-align: left; font-size: var(--txt-h4); font-weight: var(--txt-h4-fw); line-height: var(--txt-h4-lh); letter-spacing: var(--txt-h4-ls);}
+.unit-txt tr td { font-size: var(--txt-body); font-weight: var(--txt-body-fw); line-height: var(--txt-body-lh); letter-spacing: var(--txt-body-ls);}
+
+.unit-txt a { color: var(--ink-c); text-decoration: underline; text-decoration-thickness: 0.05em; text-underline-offset: 0.15em; transition: all .4s var(--bezier);}
+.unit-txt a.hover { opacity: .4;}
+
+.txt-strong, strong, b { font-weight: var(--fw-strong);}
+.txt-italic, em, i { font-style: italic;}
+
+.txt-a-l { text-align: left;}
+.txt-a-c { text-align: center;}
+.txt-a-r { text-align: right;}
+
+.txt-upper { text-transform: uppercase;}
+
+.txt-line { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;}
+.txt-line-2 { display: -webkit-box; line-clamp: 2; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;}
+
+::selection { background-color: var(--ink-c); color: var(--ink-k);}
+
+.tag-box { background-color: var(--c-grey); padding: var(--unit-2); border-radius: var(--unit);}
+
+/* cta-box: botón con la caja de los tags (fondo gris, padding unit-2, radio unit). Con .icon .icon-s lleva un icono de 16x16.
+	.active: elegido (fondo negro; el icono pasa a su versión w, ver js/play.js) */
+.cta-box { display: inline-flex; align-items: center; justify-content: center; gap: var(--unit); background-color: var(--c-grey); padding: var(--unit-2); border-radius: var(--unit); cursor: pointer; transition: background-color .3s var(--bezier), color .3s var(--bezier);}
+.cta-box:hover { background-color: #d6d6d6;}
+.cta-box.active { background-color: var(--ink-k); color: var(--paper);}
+
+/* input-box: campo con la caja de los cta-box y la tipografía de los botones del menú (txt-h3) */
+.input-box { min-width: var(--unit-12); height: var(--unit-8); padding: 0 var(--unit-2); background-color: var(--c-grey); border: 0; border-radius: var(--unit); font-family: var(--font-2); font-size: var(--txt-h3); line-height: var(--txt-h3-lh); font-weight: var(--txt-h3-fw); letter-spacing: var(--txt-h3-ls); color: var(--c-txt); text-align: center; outline: none; field-sizing: content; -moz-appearance: textfield;}
+.input-box::-webkit-outer-spin-button,
+.input-box::-webkit-inner-spin-button { margin: 0; -webkit-appearance: none;}
+.input-box:focus { box-shadow: inset 0 0 0 .1rem var(--ink-k);}
+/* data-scrub (js/play.js): se arrastra para cambiar el valor, como en Adobe */
+.input-box[data-scrub]:not(:focus) { cursor: ew-resize; touch-action: none; user-select: none;}
+html.is-scrubbing, html.is-scrubbing * { cursor: ew-resize !important; user-select: none;}
+
+
+/* 3 -- Animation */
+
+/* 3.0 -- View (sin valor)
+	data-view: solo opacity, de 0 a 1 (como en 1-EstructuraHTML). Mismo funcionamiento que data-view="box"
+	(.view, .view-out, data-view-manual, --view-delay).
+*/
+[data-view=""] { opacity: 0; transition: opacity 1.2s var(--bezier); transition-delay: var(--view-delay, 0s);}
+[data-view=""].view { opacity: 1;}
+[data-view=""].view.view-out { opacity: 0; transition-duration: .6s;}
+
+/* 3.1 -- View box
+	data-view="box": contenedor con overflow hidden; su contenido entra desde abajo.
+	.view      -> entra (desde abajo hasta su sitio)
+	.view-out  -> sale hacia arriba
+	Por defecto se activa al entrar en pantalla (main.js).
+	Con data-view-manual lo controla el JS (p. ej. el loader del header).
+	data-view-delay="0.2" retrasa la entrada (en segundos), para escalonar líneas.
+*/
+[data-view="box"] { display: block; overflow: hidden;}
+[data-view="box"] > * { transform: translateY(105%); transition: transform 1s var(--bezier); transition-delay: var(--view-delay, 0s);}
+[data-view="box"].view > * { transform: translateY(0);}
+[data-view="box"].view.view-out > * { transform: translateY(-105%);}
+
+/* 3.2 -- View window
+	data-view="window": la caja (.unit-media) se abre como una ventana, de arriba abajo, y se cierra igual al revés.
+	Se anima el recorte de la caja (clip-path), no su alto: la foto o el vídeo de dentro no se mueve ni cambia de tamaño,
+	y lo de alrededor tampoco. "round" mantiene las esquinas redondeadas también en el borde que se mueve.
+*/
+[data-view="window"] { overflow: hidden; clip-path: inset(0 0 100% 0 round var(--unit)); transition: clip-path 1s var(--bezier);}
+[data-view="window"].view { clip-path: inset(0 0 0 0 round var(--unit));}
+
+/* 3.3 -- View lines
+	data-view-lines: main.js parte el texto en líneas, cada una en un data-view="box".
+*/
+[data-view-lines] [data-view="box"] > span { display: block;}
+
+/* mientras se vuelve a partir el texto (resize), sin animaciones */
+.is-resizing,
+.is-resizing * { transition: none !important;}
+
+@media (prefers-reduced-motion: reduce) {
+	[data-view=""],
+	[data-view="box"] > *,
+	[data-view="window"] { transition: none;}
+}
+
+
+/* 3.4 -- Cursor (de 1-EstructuraHTML)
+	#cursor sigue al ratón (js/main.js, sección 4). Aquí solo se usa su texto: un elemento con
+	data-cursor-txt="Texto" lo muestra al pasar el ratón (el punto de la plantilla no se usa: el cursor del sistema se mantiene).
+	.cursor-txt va encima del puntero para no tapar lo que señala.
+*/
+#cursor { position: fixed; top: 0; left: 0; width: 0; height: 0; z-index: 9998; display: flex; align-items: center; justify-content: center; overflow: visible; pointer-events: none;}
+#cursor .cursor-txt { position: absolute; bottom: var(--unit-3); z-index: 2; display: flex; align-items: center; justify-content: center; max-width: 0; padding: var(--unit) var(--unit-3); border-radius: var(--unit-10); white-space: nowrap; background-color: var(--c-black); color: var(--c-white); font-size: var(--txt-h6); line-height: var(--txt-h6-lh); opacity: 0; visibility: hidden; transform: scale(0); transform-origin: center bottom; transition: all .2s var(--bezier);}
+#cursor.txt .cursor-txt { max-width: max-content; opacity: 1; visibility: visible; transform: scale(1);}
+#cursor.c-black .cursor-txt { background-color: var(--c-black); color: var(--c-white);}
+#cursor.c-white .cursor-txt { background-color: var(--c-white); color: var(--c-black);}
+.window-inactive #cursor,
+.mobile-device #cursor { display: none;}
+
+
+/* 3.5 -- Header: líneas que rotan (.header-rotate, dentro de un data-view="box")
+	Las líneas van una encima de otra. .is-current: la que se ve; .is-out: la que se va (sale hacia arriba).
+	Las demás esperan debajo. Entran y salen con el mismo movimiento que data-view="box" (main.js, sección 3.1).
+*/
+.header-rotate { display: grid;}
+.header-rotate > * { grid-area: 1 / 1;}
+.header-rotate.view > :not(.is-current) { transform: translateY(105%);}
+.header-rotate.view > .is-out { transform: translateY(-105%);}
+.header-rotate.is-rotating > * { transition-delay: 0s;}
+.header-rotate > .is-reset { transition: none;}
