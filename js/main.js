@@ -219,50 +219,74 @@ fontsReady.then(() => {
 	En ese caso los vídeos arrancan con el primer toque en la pantalla.
 */
 
-const waitingVideos = new Set();   // vídeos que deberían moverse y el navegador no ha dejado
+const wantedVideos = new Set();   // vídeos que deberían estar moviéndose
 
-function playVideo(video) {
-	if (video.dataset.src) {
-		video.src = video.dataset.src;
-		video.removeAttribute('data-src');
-	}
+function loadVideo(video) {
+	if (!video.dataset.src) return;
+	video.src = video.dataset.src;
+	video.removeAttribute('data-src');
+}
+
+// tries: si el navegador lo rechaza, se vuelve a intentar unas pocas veces (con el bajo consumo de Apple, hasta que se toca la página)
+function playVideo(video, tries = 4) {
+	loadVideo(video);
 	video.muted = true;   // en los clones el atributo no siempre basta
 	if (!video.dataset.watched) {
 		video.dataset.watched = 'true';
 		video.addEventListener('playing', () => video.classList.add('is-playing'));
 	}
-	waitingVideos.add(video);
-	video.play().then(() => waitingVideos.delete(video)).catch(() => {});
+	wantedVideos.add(video);
+	video.play().catch((err) => {
+		if (err.name !== 'NotAllowedError' || tries < 1) return;
+		setTimeout(() => wantedVideos.has(video) && video.paused && playVideo(video, tries - 1), 600);
+	});
 }
 function pauseVideo(video) {
-	waitingVideos.delete(video);
+	wantedVideos.delete(video);
 	if (!video.paused) video.pause();
 }
-['touchend', 'click'].forEach((type) => document.addEventListener(type, () => {
-	waitingVideos.forEach((video) => (video.isConnected ? playVideo(video) : waitingVideos.delete(video)));
-}, { passive: true }));
+// los que se han quedado parados arrancan con un toque, o al volver a la pestaña (el navegador los para al salir)
+function wakeVideos() {
+	if (document.hidden) return;
+	wantedVideos.forEach((video) => {
+		if (!video.isConnected) wantedVideos.delete(video);
+		else if (video.paused) playVideo(video);
+	});
+}
+['touchend', 'click', 'visibilitychange'].forEach((type) => document.addEventListener(type, wakeVideos, { passive: true }));
 
-// mueve solo los vídeos que se ven (o están a punto) dentro de el; el iPhone no puede con muchos a la vez
-function videoGroup(el) {
+// de los vídeos de el, descarga los que están a punto de verse y mueve solo los que se ven
+// (el iPhone no puede con muchos a la vez)
+// root: la caja que los recorta, para mirar un poco más allá de sus bordes
+function videoGroup(el, root = null) {
 	let on = false;
 	const near = new Set();
-	const io = new IntersectionObserver((entries) => entries.forEach(({ target, isIntersecting }) => {
-		if (isIntersecting) near.add(target);
-		else near.delete(target);
-		if (isIntersecting && on) playVideo(target);
-		else pauseVideo(target);
-	}), { rootMargin: '25% 50%' });
+	const visible = new Set();
+	const watch = (set, enter, leave, options) => new IntersectionObserver((entries) => entries.forEach(({ target, isIntersecting }) => {
+		if (isIntersecting) set.add(target);
+		else set.delete(target);
+		if (!isIntersecting) leave(target);
+		else if (on) enter(target);
+	}), options);
+	const observers = [
+		watch(near, loadVideo, () => {}, { root, rootMargin: '25% 60%' }),
+		watch(visible, (video) => playVideo(video), pauseVideo, { threshold: 0.1 }),
+	];
 	return {
 		// vuelve a mirar qué vídeos hay (si ha cambiado el contenido)
 		refresh() {
-			near.forEach(pauseVideo);
+			visible.forEach(pauseVideo);
 			near.clear();
-			io.disconnect();
-			el.querySelectorAll('video').forEach((video) => io.observe(video));
+			visible.clear();
+			observers.forEach((io) => {
+				io.disconnect();
+				el.querySelectorAll('video').forEach((video) => io.observe(video));
+			});
 		},
 		toggle(value) {
 			on = value;
-			near.forEach(on ? playVideo : pauseVideo);
+			if (on) near.forEach(loadVideo);
+			visible.forEach((video) => (on ? playVideo(video) : pauseVideo(video)));
 		},
 	};
 }
@@ -819,7 +843,7 @@ if (works) {
 		</a>`).join('');
 
 	const marquee = new Marquee(slider);
-	const slideVideos = videoGroup(track);
+	const slideVideos = videoGroup(track, slider);
 	const gridVideos = videoGroup(grid);
 	slideVideos.refresh();
 

@@ -599,7 +599,9 @@ export default class HalftoneText {
 	}
 
 	loop() {
-		if (this.paused) {
+		// si se tapa a mitad de la entrada, la termina antes de parar (si no, detrás se ve el texto a medio formar)
+		const entering = this.introStart !== null && this.introDir > 0 && this.uniforms.uIntro.value < 1;
+		if (this.paused && !entering) {
 			this.raf = null;
 			return;
 		}
