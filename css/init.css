@@ -90,8 +90,8 @@
 	--txt-body-lh: 1.5em;
 	--txt-body-ls: 0;
 	--txt-cta: var(--txt-h3);
-	--txt-cta-fw: var(--txt-h3-lh);
-	--txt-cta-lh: var(--txt-h3-fw);
+	--txt-cta-fw: var(--txt-h3-fw);
+	--txt-cta-lh: var(--txt-h3-lh);
 	--txt-cta-ls: var(--txt-h3-ls);
 	--txt-tag: 1.2rem;
 	--txt-tag-fw: 300;
@@ -196,10 +196,10 @@
 	/* 8 -- Interaction */
 
 	/* 8.1 -- CTAs */
-	--cta-padd: var(--unit-2) var(--unit-4);
+	--cta-padd: var(--unit-2) var(--unit-3);
 	--cta-padd-m: var(--unit-2) var(--unit-3);
 	--cta-padd-s: var(--unit) var(--unit-2);
-	--cta-border-r: var(--unit);
+	--cta-border-r: var(--unit-10);
 
 	--cta-p-color: var(--c-black);
 	--cta-p-color-bg:  var(--c-white);

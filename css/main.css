@@ -87,8 +87,8 @@ body { background-color: var(--paper); font-family: var(--font); color: var(--c-
 	.header-inks.is-in .ink { animation: none;}
 }
 
-/* -- Idioma: a la derecha de las tintas (English / Español); en size-s, a la izquierda (EN / ES) */
-.header-nav { display: flex; align-items: flex-start; gap: var(--unit-6);}
+/* -- Idioma: a la izquierda de las tintas (English / Español); en size-s, debajo (EN / ES) */
+.header-nav { position: relative; display: flex; align-items: flex-start; gap: var(--unit-6);}
 .header-lang { transition: opacity .4s var(--bezier);}
 .header-lang > span { display: block; line-height: var(--unit-6);}
 .header-lang.hover { opacity: .4;}
@@ -114,9 +114,12 @@ body { background-color: var(--paper); font-family: var(--font); color: var(--c-
 @container style(--size-s: true) {
 	.header-name { font-size: 1.4rem;}
 
-	/* --lang-shift (main.js): lo que ocupa el texto de la tinta que tiene al lado, para no pisarlo */
-	.header-nav { flex-direction: row-reverse; gap: var(--unit-4);}
-	.header-lang { translate: calc(var(--lang-shift, 0px) * -1) 0; transition: translate .5s var(--bezier), opacity .4s var(--bezier);}
+	/* idioma: debajo del menú (sin ocupar alto en el header). Se mueve a la vez que la última tinta (K), que es la que tiene encima:
+	   baja cuando el menú se despliega (.is-col) y sube cuando las tintas se solapan arriba, en una sección */
+	.header-lang { position: absolute; top: calc(var(--unit-9) + var(--unit-3)); right: 0; width: var(--unit-6); text-align: center; transition: translate .5s var(--bezier), opacity .4s var(--bezier);}
+	.header-nav:has(.header-inks.is-pick) .header-lang,
+	.header-nav:has(.header-inks.is-stack) .header-lang { translate: 0 calc(var(--unit-3) * -1);}
+	.header-nav:has(.header-inks.is-col) .header-lang { translate: 0 calc(var(--unit-30) - var(--unit-3)); transition-delay: .12s, 0s;}
 	.header-lang-l { display: none;}
 	.header-lang-s { display: inline;}
 
@@ -330,18 +333,18 @@ html.is-scrubbing, html.is-scrubbing * { cursor: ew-resize !important; user-sele
 .mobile-device #cursor { display: none;}
 
 
-/* -- Nombre y etiquetas junto al ratón (slider de Work, js/hover-tags.js)
-	.is-in: se ven. El sitio de cada una (transform) lo pone el JS; la entrada y la salida, el span de dentro (--i: orden).
+/* -- Nombre y etiquetas junto al ratón (slider de Work, js/hover-tags.js): una píldora con el nombre y, debajo, las etiquetas
+	.is-in: se ve. El sitio (transform) lo pone el JS en .hover-tags; la entrada y la salida, .hover-tags-box.
 */
-.hover-tags { position: fixed; top: 0; left: 0; z-index: 9998; width: 0; height: 0; pointer-events: none;}
-.hover-tags-item { position: absolute; top: 0; left: 0; width: max-content; will-change: transform;}
-.hover-tags-item > span { display: block; opacity: 0; transform: scale(.01); transition: opacity .18s var(--bezier), transform .18s var(--bezier);}
-.hover-tags.is-in .hover-tags-item > span { opacity: 1; transform: scale(1); transition-duration: .35s; transition-delay: calc(.06s + var(--i, -1) * .04s);}
-.hover-tags-title { max-width: 18rem; padding: var(--unit-2) var(--unit-4); border-radius: var(--unit-6); background-color: var(--c-black); color: var(--c-white); font-size: var(--txt-h6); line-height: 1.2em; text-align: center; text-wrap: balance;}
-.hover-tags-tag { padding: var(--unit-2); border-radius: var(--unit); background-color: var(--c-white); white-space: nowrap;}
+.hover-tags { position: fixed; top: 0; left: 0; z-index: 9998; width: max-content; pointer-events: none; will-change: transform;}
+.hover-tags-box { padding: 1rem var(--unit-4); border-radius: 1.8rem; background-color: var(--c-black); color: #bbb; font-size: var(--txt-h6); line-height: 1.2em; text-align: center; white-space: nowrap; opacity: 0; transform: scale(.01); transform-origin: center bottom; transition: opacity .2s var(--bezier), transform .2s var(--bezier);}
+.hover-tags.is-in .hover-tags-box { opacity: 1; transform: scale(1);}
+.hover-tags-box > span { display: block;}
+.hover-tags-title { color: var(--c-white);}
+.hover-tags-title + .hover-tags-line { margin-top: var(--unit);}
 .mobile-device .hover-tags { display: none;}
 @media (prefers-reduced-motion: reduce) {
-	.hover-tags-item > span { transition-duration: 0s !important; transition-delay: 0s !important;}
+	.hover-tags-box { transition: none;}
 }
 
 

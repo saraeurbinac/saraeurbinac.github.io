@@ -15,9 +15,9 @@
 .box { padding: var(--h-header) 0 var(--unit-6);}
 
 /* -- Halftone */
-/* sin padding arriba: su alto no depende de --h-header (si cambia el header, p. ej. al salir .header-name,
-   el canvas no tiene que redimensionarse; el texto va abajo, así que no hace falta) */
-.box-halftone { position: fixed; top: 0; left: 0; z-index: 1; width: 100%; height: 100dvh; padding-top: 0;}
+/* sin padding: el canvas ocupa toda la pantalla. Arriba, para que no dependa de --h-header (si cambia el header, p. ej. al salir
+   .header-name, no tiene que redimensionarse); abajo, para no cortar los puntos (el margen lo lleva .unit-halftone, units.css) */
+.box-halftone { position: fixed; top: 0; left: 0; z-index: 1; width: 100%; height: 100dvh; padding: 0;}
 
 .box-text { position: fixed; top: 0; left: 0; z-index: 2; width: 100%; height: 100dvh;}
 
@@ -153,8 +153,8 @@
 .play-backdrop,
 .play-controls-toggle { display: none;}
 
-/* compartir: como un tag, en negro */
-.play-share { padding: var(--unit-2); border-radius: var(--unit); background-color: var(--ink-k); color: var(--paper); font-family: var(--font); white-space: nowrap; cursor: pointer; transition: background-color .3s var(--bezier);}
+/* compartir: una píldora negra, como el cursor-txt */
+.play-share { padding: var(--unit) var(--unit-4); border-radius: var(--unit-10); background-color: var(--ink-k); color: var(--paper); white-space: nowrap; cursor: pointer; transition: background-color .3s var(--bezier);}
 .play-share.hover { background-color: var(--ink-c);}
 .play-share-s { display: none;}
 
@@ -201,7 +201,7 @@
 
 	/* compartir: fuera de los controles, a la derecha (Controls queda a la izquierda) */
 	.play-share-l { display: none;}
-	.play-share-s { display: block; position: absolute; right: calc(var(--padd-main) + var(--padd)); bottom: var(--play-toggle); z-index: 3; margin-bottom: calc((var(--unit-6) - var(--txt-tag-lh) - var(--unit-4)) / 2); opacity: 0; transition: opacity .4s var(--bezier), background-color .3s var(--bezier);}
+	.play-share-s { display: block; position: absolute; right: calc(var(--padd-main) + var(--padd)); bottom: var(--play-toggle); z-index: 3; margin-bottom: calc((var(--unit-6) - var(--txt-h3-lh) - var(--unit-2)) / 2); opacity: 0; transition: opacity .4s var(--bezier), background-color .3s var(--bezier);}
 	.box-play.active .play-share-s { opacity: 1; transition-delay: 1.4s, 0s;}
 
 	.play-controls-toggle { position: absolute; left: calc(var(--padd-main) + var(--padd)); bottom: var(--play-toggle); z-index: 3; display: flex; align-items: center; gap: var(--unit-2); opacity: 0; cursor: pointer; transition: opacity .4s var(--bezier);}

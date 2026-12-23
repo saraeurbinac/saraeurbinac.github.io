@@ -2,7 +2,7 @@
 	Contenido de la web: content.json (en la raíz). Se edita con el gestor, /admin.
 		Los textos traducidos son { es, en } (ver js/i18n.js); el formato completo está en admin/admin.js.
 		about     texto, foto y pie
-		contact   texto, correo, enlace para mensajes, vídeo y pie
+		contact   texto, correo, vídeo y pie
 		tags      lista común de etiquetas · ui: textos fijos (menú, Play...)
 		projects  lista de proyectos (ver el formato en admin/admin.js o en el propio content.json):
 		          id, title, year, tags, description (párrafos), credits [['Label', 'value']], folder, media

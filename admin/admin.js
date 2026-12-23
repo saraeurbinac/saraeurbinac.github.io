@@ -17,7 +17,7 @@
 	Idiomas: los textos traducidos son { es, en } (js/i18n.js). El selector ES / EN de arriba elige el que se ve y se edita.
 	Formato de content.json (T = texto traducido)
 		about     { text: T de ['párrafo', ...], photo: 'img/archivo.jpg', caption: T }
-		contact   { text: T de ['párrafo', ...], email, emailLabel: T, dm: 'https://...', dmLabel: T, video: 'video/archivo.mp4', caption: T }
+		contact   { text: T de ['párrafo', ...], email, emailLabel: T, video: 'video/archivo.mp4', caption: T }
 		projects  [{ id, slug, title: T, year, description: T de ['párrafo', ...], tags: [id de una etiqueta, ...],
 		             credits: T de [['Label', 'valor'], ...] (opcional), folder, media, mediaS }]
 		          slug: su dirección, /work/<slug>
@@ -380,13 +380,13 @@ const list2 = (value) => Object.fromEntries(LANGS.map((l) => [l, structuredClone
 
 function normalize(json) {
 	const about = json.about || {};
-	const contact = json.contact || {};
+	const { dm, dmLabel, ...contact } = json.contact || {};   // dm: el enlace para mensajes, que ya no se usa
 	const out = {
 		...json,
 		about: { ...about, text: list2(about.text), photo: about.photo || '', caption: text2(about.caption) },
 		contact: {
 			...contact, text: list2(contact.text), email: contact.email || '', emailLabel: text2(contact.emailLabel),
-			dm: contact.dm || '', dmLabel: text2(contact.dmLabel), video: contact.video || '', caption: text2(contact.caption),
+			video: contact.video || '', caption: text2(contact.caption),
 		},
 		projects: (json.projects || []).map((p) => ({
 			...p,
@@ -550,7 +550,7 @@ function missingTexts() {
 		if (empty(value[l]) && LANGS.some((other) => !empty(value[other]))) out.push({ lang: l, where });
 	});
 	['text', 'caption'].forEach((key) => look(data.about[key], 'About'));
-	['text', 'emailLabel', 'dmLabel', 'caption'].forEach((key) => look(data.contact[key], 'Contact'));
+	['text', 'emailLabel', 'caption'].forEach((key) => look(data.contact[key], 'Contact'));
 	data.projects.forEach((p) => ['title', 'description', 'credits'].forEach((key) => look(p[key], tr(p.title, lang) || 'Sin título')));
 	const used = new Set(data.projects.flatMap((p) => p.tags));
 	data.tags.filter((tag) => used.has(tag.id)).forEach((tag) => look(tag, 'Categorías'));
@@ -685,14 +685,12 @@ function viewContact() {
 	const contact = data.contact;
 
 	bindText($('[data-field="contact.text"]', view), contact.text, { paragraphs: true });
-	['emailLabel', 'dmLabel', 'caption'].forEach((key) => bindText($(`[data-text="${key}"]`, view), contact[key]));
-	['email', 'dm'].forEach((key) => {
-		const input = $(`[data-field="contact.${key}"]`, view);
-		input.value = contact[key];
-		input.addEventListener('input', () => {
-			contact[key] = input.value.trim();
-			setDirty();
-		});
+	['emailLabel', 'caption'].forEach((key) => bindText($(`[data-text="${key}"]`, view), contact[key]));
+	const email = $('[data-field="contact.email"]', view);
+	email.value = contact.email;
+	email.addEventListener('input', () => {
+		contact.email = email.value.trim();
+		setDirty();
 	});
 
 	const video = $('[data-contact-video-media]', view);

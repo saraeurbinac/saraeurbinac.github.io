@@ -91,6 +91,8 @@
                             </a>
                         </div>
                         <div class="header-nav">
+                        <!-- header-lang: cambia de idioma (js/main.js, 1.1). En size-s va debajo del menú y dice ES / EN -->
+                        <a href="/en" class="header-lang txt-body" hreflang="en" data-view="box" data-view-manual data-view-delay="0.3" data-loader-next><span><span class="header-lang-l">English</span><span class="header-lang-s">EN</span></span></a>
                         <!-- header inks: en size-s las 4 tintas forman el botón de menú y se despliegan en columna -->
                         <div class="header-inks txt-h3">
                             <button type="button" class="header-inks-toggle" aria-label="Menú" aria-expanded="false"></button>
@@ -99,8 +101,6 @@
                             <a href="/contact" class="ink ink-y" data-popup="contact"><span class="txt" data-i18n="nav.contact">Contacto</span></a>
                             <a href="/play" class="ink ink-k" data-popup="play"><span class="txt" data-i18n="nav.play">Play</span></a>
                         </div>
-                        <!-- header-lang: cambia de idioma (js/main.js, 1.1). En size-s va a la izquierda del menú y dice ES / EN -->
-                        <a href="/en" class="header-lang txt-body" hreflang="en" data-view="box" data-view-manual data-view-delay="0.3" data-loader-next><span><span class="header-lang-l">English</span><span class="header-lang-s">EN</span></span></a>
                         </div>
                     </div>
                 </div>
@@ -192,12 +192,9 @@
                         <div class="box-text-in col6-12 col12-12-s p-h">
                             <div class="row f-row j-e">
                                 <div class="col4-6 col5-6-m col12-12-s f-col a-e a-s-s g-10">
-                                    <div class="box-text-contact txt-h3 col3-4 col4-4-m f-row a-b j-b f-w g-4" data-view-lines data-view-manual data-content="contact-text">
+                                    <div class="box-text-contact txt-h3 col3-4 col4-4-m f-col a-s g-4" data-view-lines data-view-manual data-content="contact-text">
                                         <p>Di hola :)</p>
-                                        <div class="f-col a-e">
-                                            <p><a href="mailto:saraeurbinac@gmail.com">Escríbeme</a></p>
-                                            <p><a href="#">Mándame un DM</a></p>
-                                        </div>
+                                        <p><a href="mailto:saraeurbinac@gmail.com">Escríbeme</a></p>
                                     </div>
                                     <div class="box-contact-media f-col a-e col3-4 col4-4-m">
                                         <div class="unit-media" data-view="window" data-view-manual>
@@ -301,14 +298,14 @@
                             <input type="number" class="play-input input-box" data-scrub data-play="frequency" min="4" max="60" step="1" inputmode="numeric">
                         </label>
                     </div>
-                    <button type="button" class="play-share play-share-l tag" data-play-share data-i18n="play.share">Compartir</button>
+                    <button type="button" class="play-share play-share-l txt-h3" data-play-share data-i18n="play.share">Compartir</button>
                 </div>
                 <!-- aviso: "Control everything here", encima de la barra (en size-s, encima del botón Controls). Se va al usar los controles -->
                 <p class="play-hint play-hint-controls" aria-hidden="true" data-i18n="play.hint-controls">Contrólalo todo aquí</p>
                 <!-- size-s: abre y cierra los controles (Controls / Close: un texto empuja al otro, boxes.css) -->
                 <button type="button" class="play-controls-toggle txt-h3" data-play-controls aria-controls="play-panel" aria-expanded="false"><span class="txt"><span data-i18n="play.controls">Controles</span><span data-i18n="play.close" aria-hidden="true">Cerrar</span></span></button>
                 <!-- compartir la imagen en jpg (js/play.js): en escritorio va en la barra (.play-share-l); en size-s, abajo a la derecha -->
-                <button type="button" class="play-share play-share-s tag" data-play-share data-i18n="play.share">Compartir</button>
+                <button type="button" class="play-share play-share-s txt-h3" data-play-share data-i18n="play.share">Compartir</button>
             </section>
 
         </main>

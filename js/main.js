@@ -111,12 +111,9 @@ function renderTexts() {
 	setHtml(document.querySelector('[data-content="about-text"]'), paragraphs(about.text));
 	setHtml(document.querySelector('[data-content="about-caption"]'), paragraphs(about.caption));
 	setHtml(document.querySelector('[data-content="contact-caption"]'), paragraphs(contact.caption));
-	// contact: texto a la izquierda y, a la derecha, los enlaces (correo y mensaje directo)
-	const links = [
-		contact.email && `<p><a href="mailto:${contact.email}">${tr(contact.emailLabel, lang) || contact.email}</a></p>`,
-		tr(contact.dmLabel, lang) && `<p><a href="${contact.dm || '#'}"${contact.dm ? ' target="_blank" rel="noopener"' : ''}>${tr(contact.dmLabel, lang)}</a></p>`,
-	].filter(Boolean).join('');
-	if (contact.text) setHtml(document.querySelector('[data-content="contact-text"]'), `${paragraphs(contact.text)}<div class="f-col a-e">${links}</div>`);
+	// contact: el texto y, debajo, el correo
+	const mail = contact.email ? `<p><a href="mailto:${contact.email}">${tr(contact.emailLabel, lang) || contact.email}</a></p>` : '';
+	if (contact.text) setHtml(document.querySelector('[data-content="contact-text"]'), paragraphs(contact.text) + mail);
 
 	document.querySelectorAll('a.ink[data-popup]').forEach((ink) => { ink.href = buildPath({ lang, section: ink.dataset.popup }); });
 	document.querySelectorAll('.header-logo').forEach((logo) => { logo.href = buildPath({ lang }); });
@@ -762,12 +759,7 @@ const menuClear = () => {
 const menuState = (...classes) => {
 	inks.classList.remove('is-col', 'is-labels', 'is-pick', 'is-stack');
 	inks.classList.add(...classes);
-	// el botón de idioma, a la izquierda del menú, deja sitio al texto de la tinta que tiene al lado
-	const ink = classes.includes('is-pick') ? menuPicked : classes.includes('is-labels') && inks.querySelector('.ink');
-	const txt = ink && ink.querySelector('.txt');
-	inks.parentElement.style.setProperty('--lang-shift', txt ? `calc(${txt.scrollWidth}px + var(--unit-2))` : '0px');
 };
-onLang.push(() => inks && menuState(...['is-col', 'is-labels', 'is-pick', 'is-stack'].filter((c) => inks.classList.contains(c))));
 
 // vuelta al botón: se apilan y, al terminar, queda en forma de botón
 function menuToButton(wait) {
