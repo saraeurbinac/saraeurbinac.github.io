@@ -142,7 +142,8 @@
 			"media": [
 				{
 					"src": "Neo-3.jpg",
-					"wide": true
+					"wide": true,
+					"slider": false
 				},
 				"taller-neo.mp4",
 				"Neo-2.jpg",
