@@ -3,16 +3,29 @@
 	2 columnas (1 en size-s), con dos tamaños fijos (la imagen se recorta con object-fit: cover):
 		horizontal  1 col, 1 unidad de alto
 		vertical    1 col, proporción 4/5 (PORTRAIT) = 2 unidades (2 horizontales + gap = 1 vertical)
-		wide        todas las columnas, proporción 16/9 (WIDE) (wide: true en content.json).
-					Con 1 columna (size-s) se ve como las demás: horizontal o vertical según la imagen
+		wide        todas las columnas, proporción 3/2 (WIDE) (wide: true en content.json).
+	Con 1 columna (size-s) cada una ocupa todo el ancho: horizontal 3/2 (LANDSCAPE_S) o vertical 4/5, según la imagen.
 	La orientación sale de la imagen (cell.ratio = ancho / alto; más alta que ancha = vertical; si no, horizontal).
-	Orden: el de content.json, pero rellenando huecos (arrangeGrid).
+	Orden: el de content.json, pero rellenando huecos (arrangeGrid). Con 1 columna puede tener el suyo (orderForMobile).
 */
 
 // proporción (ancho / alto) de las verticales; las horizontales salen de ella
 export const PORTRAIT = 4 / 5;
 // proporción de las anchas (solo con 2 columnas; en size-s van como las demás)
 export const WIDE = 3 / 2;
+// proporción de las horizontales con 1 columna (size-s)
+export const LANDSCAPE_S = 3 / 2;
+
+// orden con 1 columna: names es la lista de archivos en su orden (mediaS en content.json). Sin ella, el de escritorio.
+// Lo que no esté en la lista (p. ej. una foto añadida después) va al final. nameOf: de un elemento a su archivo
+export function orderForMobile(items, names, nameOf = (item) => item.src) {
+	if (!names || !names.length) return items;
+	const at = (item) => {
+		const i = names.indexOf(nameOf(item));
+		return i < 0 ? names.length : i;
+	};
+	return items.map((item, i) => ({ item, i })).sort((a, b) => at(a.item) - at(b.item) || a.i - b.i).map(({ item }) => item);
+}
 
 export const unitsOf = (cell, cols = 2) => ((cell.wide && cols > 1) || (cell.ratio || 0.75) < 1 ? 2 : 1); // sin cargar aún: vertical
 
@@ -60,13 +73,23 @@ export function arrangeGrid(cells, cols) {
 
 // posición de cada celda (en px) para un ancho dado: [{ cell, left, top, width, height }] y el alto total
 export function layoutCells(cells, { cols = 2, width, gap = 0 }) {
+	if (cols < 2) {
+		let top = 0;
+		const boxes = cells.map((cell) => {
+			const height = width / (unitsOf(cell, 1) === 2 ? PORTRAIT : LANDSCAPE_S);
+			const box = { cell, left: 0, top, width, height };
+			top += height + gap;
+			return box;
+		});
+		return { boxes, height: Math.max(0, top - gap) };
+	}
 	const colW = (width - gap * (cols - 1)) / cols;
 	const short = (colW / PORTRAIT - gap) / 2;   // alto de 1 unidad (una vertical, PORTRAIT, mide 2 unidades + gap)
 	const step = short + gap;
 	const heights = new Array(cols).fill(0);   // en unidades
 	let offset = 0;                            // px que suman las anchas (no van en unidades)
 	const boxes = arrangeGrid(cells, cols).map((cell) => {
-		if (cell.wide && cols > 1) {
+		if (cell.wide) {
 			// ancha: debajo de la columna más alta; las dos siguen igualadas debajo de ella
 			const row = Math.max(...heights);
 			const top = row * step + offset;

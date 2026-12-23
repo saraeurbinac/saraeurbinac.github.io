@@ -570,11 +570,11 @@ export default class HalftoneText {
 		this.dirty = true;
 	}
 
-	// (re)lanza la animación de entrada
-	playIntro() {
+	// (re)lanza la animación de entrada (seconds: duración; por defecto, data-halftone-intro)
+	playIntro(seconds) {
 		this.introStart = performance.now();
 		this.introDir = 1;
-		this.introDur = this.params.intro;
+		this.introDur = seconds || this.params.intro;
 		this.uniforms.uIntro.value = this.params.intro ? 0 : 1;
 		this.dirty = true;
 	}

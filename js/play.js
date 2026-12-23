@@ -160,6 +160,13 @@ export default class PlayBitmap {
 		this.queue();
 	}
 
+	// lo que se ve en el lienzo, como archivo jpg (al momento: Safari solo deja compartir justo después de un clic)
+	toFile(name) {
+		this.draw();
+		const data = atob(this.canvas.toDataURL('image/jpeg', 0.92).split(',')[1]);
+		return new File([Uint8Array.from(data, (ch) => ch.charCodeAt(0))], name, { type: 'image/jpeg' });
+	}
+
 	queue() {
 		if (this.frame) return;
 		this.frame = requestAnimationFrame(() => {
@@ -380,11 +387,29 @@ export function createPlay(section) {
 		section.classList.toggle('is-controls', open);
 		if (!toggle) return;
 		toggle.setAttribute('aria-expanded', open);
-		const label = toggle.querySelector('.txt');
-		if (label) label.textContent = open ? label.dataset.open : label.dataset.closed;
+		// el cambio de texto lo anima el CSS (.is-controls)
+		[...toggle.querySelector('.txt').children].forEach((el, i) => el.setAttribute('aria-hidden', open ? i === 0 : i === 1));
 	}
 	section.addEventListener('click', (e) => {
 		if (e.target.closest('[data-play-controls]')) setControls(!section.classList.contains('is-controls'));
+	});
+
+	// compartir: la imagen en jpg. En táctil abre el menú de compartir del móvil; en escritorio (o si no se puede), se descarga
+	section.addEventListener('click', async (e) => {
+		if (!e.target.closest('[data-play-share]')) return;
+		const file = bitmap.toFile('sara-urbina-play.jpg');
+		if (matchMedia('(pointer: coarse)').matches && navigator.canShare?.({ files: [file] })) {
+			try {
+				return await navigator.share({ files: [file] });
+			} catch (err) {
+				if (err.name === 'AbortError') return;   // se ha cerrado el menú sin compartir
+			}
+		}
+		const link = document.createElement('a');
+		link.href = URL.createObjectURL(file);
+		link.download = file.name;
+		link.click();
+		setTimeout(() => URL.revokeObjectURL(link.href), 10000);
 	});
 
 	/*

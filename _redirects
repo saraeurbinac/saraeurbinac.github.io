@@ -1,5 +1,8 @@
-# Netlify: las secciones son parte de la misma página (js/main.js, 5.2)
-/about    /index.html  200
-/work     /index.html  200
-/contact  /index.html  200
-/play     /index.html  200
+# Netlify: las secciones y los proyectos son parte de la misma página (js/main.js, 5.2)
+/about      /index.html  200
+/work       /index.html  200
+/work/*     /index.html  200
+/contact    /index.html  200
+/play       /index.html  200
+/en         /index.html  200
+/en/*       /index.html  200

@@ -56,16 +56,17 @@
 	.is-project    hay un proyecto abierto: las imágenes del slider hacen fundido,
 	               entra el proyecto (la capa blanca con blur, .works-bg, ya está desde que se abre el slider)
 */
-.box-works { position: fixed; top: 0; left: 0; z-index: 3; width: 100%; height: 100dvh; padding: 0; overflow: hidden; visibility: hidden; pointer-events: none; transition: visibility 0s 1.8s;}
+/* al salir va más deprisa que al entrar (SWITCH.out en main.js: .8s): después se ve el nombre del fondo */
+.box-works { position: fixed; top: 0; left: 0; z-index: 3; width: 100%; height: 100dvh; padding: 0; overflow: hidden; visibility: hidden; pointer-events: none; transition: visibility 0s 1s;}
 .box-works.active { visibility: visible; transition-delay: 0s;}
 .box-works > .col-main { position: relative; display: flex; align-items: center; height: 100%;}
 
 /* slider: centrado en la vertical de la pantalla; cada item 60dvh de alto (ancho por col*-12) */
 .works-slider { height: auto; touch-action: pinch-zoom; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;}
 .works-item { display: block; height: 60dvh; transition: opacity .6s var(--bezier); transition-delay: calc(var(--i, 0) * .06s);}
-.works-item .unit-media { position: relative; display: block; opacity: 0; transition: opacity 1s var(--bezier); transition-delay: calc(var(--i, 0) * .15s);}
+.works-item .unit-media { position: relative; display: block; opacity: 0; transition: opacity .6s var(--bezier); transition-delay: calc(var(--i, 0) * .05s);}
 .box-works.active .works-item { pointer-events: auto;}
-.box-works.active .works-item .unit-media { opacity: 1;}
+.box-works.active .works-item .unit-media { opacity: 1; transition-duration: 1s; transition-delay: calc(var(--i, 0) * .15s);}
 .box-works.is-project .works-item { opacity: 0; pointer-events: none;}
 
 /* proyecto */
@@ -152,6 +153,11 @@
 .play-backdrop,
 .play-controls-toggle { display: none;}
 
+/* compartir: como un tag, en negro */
+.play-share { padding: var(--unit-2); border-radius: var(--unit); background-color: var(--ink-k); color: var(--paper); font-family: var(--font); white-space: nowrap; cursor: pointer; transition: background-color .3s var(--bezier);}
+.play-share.hover { background-color: var(--ink-c);}
+.play-share-s { display: none;}
+
 /* avisos (.play-hint): con la estética del cursor-txt (píldora negra, texto blanco, txt-h6)
 	.is-in: se ve (los pone js/play.js al abrir Play; se quitan al escribir o al usar los controles)
 	.play-hint-txt         debajo del texto
@@ -185,10 +191,23 @@
 	.box-play.active.is-controls .play-panel { opacity: 1; translate: 0 0; visibility: visible; transition-delay: .15s, .15s, 0s;}
 	.play-row { display: flex; align-items: center; gap: var(--play-gap);}
 
+	/* Controls / Close: el texto que se va sube y el nuevo entra desde abajo (como data-view="box") */
+	.play-controls-toggle .txt { display: grid; overflow: hidden; text-align: left;}
+	.play-controls-toggle .txt > * { grid-area: 1 / 1; transition: transform .5s var(--bezier);}
+	.play-controls-toggle .txt > :last-child,
+	.box-play.is-controls .play-controls-toggle .txt > :last-child { transform: translateY(0);}
+	.box-play:not(.is-controls) .play-controls-toggle .txt > :last-child { transform: translateY(105%);}
+	.box-play.is-controls .play-controls-toggle .txt > :first-child { transform: translateY(-105%);}
+
+	/* compartir: fuera de los controles, a la derecha (Controls queda a la izquierda) */
+	.play-share-l { display: none;}
+	.play-share-s { display: block; position: absolute; right: calc(var(--padd-main) + var(--padd)); bottom: var(--play-toggle); z-index: 3; margin-bottom: calc((var(--unit-6) - var(--txt-tag-lh) - var(--unit-4)) / 2); opacity: 0; transition: opacity .4s var(--bezier), background-color .3s var(--bezier);}
+	.box-play.active .play-share-s { opacity: 1; transition-delay: 1.4s, 0s;}
+
 	.play-controls-toggle { position: absolute; left: calc(var(--padd-main) + var(--padd)); bottom: var(--play-toggle); z-index: 3; display: flex; align-items: center; gap: var(--unit-2); opacity: 0; cursor: pointer; transition: opacity .4s var(--bezier);}
-	.play-controls-toggle::after { content: ''; display: block; width: var(--unit-6); height: var(--unit-6); border-radius: 100%; background-color: var(--c-grey);}
+	.play-controls-toggle::before { content: ''; display: block; width: var(--unit-6); height: var(--unit-6); border-radius: 100%; background-color: var(--c-grey);}
 	.box-play.active .play-controls-toggle { opacity: 1; transition-delay: 1.4s;}
-	.play-hint-controls { left: auto; right: calc(var(--padd-main) + var(--padd)); bottom: calc(var(--play-toggle) + var(--unit-6) + var(--unit-3)); translate: 0 0; transform-origin: right bottom;}
+	.play-hint-controls { left: calc(var(--padd-main) + var(--padd)); bottom: calc(var(--play-toggle) + var(--unit-6) + var(--unit-3)); translate: 0 0; transform-origin: right bottom;}
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -196,6 +215,7 @@
 	.play-panel,
 	.play-backdrop,
 	.play-controls-toggle,
+	.play-controls-toggle .txt > *,
 	.play-hint { transition-duration: 0s !important;}
 }
 

@@ -65,7 +65,7 @@ body { background-color: var(--paper); font-family: var(--font); color: var(--c-
 .header-inks .ink.ink-y::before { background-color: var(--ink-y);}
 .header-inks .ink.ink-k::before { background-color: var(--ink-k);}
 
-.header-inks .ink .txt { max-width: 0; overflow: hidden; transition: all .4s var(--bezier);}
+.header-inks .ink .txt { max-width: 0; overflow: hidden; white-space: nowrap; transition: all .4s var(--bezier);}
 .header-inks .ink.hover .txt,
 .header-inks .ink.active .txt { padding-left: var(--unit-2); max-width: 10em;}
 
@@ -87,6 +87,13 @@ body { background-color: var(--paper); font-family: var(--font); color: var(--c-
 	.header-inks.is-in .ink { animation: none;}
 }
 
+/* -- Idioma: a la derecha de las tintas (English / Español); en size-s, a la izquierda (EN / ES) */
+.header-nav { display: flex; align-items: flex-start; gap: var(--unit-6);}
+.header-lang { transition: opacity .4s var(--bezier);}
+.header-lang > span { display: block; line-height: var(--unit-6);}
+.header-lang.hover { opacity: .4;}
+.header-lang-s { display: none;}
+
 /* -- Menú de tintas (size-s)
 	Las 4 tintas apiladas forman el botón (var(--unit-6) x var(--unit-9)): cada una 4px más abajo
 	que la anterior, C detrás y K delante.
@@ -106,7 +113,13 @@ body { background-color: var(--paper); font-family: var(--font); color: var(--c-
 
 @container style(--size-s: true) {
 	.header-name { font-size: 1.4rem;}
-	
+
+	/* --lang-shift (main.js): lo que ocupa el texto de la tinta que tiene al lado, para no pisarlo */
+	.header-nav { flex-direction: row-reverse; gap: var(--unit-4);}
+	.header-lang { translate: calc(var(--lang-shift, 0px) * -1) 0; transition: translate .5s var(--bezier), opacity .4s var(--bezier);}
+	.header-lang-l { display: none;}
+	.header-lang-s { display: inline;}
+
 	.header-inks { position: relative; display: block; width: var(--unit-6); height: var(--unit-9);}
 	.header-inks-toggle { position: absolute; top: 0; left: 0; z-index: 2; display: block; width: 100%; height: 100%; cursor: pointer;}
 	.header-inks.open .header-inks-toggle { pointer-events: none;}
@@ -315,6 +328,21 @@ html.is-scrubbing, html.is-scrubbing * { cursor: ew-resize !important; user-sele
 #cursor.c-white .cursor-txt { background-color: var(--c-white); color: var(--c-black);}
 .window-inactive #cursor,
 .mobile-device #cursor { display: none;}
+
+
+/* -- Nombre y etiquetas junto al ratón (slider de Work, js/hover-tags.js)
+	.is-in: se ven. El sitio de cada una (transform) lo pone el JS; la entrada y la salida, el span de dentro (--i: orden).
+*/
+.hover-tags { position: fixed; top: 0; left: 0; z-index: 9998; width: 0; height: 0; pointer-events: none;}
+.hover-tags-item { position: absolute; top: 0; left: 0; width: max-content; will-change: transform;}
+.hover-tags-item > span { display: block; opacity: 0; transform: scale(.01); transition: opacity .18s var(--bezier), transform .18s var(--bezier);}
+.hover-tags.is-in .hover-tags-item > span { opacity: 1; transform: scale(1); transition-duration: .35s; transition-delay: calc(.06s + var(--i, -1) * .04s);}
+.hover-tags-title { max-width: 18rem; padding: var(--unit-2) var(--unit-4); border-radius: var(--unit-6); background-color: var(--c-black); color: var(--c-white); font-size: var(--txt-h6); line-height: 1.2em; text-align: center; text-wrap: balance;}
+.hover-tags-tag { padding: var(--unit-2); border-radius: var(--unit); background-color: var(--c-white); white-space: nowrap;}
+.mobile-device .hover-tags { display: none;}
+@media (prefers-reduced-motion: reduce) {
+	.hover-tags-item > span { transition-duration: 0s !important; transition-delay: 0s !important;}
+}
 
 
 /* 3.5 -- Header: líneas que rotan (.header-rotate, dentro de un data-view="box")

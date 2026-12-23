@@ -7,7 +7,7 @@
         <meta name="author" content="Sara Urbina">
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
-        <title>Sara Urbina — Graphic designer</title>
+        <title>Sara Urbina — Diseñadora gráfica</title>
 
         <!-- cada sección tiene su url (/about, /work...): así los archivos se buscan siempre desde la raíz -->
         <base href="/">
@@ -82,21 +82,25 @@
                                     <h1>Sara Urbina</h1>
                                 </div>
                                 <div class="txt-h3" data-view="box" data-view-manual data-loader-next>
-                                    <p>Graphic designer</p>
+                                    <p data-i18n="header.role">Diseñadora gráfica</p>
                                 </div>
                                 <div class="txt-h3 header-rotate" data-view="box" data-view-manual data-view-delay="0.2" data-loader-next>
-                                    <p class="is-current">From Caracas, Venezuela</p>
-                                    <p>Based in Madrid, Spain</p>
+                                    <p class="is-current" data-i18n="header.from">De Caracas, Venezuela</p>
+                                    <p data-i18n="header.based">Vivo en Madrid, España</p>
                                 </div>
                             </a>
                         </div>
+                        <div class="header-nav">
                         <!-- header inks: en size-s las 4 tintas forman el botón de menú y se despliegan en columna -->
                         <div class="header-inks txt-h3">
                             <button type="button" class="header-inks-toggle" aria-label="Menú" aria-expanded="false"></button>
-                            <a href="/about" class="ink ink-c" data-popup="about"><span class="txt">About</span></a>
-                            <a href="/work" class="ink ink-m" data-popup="work"><span class="txt">Work</span></a>
-                            <a href="/contact" class="ink ink-y" data-popup="contact"><span class="txt">Contact</span></a>
-                            <a href="/play" class="ink ink-k" data-popup="play"><span class="txt">Play</span></a>
+                            <a href="/about" class="ink ink-c" data-popup="about"><span class="txt" data-i18n="nav.about">Sobre mí</span></a>
+                            <a href="/work" class="ink ink-m" data-popup="work"><span class="txt" data-i18n="nav.work">Proyectos</span></a>
+                            <a href="/contact" class="ink ink-y" data-popup="contact"><span class="txt" data-i18n="nav.contact">Contacto</span></a>
+                            <a href="/play" class="ink ink-k" data-popup="play"><span class="txt" data-i18n="nav.play">Play</span></a>
+                        </div>
+                        <!-- header-lang: cambia de idioma (js/main.js, 1.1). En size-s va a la izquierda del menú y dice ES / EN -->
+                        <a href="/en" class="header-lang txt-body" hreflang="en" data-view="box" data-view-manual data-view-delay="0.3" data-loader-next><span><span class="header-lang-l">English</span><span class="header-lang-s">EN</span></span></a>
                         </div>
                     </div>
                 </div>
@@ -112,7 +116,7 @@
                      data-halftone-field="290"
                      data-halftone-seed="5"
                      data-halftone-dot="12"
-                     data-halftone-dot-s="18"
+                     data-halftone-dot-s="25"
                      data-halftone-base="45"
                      data-halftone-density="0.75,0.68,0.67,0.9"
                      data-halftone-intro="4"
@@ -120,7 +124,7 @@
                      data-halftone-intro-grow="0.35"
                      data-halftone-auto="1"
                      data-halftone-radius="360"
-                     data-halftone-radius-s="950"
+                     data-halftone-radius-s="1400"
                      data-halftone-softness="1"
                      data-halftone-angles="75,45,15,0">
                     <!--
@@ -168,8 +172,8 @@
                                         <div class="unit-media" data-view="window" data-view-manual>
                                             <img src="img/about-me.jpg" alt="Sara Urbina" data-content="about-photo">
                                         </div>
-                                        <div class="unit-txt p-t-3" data-view-lines data-view-manual>
-                                            <p>I love live music btw</p>
+                                        <div class="unit-txt p-t-3" data-view-lines data-view-manual data-content="about-caption">
+                                            <p>Me encanta la música en directo, por cierto</p>
                                         </div>
                                     </div>
                                 </div>
@@ -188,19 +192,19 @@
                         <div class="box-text-in col6-12 col12-12-s p-h">
                             <div class="row f-row j-e">
                                 <div class="col4-6 col5-6-m col12-12-s f-col a-e a-s-s g-10">
-                                    <div class="box-text-contact txt-h3 col3-4 col4-4-m f-row a-b j-b f-w g-4" data-view-lines data-view-manual>
-                                        <p>Say hi :)</p>
+                                    <div class="box-text-contact txt-h3 col3-4 col4-4-m f-row a-b j-b f-w g-4" data-view-lines data-view-manual data-content="contact-text">
+                                        <p>Di hola :)</p>
                                         <div class="f-col a-e">
-                                            <p><a href="mailto:saraeurbinac@gmail.com">Email me</a></p>
-                                            <p><a href="#">DM me</a></p>
+                                            <p><a href="mailto:saraeurbinac@gmail.com">Escríbeme</a></p>
+                                            <p><a href="#">Mándame un DM</a></p>
                                         </div>
                                     </div>
                                     <div class="box-contact-media f-col a-e col3-4 col4-4-m">
                                         <div class="unit-media" data-view="window" data-view-manual>
                                             <video data-src="video/parkour.mp4" playsinline autoplay muted loop data-content="contact-video"></video>
                                         </div>
-                                        <div class="unit-txt p-t-3 row" data-view-lines data-view-manual>
-                                            <p>Michael Scott is me</p>
+                                        <div class="unit-txt p-t-3 row" data-view-lines data-view-manual data-content="contact-caption">
+                                            <p>Michael Scott soy yo</p>
                                         </div>
                                     </div>
                                 </div>
@@ -248,9 +252,9 @@
             <section class="box-play" data-popup="play">
                 <div class="play-stage" data-play-stage>
                     <div class="play-txt-wrap">
-                        <div class="play-txt" contenteditable="plaintext-only" spellcheck="false" autocorrect="off" autocapitalize="off" aria-label="Text" role="textbox">type here!</div>
+                        <div class="play-txt" contenteditable="plaintext-only" spellcheck="false" autocorrect="off" autocapitalize="off" aria-label="Text" role="textbox">¡escribe!</div>
                         <!-- aviso: "Type anything here", debajo del texto (se va al escribir) -->
-                        <p class="play-hint play-hint-txt" aria-hidden="true">Type anything here</p>
+                        <p class="play-hint play-hint-txt" aria-hidden="true" data-i18n="play.hint-text">Escribe lo que quieras</p>
                     </div>
                 </div>
                 <!-- capa con blur detrás de los controles (solo size-s, al abrirlos) -->
@@ -258,50 +262,53 @@
                 <div class="play-panel" id="play-panel">
                     <div class="play-row">
                         <label class="play-group">
-                            <span class="play-label txt-h3">Font weight</span>
+                            <span class="play-label txt-h3" data-i18n="play.weight">Grosor</span>
                             <input type="number" class="play-input input-box" data-scrub data-play="weight" min="100" max="900" step="1" inputmode="numeric">
                         </label>
                     </div>
                     <div class="play-row">
                         <div class="play-group">
-                            <span class="play-label txt-h3">Blur type</span>
+                            <span class="play-label txt-h3" data-i18n="play.blur-type">Tipo de blur</span>
                             <div class="play-options" data-play-options="blur">
-                                <button type="button" class="play-option cta-box icon icon-s icon-b-blur-uniform" data-value="uniform" aria-label="Uniform" data-cursor-txt="Uniform"></button>
-                                <button type="button" class="play-option cta-box icon icon-s icon-b-blur-irregular" data-value="irregular" aria-label="Irregular" data-cursor-txt="Irregular"></button>
+                                <button type="button" class="play-option cta-box icon icon-s icon-b-blur-uniform" data-value="uniform" aria-label="Uniforme" data-cursor-txt="Uniforme" data-i18n-tip="play.uniform"></button>
+                                <button type="button" class="play-option cta-box icon icon-s icon-b-blur-irregular" data-value="irregular" aria-label="Irregular" data-cursor-txt="Irregular" data-i18n-tip="play.irregular"></button>
                             </div>
                         </div>
                         <label class="play-group">
-                            <span class="play-label txt-h3">Blur</span>
+                            <span class="play-label txt-h3" data-i18n="play.blur">Blur</span>
                             <input type="number" class="play-input input-box" data-scrub data-play="amount" min="0" max="100" step="1" inputmode="numeric">
                         </label>
                     </div>
                     <div class="play-row">
                         <div class="play-group">
-                            <span class="play-label txt-h3">Shape</span>
+                            <span class="play-label txt-h3" data-i18n="play.shape">Forma</span>
                             <div class="play-options" data-play-options="shape">
-                                <button type="button" class="play-option cta-box icon icon-s icon-b-shape-circle" data-value="circle" aria-label="Circle" data-cursor-txt="Circle"></button>
-                                <button type="button" class="play-option cta-box icon icon-s icon-b-shape-line" data-value="line" aria-label="Line" data-cursor-txt="Line"></button>
-                                <button type="button" class="play-option cta-box icon icon-s icon-b-shape-cross" data-value="cross" aria-label="Cross" data-cursor-txt="Cross"></button>
-                                <button type="button" class="play-option cta-box icon icon-s icon-b-shape-diamond" data-value="diamond" aria-label="Diamond" data-cursor-txt="Diamond"></button>
-                                <button type="button" class="play-option cta-box icon icon-s icon-b-shape-square" data-value="square" aria-label="Square" data-cursor-txt="Square"></button>
+                                <button type="button" class="play-option cta-box icon icon-s icon-b-shape-circle" data-value="circle" aria-label="Círculo" data-cursor-txt="Círculo" data-i18n-tip="play.circle"></button>
+                                <button type="button" class="play-option cta-box icon icon-s icon-b-shape-line" data-value="line" aria-label="Línea" data-cursor-txt="Línea" data-i18n-tip="play.line"></button>
+                                <button type="button" class="play-option cta-box icon icon-s icon-b-shape-cross" data-value="cross" aria-label="Cruz" data-cursor-txt="Cruz" data-i18n-tip="play.cross"></button>
+                                <button type="button" class="play-option cta-box icon icon-s icon-b-shape-diamond" data-value="diamond" aria-label="Rombo" data-cursor-txt="Rombo" data-i18n-tip="play.diamond"></button>
+                                <button type="button" class="play-option cta-box icon icon-s icon-b-shape-square" data-value="square" aria-label="Cuadrado" data-cursor-txt="Cuadrado" data-i18n-tip="play.square"></button>
                             </div>
                         </div>
                     </div>
                     <div class="play-row">
                         <label class="play-group">
-                            <span class="play-label txt-h3">Angle</span>
+                            <span class="play-label txt-h3" data-i18n="play.angle">Ángulo</span>
                             <input type="number" class="play-input input-box" data-scrub data-play="angle" min="0" max="180" step="1" inputmode="numeric">
                         </label>
                         <label class="play-group">
-                            <span class="play-label txt-h3">Frequency</span>
+                            <span class="play-label txt-h3" data-i18n="play.frequency">Frecuencia</span>
                             <input type="number" class="play-input input-box" data-scrub data-play="frequency" min="4" max="60" step="1" inputmode="numeric">
                         </label>
                     </div>
+                    <button type="button" class="play-share play-share-l tag" data-play-share data-i18n="play.share">Compartir</button>
                 </div>
                 <!-- aviso: "Control everything here", encima de la barra (en size-s, encima del botón Controls). Se va al usar los controles -->
-                <p class="play-hint play-hint-controls" aria-hidden="true">Control everything here</p>
-                <!-- size-s: abre y cierra los controles (Controls / Close) -->
-                <button type="button" class="play-controls-toggle txt-h3" data-play-controls aria-controls="play-panel" aria-expanded="false"><span class="txt" data-open="Close" data-closed="Controls">Controls</span></button>
+                <p class="play-hint play-hint-controls" aria-hidden="true" data-i18n="play.hint-controls">Contrólalo todo aquí</p>
+                <!-- size-s: abre y cierra los controles (Controls / Close: un texto empuja al otro, boxes.css) -->
+                <button type="button" class="play-controls-toggle txt-h3" data-play-controls aria-controls="play-panel" aria-expanded="false"><span class="txt"><span data-i18n="play.controls">Controles</span><span data-i18n="play.close" aria-hidden="true">Cerrar</span></span></button>
+                <!-- compartir la imagen en jpg (js/play.js): en escritorio va en la barra (.play-share-l); en size-s, abajo a la derecha -->
+                <button type="button" class="play-share play-share-s tag" data-play-share data-i18n="play.share">Compartir</button>
             </section>
 
         </main>

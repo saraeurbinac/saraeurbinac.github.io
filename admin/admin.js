@@ -14,11 +14,16 @@
 	En la carpeta, las fotos se copian al añadirlas; content.json solo cambia al pulsar Guardar (o Cmd/Ctrl + S).
 	Quitar una foto o un proyecto no borra archivos: solo deja de usarlos.
 
-	Formato de content.json
-		about     { text: ['párrafo', ...], photo: 'img/archivo.jpg' }
-		contact   { text: ['párrafo', ...], email, video: 'video/archivo.mp4' }
-		projects  [{ id, title, year, description: ['párrafo', ...], tags: [...],
-		             credits: [['Label', 'valor'], ...] (opcional), folder, media }]
+	Idiomas: los textos traducidos son { es, en } (js/i18n.js). El selector ES / EN de arriba elige el que se ve y se edita.
+	Formato de content.json (T = texto traducido)
+		about     { text: T de ['párrafo', ...], photo: 'img/archivo.jpg', caption: T }
+		contact   { text: T de ['párrafo', ...], email, emailLabel: T, dm: 'https://...', dmLabel: T, video: 'video/archivo.mp4', caption: T }
+		projects  [{ id, slug, title: T, year, description: T de ['párrafo', ...], tags: [id de una etiqueta, ...],
+		             credits: T de [['Label', 'valor'], ...] (opcional), folder, media, mediaS }]
+		          slug: su dirección, /work/<slug>
+		          mediaS: nombres de archivo en el orden del móvil (sin él, el mismo que en escritorio)
+		tags      [{ id, es, en }] lista común de etiquetas
+		ui        { clave: T } textos fijos de la web
 		          media: 'archivo.jpg' o { src, wide: true, slider: false, alt }
 		          wide    ocupa las 2 columnas del grid
 		          slider  false = no sale en el slider (solo dentro del proyecto)
@@ -33,10 +38,12 @@
 		5 -- Work (lista de proyectos)
 		6 -- Proyecto
 		7 -- Grid de fotos
-		8 -- Inicio (GitHub o carpeta)
+		8 -- Textos fijos
+		9 -- Inicio (GitHub o carpeta)
 */
 
-import { layoutCells } from '../js/grid.js';
+import { layoutCells, orderForMobile } from '../js/grid.js';
+import { LANGS, UI, isTranslated, tr, uiText, tagName, slugify } from '../js/i18n.js';
 import { connect } from './github.js';
 
 const MAX_SIDE = 2000;                       // px: lado mayor de las fotos para la web
@@ -367,30 +374,49 @@ let publishing = false;
 const saveBtn = $('[data-save]');
 const statusEl = $('[data-status]');
 
+// un texto en los dos idiomas (si venía en uno solo, el mismo en los dos)
+const text2 = (value) => Object.fromEntries(LANGS.map((l) => [l, String((isTranslated(value) ? value[l] : value) ?? '')]));
+const list2 = (value) => Object.fromEntries(LANGS.map((l) => [l, structuredClone([].concat((isTranslated(value) ? value[l] : value) ?? []))]));
+
 function normalize(json) {
 	const about = json.about || {};
-	return {
+	const contact = json.contact || {};
+	const out = {
 		...json,
-		about: { ...about, text: [].concat(about.text || []), photo: about.photo || '' },
-		contact: { ...json.contact, text: [].concat(json.contact?.text || []), email: json.contact?.email || '', video: json.contact?.video || '' },
+		about: { ...about, text: list2(about.text), photo: about.photo || '', caption: text2(about.caption) },
+		contact: {
+			...contact, text: list2(contact.text), email: contact.email || '', emailLabel: text2(contact.emailLabel),
+			dm: contact.dm || '', dmLabel: text2(contact.dmLabel), video: contact.video || '', caption: text2(contact.caption),
+		},
 		projects: (json.projects || []).map((p) => ({
 			...p,
-			title: p.title || '',
+			slug: p.slug || slugify(tr(p.title, 'es')),
+			title: text2(p.title),
 			year: p.year || '',
-			description: [].concat(p.description || []),
+			description: list2(p.description),
 			tags: [...(p.tags || [])],
-			credits: (p.credits || []).map((c) => [...c]),
+			credits: list2(p.credits),
 			folder: p.folder || '',
 			media: (p.media || []).map((m) => (typeof m === 'string' ? { src: m } : { ...m })),
 		})),
+		tags: (json.tags || []).map((tag) => ({ ...tag })),
 	};
+	// todas las etiquetas de los proyectos están en la lista común
+	out.projects.forEach((p) => p.tags.forEach((id) => {
+		if (!out.tags.some((tag) => tag.id === id)) out.tags.push({ id, es: id, en: id });
+	}));
+	out.ui = { ...json.ui };
+	UI.forEach(([, texts]) => Object.keys(texts).forEach((key) => {
+		out.ui[key] = Object.fromEntries(LANGS.map((l) => [l, uiText(json, key, l)]));
+	}));
+	return out;
 }
 
 function serialize() {
-	const projects = data.projects.map(({ _fresh, ...p }) => {
-		const credits = p.credits.filter(([label, value]) => label.trim() || value.trim());
-		const out = { id: p.id, title: p.title, year: p.year, description: p.description, tags: p.tags };
-		if (credits.length) out.credits = credits;
+	const projects = data.projects.map(({ _fresh, _slugEdited, ...p }) => {
+		const credits = Object.fromEntries(LANGS.map((l) => [l, p.credits[l].filter(([label, value]) => label.trim() || value.trim())]));
+		const out = { id: p.id, slug: p.slug, title: p.title, year: p.year, description: p.description, tags: p.tags };
+		if (LANGS.some((l) => credits[l].length)) out.credits = credits;
 		out.folder = p.folder;
 		out.media = p.media.map((m) => {
 			const extra = {};
@@ -400,16 +426,19 @@ function serialize() {
 			return Object.keys(extra).length ? { src: m.src, ...extra } : m.src;
 		});
 		// cualquier otro dato que ya tuviera el proyecto se conserva
-		Object.keys(p).forEach((key) => { if (!(key in out) && key !== 'credits') out[key] = p[key]; });
+		Object.keys(p).forEach((key) => { if (!(key in out) && key !== 'credits' && p[key] !== undefined) out[key] = p[key]; });
 		return out;
 	});
-	const { about, contact, projects: _, ...rest } = data;
-	return `${JSON.stringify({ about, contact, projects, ...rest }, null, '\t')}\n`;
+	// las etiquetas que ya no usa ningún proyecto se quitan de la lista
+	const used = new Set(projects.flatMap((p) => p.tags));
+	const { about, contact, projects: _, tags, ...rest } = data;
+	return `${JSON.stringify({ about, contact, projects, tags: tags.filter((tag) => used.has(tag.id)), ...rest }, null, '\t')}\n`;
 }
 
 function setDirty(value = true) {
 	dirty = value;
 	if (value) edits++;
+	showMissing();
 	if (publishing) return;
 	saveBtn.disabled = !dirty;
 	const done = github ? 'publicar' : 'guardar';
@@ -422,7 +451,7 @@ async function save() {
 	if (github) return publish();
 	try {
 		await writeFile(root, 'content.json', new Blob([serialize()], { type: 'application/json' }));
-		data.projects.forEach((p) => delete p._fresh);
+		data.projects.forEach((p) => { delete p._fresh; delete p._slugEdited; });
 		setDirty(false);
 		toast('Guardado en content.json');
 	} catch (err) {
@@ -459,7 +488,7 @@ async function publish(force = false) {
 			use: (path) => used.has(path),
 			onProgress: (n, total) => { statusEl.textContent = `Publicando… ${n}/${total}`; },
 		});
-		data.projects.forEach((p) => delete p._fresh);
+		data.projects.forEach((p) => { delete p._fresh; delete p._slugEdited; });
 		ok = true;
 	} catch (err) {
 		console.error(err);
@@ -507,7 +536,70 @@ const projectList = $('[data-project-list]');
 let current = { name: 'about' };
 let cleanup = null;   // lo que hay que soltar al salir de una vista (observers...)
 
-const template = (name) => $(`[data-tpl="${name}"]`).content.firstElementChild.cloneNode(true);
+/* idioma de los textos que se ven y se editan (selector ES / EN) */
+let lang = LANGS.includes(sessionStorage.getItem('admin-lang')) ? sessionStorage.getItem('admin-lang') : 'es';
+const otherLang = () => LANGS.find((l) => l !== lang);
+const LANG_NAMES = { es: 'español', en: 'inglés' };
+const langBtns = $$('[data-lang]');
+const empty = (v) => (Array.isArray(v) ? v.length === 0 : !String(v ?? '').trim());
+
+// textos que están en un idioma y faltan en el otro: [{ lang, where }]
+function missingTexts() {
+	const out = [];
+	const look = (value, where) => LANGS.forEach((l) => {
+		if (empty(value[l]) && LANGS.some((other) => !empty(value[other]))) out.push({ lang: l, where });
+	});
+	['text', 'caption'].forEach((key) => look(data.about[key], 'About'));
+	['text', 'emailLabel', 'dmLabel', 'caption'].forEach((key) => look(data.contact[key], 'Contact'));
+	data.projects.forEach((p) => ['title', 'description', 'credits'].forEach((key) => look(p[key], tr(p.title, lang) || 'Sin título')));
+	const used = new Set(data.projects.flatMap((p) => p.tags));
+	data.tags.filter((tag) => used.has(tag.id)).forEach((tag) => look(tag, 'Categorías'));
+	Object.values(data.ui).forEach((value) => look(value, 'Textos'));
+	return out;
+}
+function showMissing() {
+	if (!data) return;
+	const missing = missingTexts();
+	langBtns.forEach((btn) => {
+		btn.classList.toggle('active', btn.dataset.lang === lang);
+		btn.setAttribute('aria-pressed', btn.dataset.lang === lang);
+		btn.classList.toggle('is-missing', missing.some((m) => m.lang === btn.dataset.lang));
+	});
+	const mine = missing.filter((m) => m.lang === lang);
+	const where = [...new Set(mine.map((m) => m.where))];
+	$('[data-lang-missing]').textContent = mine.length
+		? `${mine.length === 1 ? 'Falta 1 texto' : `Faltan ${mine.length} textos`} en ${LANG_NAMES[lang]}: ${where.slice(0, 3).join(', ')}${where.length > 3 ? '…' : ''}. Mientras tanto se ve el otro idioma.` : '';
+}
+langBtns.forEach((btn) => btn.addEventListener('click', () => {
+	if (btn.dataset.lang === lang) return;
+	document.activeElement?.blur();   // lo que se estaba escribiendo se queda en su idioma
+	lang = btn.dataset.lang;
+	sessionStorage.setItem('admin-lang', lang);
+	const { scrollTop } = host;
+	go(current.name, current.index);
+	host.scrollTop = scrollTop;
+	showMissing();
+}));
+
+// campo de un texto traducido: lee y escribe value[idioma]. Vacío, enseña de fondo el del otro idioma
+function bindText(input, value, { paragraphs = false, onInput } = {}) {
+	const l = lang;
+	const show = (v) => (paragraphs ? fromParagraphs(v) : v);
+	input.value = show(value[l]);
+	input.lang = l;
+	input.placeholder = show(value[otherLang()]) || input.placeholder;
+	input.addEventListener('input', () => {
+		value[l] = paragraphs ? toParagraphs(input.value) : input.value;
+		if (onInput) onInput();
+		setDirty();
+	});
+}
+
+const template = (name) => {
+	const view = $(`[data-tpl="${name}"]`).content.firstElementChild.cloneNode(true);
+	$$('.admin-lang', view).forEach((el) => { el.textContent = lang.toUpperCase(); });
+	return view;
+};
 
 function renderNav() {
 	projectList.innerHTML = '';
@@ -515,7 +607,7 @@ function renderNav() {
 		const li = document.createElement('li');
 		const btn = document.createElement('button');
 		btn.type = 'button';
-		btn.textContent = p.title || 'Sin título';
+		btn.textContent = tr(p.title, lang) || 'Sin título';
 		btn.dataset.project = i;
 		btn.classList.toggle('active', current.name === 'project' && current.index === i);
 		li.append(btn);
@@ -534,7 +626,7 @@ function go(name, index) {
 	sessionStorage.setItem('admin-view', JSON.stringify(current));
 	host.innerHTML = '';
 	host.scrollTop = 0;
-	const views = { about: viewAbout, contact: viewContact, work: viewWork, project: viewProject };
+	const views = { about: viewAbout, contact: viewContact, work: viewWork, project: viewProject, texts: viewTexts };
 	(views[name] || viewAbout)(index);
 	renderNav();
 }
@@ -555,12 +647,8 @@ function viewAbout() {
 	host.append(view);
 	const about = data.about;
 
-	const text = $('[data-field="about.text"]', view);
-	text.value = fromParagraphs(about.text);
-	text.addEventListener('input', () => {
-		about.text = toParagraphs(text.value);
-		setDirty();
-	});
+	bindText($('[data-field="about.text"]', view), about.text, { paragraphs: true });
+	bindText($('[data-text="caption"]', view), about.caption);
 
 	const photo = $('[data-about-photo]', view);
 	const img = $('[data-about-photo-img]', view);
@@ -596,17 +684,15 @@ function viewContact() {
 	host.append(view);
 	const contact = data.contact;
 
-	const text = $('[data-field="contact.text"]', view);
-	text.value = fromParagraphs(contact.text);
-	text.addEventListener('input', () => {
-		contact.text = toParagraphs(text.value);
-		setDirty();
-	});
-	const email = $('[data-field="contact.email"]', view);
-	email.value = contact.email;
-	email.addEventListener('input', () => {
-		contact.email = email.value.trim();
-		setDirty();
+	bindText($('[data-field="contact.text"]', view), contact.text, { paragraphs: true });
+	['emailLabel', 'dmLabel', 'caption'].forEach((key) => bindText($(`[data-text="${key}"]`, view), contact[key]));
+	['email', 'dm'].forEach((key) => {
+		const input = $(`[data-field="contact.${key}"]`, view);
+		input.value = contact[key];
+		input.addEventListener('input', () => {
+			contact[key] = input.value.trim();
+			setDirty();
+		});
 	});
 
 	const video = $('[data-contact-video-media]', view);
@@ -659,9 +745,9 @@ function viewWork() {
 				<span class="admin-work-meta"></span>
 			</span>
 			<span class="admin-work-meta"></span>`;
-		$('.admin-work-title', li).textContent = p.title || 'Sin título';
+		$('.admin-work-title', li).textContent = tr(p.title, lang) || 'Sin título';
 		const [meta, count] = $$('.admin-work-meta', li);
-		meta.textContent = [p.year, p.tags.join(', ')].filter(Boolean).join(' · ');
+		meta.textContent = [p.year, p.tags.map((id) => tagName(data, id, lang)).join(', ')].filter(Boolean).join(' · ');
 		count.textContent = `${p.media.length} ${p.media.length === 1 ? 'foto' : 'fotos'}`;
 		const first = p.media.find((m) => !isVideo(m.src));
 		const img = $('img', li);
@@ -676,6 +762,40 @@ function viewWork() {
 		setDirty();
 		go('work');
 	});
+
+	// lista común de etiquetas, con su nombre en cada idioma
+	const tagList = $('[data-tag-list]', view);
+	data.tags.forEach((tag) => {
+		const uses = data.projects.filter((p) => p.tags.includes(tag.id)).length;
+		if (!uses) return;
+		const li = document.createElement('li');
+		li.className = 'admin-text-row';
+		LANGS.forEach((l) => li.append(langInput(tag, l)));
+		const count = document.createElement('span');
+		count.className = 'admin-work-meta';
+		count.textContent = `${uses} ${uses === 1 ? 'proyecto' : 'proyectos'}`;
+		li.append(count);
+		tagList.append(li);
+	});
+}
+
+// un campo pequeño para un texto en un idioma concreto (listas con los dos a la vez)
+function langInput(value, l) {
+	const label = document.createElement('label');
+	const input = document.createElement('input');
+	label.className = 'admin-text-lang';
+	label.dataset.l = l.toUpperCase();
+	input.type = 'text';
+	input.className = 'admin-input';
+	input.lang = l;
+	input.value = value[l] ?? '';
+	input.setAttribute('aria-label', LANG_NAMES[l]);
+	input.addEventListener('input', () => {
+		value[l] = input.value;
+		setDirty();
+	});
+	label.append(input);
+	return label;
 }
 
 function uniqueId(base, except) {
@@ -685,19 +805,29 @@ function uniqueId(base, except) {
 	return id;
 }
 
+// dirección libre para un proyecto
+function uniqueSlug(base, except) {
+	const slugs = new Set(data.projects.filter((p) => p !== except).map((p) => p.slug));
+	let name = base || 'proyecto';
+	for (let n = 2; slugs.has(name); n++) name = `${base || 'proyecto'}-${n}`;
+	return name;
+}
+
 function addProject() {
 	const project = {
 		id: '',
-		title: '',
+		slug: '',
+		title: text2(''),
 		year: String(new Date().getFullYear()),
-		description: [],
+		description: list2([]),
 		tags: [],
-		credits: [],
+		credits: list2([]),
 		folder: '',
 		media: [],
-		_fresh: true,   // aún sin guardar: el id sigue al título
+		_fresh: true,   // aún sin guardar: el id y la dirección siguen al título
 	};
 	project.id = uniqueId('new-project', project);
+	project.slug = uniqueSlug('nuevo-proyecto', project);
 	data.projects.push(project);
 	setDirty();
 	go('project', data.projects.length - 1);
@@ -714,18 +844,37 @@ function viewProject(index) {
 	host.append(view);
 
 	const heading = $('[data-project-title]', view);
-	const showTitle = () => { heading.textContent = project.title || 'Sin título'; };
+	const showTitle = () => { heading.textContent = tr(project.title, lang) || 'Sin título'; };
 	showTitle();
 
-	// título y año
-	const title = $('[data-field="title"]', view);
-	title.value = project.title;
-	title.addEventListener('input', () => {
-		project.title = title.value;
-		if (project._fresh) project.id = uniqueId(slug(project.title) || 'new-project', project);
-		showTitle();
-		renderNav();
+	// título, dirección y año
+	const address = $('[data-field="slug"]', view);
+	address.value = project.slug;
+	address.addEventListener('input', () => {
+		const at = address.selectionStart;
+		const clean = address.value.toLowerCase().replace(/[^a-z0-9-]/g, (ch) => (ch === ' ' ? '-' : slugify(ch)));
+		if (clean !== address.value) {
+			address.value = clean;
+			address.setSelectionRange(at, at);
+		}
+		project._slugEdited = true;
+	});
+	// al salir del campo queda una dirección válida y que no tenga otro proyecto
+	address.addEventListener('change', () => {
+		project.slug = uniqueSlug(slugify(address.value) || slugify(tr(project.title, 'es')), project);
+		address.value = project.slug;
 		setDirty();
+	});
+	bindText($('[data-field="title"]', view), project.title, {
+		onInput() {
+			if (project._fresh) {
+				const name = tr(project.title, 'es');
+				project.id = uniqueId(slug(name) || 'new-project', project);
+				if (!project._slugEdited) address.value = project.slug = uniqueSlug(slugify(name), project);
+			}
+			showTitle();
+			renderNav();
+		},
 	});
 	const year = $('[data-field="year"]', view);
 	year.value = project.year;
@@ -735,12 +884,7 @@ function viewProject(index) {
 	});
 
 	// descripción
-	const description = $('[data-field="description"]', view);
-	description.value = fromParagraphs(project.description);
-	description.addEventListener('input', () => {
-		project.description = toParagraphs(description.value);
-		setDirty();
-	});
+	bindText($('[data-field="description"]', view), project.description, { paragraphs: true });
 
 	mountTags(project, $('[data-tags]', view));
 	mountCredits(project, view);
@@ -749,7 +893,7 @@ function viewProject(index) {
 
 	// eliminar proyecto (los archivos se quedan en la carpeta)
 	$('[data-project-delete]', view).addEventListener('click', () => {
-		const name = project.title || 'este proyecto';
+		const name = tr(project.title, lang) || 'este proyecto';
 		if (!confirm(`¿Eliminar «${name}» de la web?\nLas fotos no se borran de la carpeta.`)) return;
 		const at = data.projects.indexOf(project);
 		data.projects.splice(at, 1);
@@ -761,12 +905,26 @@ function viewProject(index) {
 	});
 }
 
-// categorías: cajitas que se añaden con Enter o coma y se ordenan arrastrando
+// categorías: cajitas que se añaden con Enter o coma y se ordenan arrastrando.
+// El proyecto guarda su id; el nombre en cada idioma está en la lista común (data.tags)
+function tagId(name) {
+	const same = (v) => String(v ?? '').toLowerCase() === name.toLowerCase();
+	const found = data.tags.find((tag) => same(tag[lang]) || same(tag.id) || LANGS.some((l) => same(tag[l])));
+	if (found) return found.id;
+	data.tags.push({ id: name, es: '', en: '', [lang]: name });
+	return name;
+}
+
 function mountTags(project, box) {
 	const input = $('[data-tags-input]', box);
+	const options = $('[data-tag-options]', box);
 	const render = () => {
 		$$('.admin-tag', box).forEach((el) => el.remove());
-		project.tags.forEach((tag, i) => {
+		// sugerencias: las que ya existen y no tiene el proyecto
+		options.innerHTML = '';
+		data.tags.filter((tag) => !project.tags.includes(tag.id)).forEach((tag) => options.append(new Option('', tr(tag, lang))));
+		project.tags.forEach((id, i) => {
+			const tag = tagName(data, id, lang);
 			const el = document.createElement('span');
 			el.className = 'admin-tag';
 			el.draggable = true;
@@ -787,7 +945,7 @@ function mountTags(project, box) {
 	};
 	const add = () => {
 		const values = input.value.split(',').map((t) => t.trim()).filter(Boolean);
-		values.forEach((t) => { if (!project.tags.some((x) => x.toLowerCase() === t.toLowerCase())) project.tags.push(t); });
+		values.map(tagId).forEach((id) => { if (!project.tags.includes(id)) project.tags.push(id); });
 		input.value = '';
 		if (values.length) {
 			render();
@@ -818,12 +976,23 @@ function mountTags(project, box) {
 // créditos: filas de etiqueta + valor
 function mountCredits(project, view) {
 	const list = $('[data-credits]', view);
+	const credits = project.credits[lang];
+	const other = project.credits[otherLang()];
+	const copy = $('[data-credit-copy]', view);
+	// si solo están en el otro idioma, se pueden copiar para traducirlos encima
+	copy.textContent = `Copiar de ${LANG_NAMES[otherLang()]}`;
+	copy.addEventListener('click', () => {
+		credits.push(...structuredClone(other));
+		render();
+		setDirty();
+	});
 	const render = () => {
 		list.innerHTML = '';
-		project.credits.forEach((credit, i) => {
+		copy.hidden = credits.length > 0 || other.length === 0;
+		credits.forEach((credit, i) => {
 			const row = document.createElement('div');
 			row.className = 'admin-credit';
-			['Participants', 'Sara Urbina, ...'].forEach((placeholder, k) => {
+			[lang === 'es' ? 'Participantes' : 'Participants', 'Sara Urbina, ...'].forEach((placeholder, k) => {
 				const input = document.createElement('input');
 				input.type = 'text';
 				input.className = 'admin-input';
@@ -841,7 +1010,7 @@ function mountCredits(project, view) {
 			remove.textContent = '×';
 			remove.setAttribute('aria-label', 'Quitar crédito');
 			remove.addEventListener('click', () => {
-				project.credits.splice(i, 1);
+				credits.splice(i, 1);
 				render();
 				setDirty();
 			});
@@ -850,7 +1019,7 @@ function mountCredits(project, view) {
 		});
 	};
 	$('[data-credit-add]', view).addEventListener('click', () => {
-		project.credits.push(['', '']);
+		credits.push(['', '']);
 		render();
 		setDirty();
 		$$('.admin-credit input', list).at(-2)?.focus();
@@ -861,8 +1030,10 @@ function mountCredits(project, view) {
 
 /* 7 -- Grid de fotos
 	Mismo cálculo que la web (js/grid.js): lo que se ve aquí es como queda en el proyecto.
-	Los botones Escritorio / Móvil cambian entre 2 columnas y 1 (gridCols); el orden es el mismo en las dos.
-	El orden es el de project.media. Arrastrar una foto encima de otra la pone en su sitio; las demás se recolocan.
+	Los botones Escritorio / Móvil cambian entre 2 columnas y 1 (gridCols).
+	El orden es el de project.media. El móvil usa el mismo hasta que se arrastra una foto en su vista: entonces guarda el suyo
+	(project.mediaS) y ya no cambia al ordenar el de escritorio, hasta pulsar "Volver al orden de escritorio".
+	Arrastrar una foto encima de otra la pone en su sitio; las demás se recolocan.
 	(Si una foto ancha deja un
 	hueco, adelanta otra para taparlo. Esta vista ya lo muestra así.)
 */
@@ -871,12 +1042,16 @@ let gridCols = 2;   // se mantiene al cambiar de proyecto
 
 function mountGrid(project, view) {
 	const grid = $('[data-grid]', view);
-	const empty = $('[data-grid-empty]', view);
+	const emptyNote = $('[data-grid-empty]', view);
+	const orderNote = $('[data-order]', view);
 	const count = $('[data-media-count]', view);
 	const scroller = host;
 	const dirPath = () => `${PROJECTS_DIR}/${project.folder}`;
 
-	let cells = [];
+	let cells = [];          // en el orden de escritorio
+	const nameOf = (cell) => cell.m.src;
+	// las celdas en el orden de la vista en la que se está
+	const viewCells = () => (gridCols === 1 ? orderForMobile(cells, project.mediaS, nameOf) : cells);
 	let boxes = new Map();   // celda -> { left, top, width, height } del último layout
 	let pending = null;      // pointerdown sin mover todavía
 	let drag = null;         // arrastrando
@@ -930,11 +1105,14 @@ function mountGrid(project, view) {
 
 	function layout() {
 		count.textContent = cells.length ? `(${cells.length})` : '';
-		empty.hidden = cells.length > 0;
+		emptyNote.hidden = cells.length > 0;
+		orderNote.hidden = gridCols !== 1 || cells.length < 2;
+		$('[data-order-text]', orderNote).textContent = project.mediaS ? 'El móvil tiene su propio orden.' : 'Mismo orden que en escritorio. Arrastra para darle el suyo al móvil.';
+		$('[data-order-reset]', orderNote).hidden = !project.mediaS;
 		const width = grid.clientWidth;
 		if (!width) return;
 		const gap = parseFloat(getComputedStyle(grid).columnGap) || 0;
-		const result = layoutCells(cells, { cols: gridCols, width, gap });
+		const result = layoutCells(viewCells(), { cols: gridCols, width, gap });
 		boxes = new Map();
 		result.boxes.forEach((b, n) => {
 			boxes.set(b.cell, b);
@@ -951,8 +1129,17 @@ function mountGrid(project, view) {
 
 	const sync = () => {
 		project.media = cells.map((c) => c.m);
+		// el orden del móvil solo lleva fotos que siguen en el proyecto, y las nuevas al final
+		if (project.mediaS) project.mediaS = orderForMobile(cells, project.mediaS, nameOf).map(nameOf);
 		setDirty();
 	};
+	$('[data-order-reset]', orderNote).addEventListener('click', () => {
+		const before = project.mediaS;
+		delete project.mediaS;
+		layout();
+		setDirty();
+		toast('El móvil vuelve a seguir el orden de escritorio', { action: { label: 'Deshacer', fn: () => { project.mediaS = before; layout(); setDirty(); } } });
+	});
 
 	/* -- arrastrar para ordenar */
 
@@ -967,10 +1154,13 @@ function mountGrid(project, view) {
 		if (inside(boxes.get(drag.cell), x, y)) return;
 		for (const [cell, b] of boxes) {
 			if (cell === drag.cell || !inside(b, x, y)) continue;
-			const from = cells.indexOf(drag.cell);
-			const to = cells.indexOf(cell);
-			cells.splice(from, 1);
-			cells.splice(to, 0, drag.cell);
+			const list = [...viewCells()];
+			const from = list.indexOf(drag.cell);
+			const to = list.indexOf(cell);
+			list.splice(from, 1);
+			list.splice(to, 0, drag.cell);
+			if (gridCols === 1) project.mediaS = list.map(nameOf);
+			else cells = list;
 			drag.moved = true;
 			layout();
 			break;
@@ -1047,12 +1237,13 @@ function mountGrid(project, view) {
 			else m.slider = false;
 		} else if (btn.dataset.tool === 'delete') {
 			const at = cells.indexOf(cell);
+			const mobile = project.mediaS;
 			cells.splice(at, 1);
 			cell.el.remove();
 			layout();
 			sync();
 			toast('Foto quitada del proyecto', {
-				action: { label: 'Deshacer', fn: () => { cells.splice(at, 0, cell); grid.append(cell.el); layout(); sync(); } },
+				action: { label: 'Deshacer', fn: () => { cells.splice(at, 0, cell); grid.append(cell.el); if (mobile) project.mediaS = mobile; layout(); sync(); } },
 			});
 			return;
 		}
@@ -1068,7 +1259,7 @@ function mountGrid(project, view) {
 		if (!files.length) return;
 		if (!project.folder) {
 			// carpeta nueva con el nombre del proyecto
-			const base = slug(project.title) || project.id;
+			const base = slug(tr(project.title, 'es')) || project.id;
 			const dir = await getDir(PROJECTS_DIR, true);
 			let folder = base;
 			for (let n = 2; await exists(dir, folder, 'dir'); n++) folder = `${base}-${n}`;
@@ -1128,7 +1319,40 @@ function mountGrid(project, view) {
 }
 
 
-/* 8 -- Inicio (GitHub o carpeta)
+/* 8 -- Textos fijos (menú, botones, Play...): los dos idiomas a la vez, porque son cortos */
+
+const TEXT_NAMES = {
+	'site.title': 'Título de la pestaña', 'site.description': 'Descripción para Google', 'header.role': 'Línea 1',
+	'header.from': 'Línea que rota (1)', 'header.based': 'Línea que rota (2)', 'nav.about': 'About', 'nav.work': 'Work', 'nav.contact': 'Contact',
+	'nav.play': 'Play', 'project.close': 'Cerrar proyecto', 'play.text': 'Texto de partida', 'play.hint-text': 'Aviso del texto',
+	'play.hint-controls': 'Aviso de los controles', 'play.controls': 'Botón (móvil)', 'play.close': 'Botón al abrir (móvil)',
+};
+
+function viewTexts() {
+	const view = template('texts');
+	host.append(view);
+	const box = $('[data-texts]', view);
+	UI.forEach(([group, texts]) => {
+		const title = document.createElement('h3');
+		title.className = 'admin-subtitle';
+		title.textContent = group;
+		const list = document.createElement('ul');
+		list.className = 'admin-tag-list';
+		Object.entries(texts).forEach(([key, [, en]]) => {
+			const li = document.createElement('li');
+			li.className = 'admin-text-row';
+			const name = document.createElement('span');
+			name.className = 'admin-work-meta';
+			name.textContent = TEXT_NAMES[key] || en;
+			li.append(name, ...LANGS.map((l) => langInput(data.ui[key], l)));
+			list.append(li);
+		});
+		box.append(title, list);
+	});
+}
+
+
+/* 9 -- Inicio (GitHub o carpeta)
 	GitHub: repositorio y clave. La clave se guarda solo en este navegador: hasta cerrar la pestaña o,
 	con "Recordar en este ordenador", hasta pulsar Salir.
 	Carpeta:

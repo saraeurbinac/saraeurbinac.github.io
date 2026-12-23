@@ -5,6 +5,7 @@
 	Index:
 		0 -- Altura del header (--h-header)
 		1 -- Halftone text
+			1.1 -- Idioma (textos, botón ES / EN)
 		2 -- View box (data-view="box")
 			2.1 -- View window (data-view="window")
 			2.2 -- View lines (data-view-lines)
@@ -15,7 +16,7 @@
 			4.1 -- Cursor
 		5 -- Popup (data-popup)
 			5.1 -- Menú de tintas (size-s)
-			5.2 -- Urls de las secciones (/about, /work...)
+			5.2 -- Urls de las secciones y los proyectos (/about, /work/capsa, /en/work...)
 		6 -- Enlaces vacíos (href="#")
 		7 -- Works: slider (marquee) + proyecto (data-popup="work")
 		8 -- Play: espacio de juego (data-popup="play")
@@ -24,29 +25,21 @@
 import HalftoneText from './halftone.js';
 import Marquee from './marquee.js';
 import loadContent, { loadLight } from './content.js';
-import { layoutCells } from './grid.js';
+import { layoutCells, orderForMobile } from './grid.js';
 import { createPlay } from './play.js';
+import HoverTags from './hover-tags.js';
+import { LANGS, tr, uiText, tagName, slugify, parsePath, buildPath } from './i18n.js';
 
 // contenido (content.json, se edita en /admin): se lee antes de montar la web
 // light: versiones ligeras de las fotos y vídeos de los proyectos (web.json, ver content.js)
 const [content, light] = await Promise.all([loadContent(), loadLight()]);
-const projects = content.projects || [];
+const projects = (content.projects || []).map((p) => ({ ...p, slug: p.slug || slugify(tr(p.title, 'es')) }));
 
-// about: texto (un <p> por párrafo) y foto, de content.json
+// foto de about y vídeo de contact, de content.json (los textos, en 1.1)
 const about = content.about || {};
-const aboutTxt = document.querySelector('[data-content="about-text"]');
-if (aboutTxt && about.text && about.text.length) aboutTxt.innerHTML = [].concat(about.text).map((p) => `<p>${p}</p>`).join('');
 const aboutPhoto = document.querySelector('[data-content="about-photo"]');
 if (aboutPhoto && about.photo) aboutPhoto.src = about.photo;
-
-// contact: texto (un <p> por párrafo) + correo (enlace) y vídeo, de content.json
 const contact = content.contact || {};
-const contactTxt = document.querySelector('[data-content="contact-text"]');
-if (contactTxt && (contact.text || contact.email)) {
-	const lines = [].concat(contact.text || []);
-	if (contact.email) lines.push(`<a href="mailto:${contact.email}">${contact.email}</a>`);
-	contactTxt.innerHTML = lines.map((p) => `<p>${p}</p>`).join('');
-}
 const contactVideo = document.querySelector('[data-content="contact-video"]');
 if (contactVideo && contact.video) contactVideo.dataset.src = contact.video;
 
@@ -85,6 +78,83 @@ function coverHalftone(reason, covered) {
 	halftones.forEach((h) => h.renderer && (halftoneCovers.size ? h.pause() : h.resume()));
 }
 const isSmall = () => getComputedStyle(document.documentElement).getPropertyValue('--size-s').trim() === 'true';
+
+
+/* 1.1 -- Idioma
+	El idioma sale de la url: español, o inglés si empieza por /en (js/i18n.js).
+	Textos fijos: data-i18n y data-i18n-tip en el html. Los demás (about, contact, proyectos), de content.json.
+	El botón del header (.header-lang) cambia de idioma sin recargar: se queda en la misma sección o proyecto.
+*/
+
+let { lang } = parsePath(location.pathname);
+const t = (key) => uiText(content, key, lang);
+const langBtn = document.querySelector('.header-lang');
+const onLang = [];   // lo que tiene que volver a escribir sus textos al cambiar de idioma
+
+// cambia el html de un bloque; si es data-view-lines (2.2) y ya estaba partido en líneas, se vuelve a partir
+function setHtml(el, html) {
+	if (!el || !html) return;
+	const split = el.querySelector('[data-view="box"]');
+	const shown = !!el.querySelector('[data-view="box"].view');
+	el.innerHTML = html;
+	if (split) splitContainer(el, shown);
+}
+const paragraphs = (value) => [].concat(tr(value, lang) || []).filter(Boolean).map((p) => `<p>${p}</p>`).join('');
+
+function renderTexts() {
+	document.documentElement.lang = lang;
+	document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
+	document.querySelectorAll('[data-i18n-tip]').forEach((el) => {
+		el.dataset.cursorTxt = t(el.dataset.i18nTip);
+		el.setAttribute('aria-label', el.dataset.cursorTxt);
+	});
+	setHtml(document.querySelector('[data-content="about-text"]'), paragraphs(about.text));
+	setHtml(document.querySelector('[data-content="about-caption"]'), paragraphs(about.caption));
+	setHtml(document.querySelector('[data-content="contact-caption"]'), paragraphs(contact.caption));
+	// contact: texto a la izquierda y, a la derecha, los enlaces (correo y mensaje directo)
+	const links = [
+		contact.email && `<p><a href="mailto:${contact.email}">${tr(contact.emailLabel, lang) || contact.email}</a></p>`,
+		tr(contact.dmLabel, lang) && `<p><a href="${contact.dm || '#'}"${contact.dm ? ' target="_blank" rel="noopener"' : ''}>${tr(contact.dmLabel, lang)}</a></p>`,
+	].filter(Boolean).join('');
+	if (contact.text) setHtml(document.querySelector('[data-content="contact-text"]'), `${paragraphs(contact.text)}<div class="f-col a-e">${links}</div>`);
+
+	document.querySelectorAll('a.ink[data-popup]').forEach((ink) => { ink.href = buildPath({ lang, section: ink.dataset.popup }); });
+	document.querySelectorAll('.header-logo').forEach((logo) => { logo.href = buildPath({ lang }); });
+
+	if (langBtn) {
+		const other = LANGS.find((l) => l !== lang);
+		langBtn.hreflang = langBtn.lang = other;
+		langBtn.setAttribute('aria-label', { es: 'Español', en: 'English' }[other]);
+		langBtn.querySelector('.header-lang-l').textContent = langBtn.getAttribute('aria-label');
+		langBtn.querySelector('.header-lang-s').textContent = other.toUpperCase();
+	}
+	onLang.forEach((fn) => fn());
+}
+renderTexts();
+
+// los textos hacen un fundido corto al cambiar de idioma
+const LANG_FADE = 250;   // ms
+const LANG_PARTS = '.header-logo, .header-lang > *, .header-inks .txt, .box-text-in .unit-txt, .box-text-contact, .works-info-in, .play-label, .play-share, .play-controls-toggle .txt, .play-hint';
+let langTimer;
+function setLang(next, animate = true) {
+	if (next === lang) return;
+	lang = next;
+	clearTimeout(langTimer);
+	if (!animate) return renderTexts();
+	const fades = [...document.querySelectorAll(LANG_PARTS)].map((el) => el.animate({ opacity: 0 }, { duration: LANG_FADE, fill: 'forwards' }));
+	langTimer = setTimeout(() => {
+		renderTexts();
+		document.querySelectorAll(LANG_PARTS).forEach((el) => el.animate([{ opacity: 0, offset: 0 }], { duration: LANG_FADE }));
+		fades.forEach((fade) => fade.cancel());
+	}, LANG_FADE);
+}
+
+if (langBtn) langBtn.addEventListener('click', (e) => {
+	if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+	e.preventDefault();
+	setLang(LANGS.find((l) => l !== lang));
+	updateRoute();
+});
 
 
 /* 2 -- View box (data-view="box")
@@ -184,11 +254,10 @@ function splitLines(block) {
 	});
 }
 
-function splitContainer(container) {
+// shown: las líneas aparecen ya colocadas (por defecto, si ya estaban dentro)
+function splitContainer(container, shown = !!container.querySelector('[data-view="box"].view')) {
 	const blocks = container.matches(LINE_BLOCKS) ? [container] : [...container.querySelectorAll(LINE_BLOCKS)];
 	const manual = container.hasAttribute('data-view-manual');
-	// si ya estaban dentro, las nuevas líneas aparecen ya colocadas (sin animar)
-	const shown = !!container.querySelector('[data-view="box"].view');
 	container.classList.add('is-resizing');
 	blocks.forEach((block) => splitLines(block).forEach((box) => {
 		if (manual) box.dataset.viewManual = '';
@@ -346,7 +415,7 @@ function playIntro() {
 	return Promise.all([playInks(), ...ready]).then(() => {
 		finishLoader();
 		// si se entra directamente en /play el texto no llega a salir: su sitio es del lienzo de Play
-		if (routeName() !== 'play') halftones.forEach((h) => h.renderer && h.playIntro());
+		if (parsePath(location.pathname).section !== 'play') halftones.forEach((h) => h.renderer && h.playIntro());
 	});
 }
 
@@ -505,9 +574,8 @@ const headerName = document.querySelector('.header-name');
 const HEADER_NAME_POPUPS = ['work', 'play'];
 function updateHeaderName() {
 	if (!headerName) return;
-	const open = openPopups();
-	const small = getComputedStyle(document.documentElement).getPropertyValue('--size-s').trim() === 'true';
-	headerName.classList.toggle('view', open.length > 0 && (small || open.some((n) => HEADER_NAME_POPUPS.includes(n))));
+	// en escritorio, durante la pausa entre dos secciones se ve el nombre grande y no este
+	headerName.classList.toggle('view', isSmall() ? activePopups().length > 0 : openPopups().some((n) => HEADER_NAME_POPUPS.includes(n)));
 }
 window.addEventListener('resize', updateHeaderName);
 
@@ -515,6 +583,8 @@ window.addEventListener('resize', updateHeaderName);
 const openPopups = () => [...new Set([...document.querySelectorAll('[data-popup].active')]
 	.filter((el) => !isTrigger(el))
 	.map((el) => el.dataset.popup))];
+// y la sección que está esperando a que salga la anterior (ver SWITCH)
+const activePopups = () => (pendingPopup ? [...openPopups(), pendingPopup] : openPopups());
 
 // lo que está dentro de un [data-view-own] lo anima su propio JS (p. ej. el proyecto de works)
 const ownView = (node) => !node.closest('[data-view-own]');
@@ -522,7 +592,7 @@ const ownView = (node) => !node.closest('[data-view-own]');
 // comportamiento extra de un popup (ver 7):
 //   beforeClose()  devuelve true si se encarga él del cierre (p. ej. cierra antes el proyecto abierto)
 //   beforeOpen()   justo antes de abrirse (antes de que empiecen las transiciones)
-//   toggle(open)   al abrirse o cerrarse
+//   toggle(open, next)   al abrirse o cerrarse (next: la sección que se va a abrir en su lugar)
 const popupHooks = {};
 
 function playContent(el, open) {
@@ -539,21 +609,66 @@ function playContent(el, open) {
 	});
 }
 
+/*	De Work a otra sección (y al revés): sale la que está abierta, se ve un momento el "Sara Urbina" del fondo y entra la otra.
+	Mientras tanto la nueva ya está elegida en el menú y en la url (pendingPopup).
+*/
+const SWITCH = {
+	out: 0.8,        // s: lo que tarda en salir la sección
+	outPlay: 1.8,    // s: al salir de Play, lo que tarda en volver a formarse el nombre (su entrada dura PLAY_BACK)
+	hold: 0.3,       // s: lo que se queda solo el nombre
+};
+const PLAY_BACK = 1.6;
+let pendingPopup = '';
+let pendingTimer;
+let pendingUntil = 0;
+
+const markTriggers = (name, on) => document.querySelectorAll(`[data-popup="${CSS.escape(name)}"]`)
+	.forEach((el) => isTrigger(el) && el.classList.toggle('active', on));
+
+function cancelPending() {
+	clearTimeout(pendingTimer);
+	if (pendingPopup) markTriggers(pendingPopup, false);
+	pendingPopup = '';
+}
+
+// deja la sección name en espera; devuelve false si se puede abrir ya
+function waitForSwitch(name) {
+	const prev = openPopups().filter((n) => n !== name);
+	let wait = pendingPopup ? (pendingUntil - performance.now()) / 1000 : 0;
+	cancelPending();
+	prev.forEach((n) => togglePopup(n, false, true, name));
+	if (prev.length && (name === 'work' || prev.includes('work'))) wait = (prev.includes('play') ? SWITCH.outPlay : SWITCH.out) + SWITCH.hold;
+	if (wait <= 0) return false;
+	pendingPopup = name;
+	pendingUntil = performance.now() + wait * 1000;
+	markTriggers(name, true);
+	pendingTimer = setTimeout(() => {
+		pendingPopup = '';
+		togglePopup(name, true);
+	}, wait * 1000);
+	return true;
+}
+
 // open: true abre, false cierra, sin valor alterna
 // force: cierra sin preguntar a beforeClose (al abrir otro popup)
-// switching: se cierra porque se abre otro (<html> no pierde .popup-active: ver el fundido de .box-text en boxes.css)
+// switching: nombre de la sección que se abre en su lugar (<html> no pierde .popup-active: ver el fundido de .box-text en boxes.css)
 function togglePopup(name, open, force, switching) {
 	const els = [...document.querySelectorAll(`[data-popup="${CSS.escape(name)}"]`)];
 	const hooks = popupHooks[name] || {};
-	if (open === undefined) open = !openPopups().includes(name);
-	if (!open && !force && hooks.beforeClose && hooks.beforeClose()) return;
-	if (open) openPopups().filter((n) => n !== name).forEach((n) => togglePopup(n, false, true, true));
-	if (open && hooks.beforeOpen) hooks.beforeOpen();
-	els.forEach((el) => {
-		el.classList.toggle('active', open);
-		if (!isTrigger(el)) playContent(el, open);
-	});
-	if (hooks.toggle) hooks.toggle(open);
+	if (open === undefined) open = !activePopups().includes(name);
+	if (open && pendingPopup === name) return;
+	const waiting = !open && pendingPopup === name;   // se cierra antes de haber entrado
+	if (!open && !waiting && !force && hooks.beforeClose && hooks.beforeClose()) return;
+	if (waiting) cancelPending();
+	const later = open && waitForSwitch(name);
+	if (!later && !waiting) {
+		if (open && hooks.beforeOpen) hooks.beforeOpen();
+		els.forEach((el) => {
+			el.classList.toggle('active', open);
+			if (!isTrigger(el)) playContent(el, open);
+		});
+		if (hooks.toggle) hooks.toggle(open, switching);
+	}
 	if (!switching) document.documentElement.classList.toggle('popup-active', open);
 	// en una sección sale el nombre pequeño del header (ver HEADER_NAME_POPUPS)
 	updateHeaderName();
@@ -562,7 +677,7 @@ function togglePopup(name, open, force, switching) {
 	// si lo abrió una tinta del menú móvil, el menú vuelve a su forma de botón (ver 5.1)
 	if (!open) menuPopupClosed();
 	// la url es la de la sección abierta (ver 5.2)
-	if (!switching) updateRoute(open ? name : '');
+	if (!switching) updateRoute();
 }
 
 // about y contact: en size-s llevan capa con blur (boxes.css); abiertas, el halftone de detrás deja de dibujar
@@ -604,14 +719,14 @@ document.addEventListener('click', (e) => {
 
 document.addEventListener('keydown', (e) => {
 	if (e.key !== 'Escape') return;
-	openPopups().forEach((name) => togglePopup(name, false));
+	activePopups().forEach((name) => togglePopup(name, false));
 });
 
 // header-logo: vuelve a la home, cierra todo (también un proyecto abierto, sin pasar por beforeClose)
 document.querySelector('.header-logo')?.addEventListener('click', (e) => {
 	if (e.metaKey || e.ctrlKey || e.shiftKey) return;
 	e.preventDefault();
-	openPopups().forEach((name) => togglePopup(name, false, true));
+	activePopups().forEach((name) => togglePopup(name, false, true));
 	setInksMenu(false);
 });
 
@@ -647,7 +762,12 @@ const menuClear = () => {
 const menuState = (...classes) => {
 	inks.classList.remove('is-col', 'is-labels', 'is-pick', 'is-stack');
 	inks.classList.add(...classes);
+	// el botón de idioma, a la izquierda del menú, deja sitio al texto de la tinta que tiene al lado
+	const ink = classes.includes('is-pick') ? menuPicked : classes.includes('is-labels') && inks.querySelector('.ink');
+	const txt = ink && ink.querySelector('.txt');
+	inks.parentElement.style.setProperty('--lang-shift', txt ? `calc(${txt.scrollWidth}px + var(--unit-2))` : '0px');
 };
+onLang.push(() => inks && menuState(...['is-col', 'is-labels', 'is-pick', 'is-stack'].filter((c) => inks.classList.contains(c))));
 
 // vuelta al botón: se apilan y, al terminar, queda en forma de botón
 function menuToButton(wait) {
@@ -699,7 +819,7 @@ function setInksMenu(open) {
 if (inksToggle) {
 	inksToggle.addEventListener('click', () => {
 		// con un popup abierto, el botón funciona como "cerrar"
-		const popups = openPopups();
+		const popups = activePopups();
 		if (popups.length && !menuOpen) return popups.forEach((name) => togglePopup(name, false, true));
 		setInksMenu(!menuOpen);
 	});
@@ -717,33 +837,45 @@ if (inksToggle) {
 }
 
 
-/* 5.2 -- Urls de las secciones
-	Cada tinta es un enlace a su sección: /about, /work, /contact, /play (la home es /). Abrir o cerrar una sección cambia
-	la url, y con atrás / adelante del navegador se abre o se cierra la que toque. Al entrar por una de esas urls,
-	la sección se abre cuando termina el loader.
-	Una sección nueva hay que añadirla en .github/workflows/pages.yml (y en _redirects si se usa Netlify), para que la url también funcione al entrar o recargar.
+/* 5.2 -- Urls de las secciones y los proyectos
+	Cada tinta es un enlace a su sección: /about, /work, /contact, /play (la home es /), y cada proyecto tiene la suya:
+	/work/<slug>. En inglés, lo mismo detrás de /en. Abrir o cerrar algo cambia la url, y con atrás / adelante del navegador
+	se abre o se cierra lo que toque. Al entrar por una de esas urls, se abre cuando termina el loader.
+	Una sección nueva hay que añadirla en SECTIONS (js/i18n.js y .github/paginas.rb).
 */
 
-const HOME_TITLE = document.title;
+let wantedProject = '';        // slug del proyecto que tiene que estar abierto en Work ('' = ninguno)
+let syncProject = () => {};    // abre o cierra el proyecto para que sea ese (ver 7)
+let routed = false;            // ya se ha abierto lo que decía la url al entrar
 
-// sección de la url actual ('' = home)
-function routeName() {
-	const name = location.pathname.replace(/^\/|\/$/g, '');
-	return /^[\w-]+$/.test(name) && document.querySelector(`a[data-popup="${name}"]`) ? name : '';
-}
-
-function updateRoute(name) {
-	const ink = name && document.querySelector(`a.ink[data-popup="${name}"]`);
-	document.title = ink ? `${ink.textContent.trim()} — Sara Urbina` : HOME_TITLE;
-	if (routeName() !== name) history.pushState(null, '', `/${name}`);
+// la url (y el título) de lo que está abierto
+// replace: sin añadir un paso al historial
+function updateRoute(replace) {
+	const state = routed ? { section: activePopups()[0] || '', project: wantedProject } : parsePath(location.pathname);
+	const path = buildPath({ ...state, lang });
+	const project = state.section === 'work' && projects.find((p) => p.slug === state.project);
+	document.title = project ? `${tr(project.title, lang)} — Sara Urbina` : state.section ? `${t(`nav.${state.section}`)} — Sara Urbina` : t('site.title');
+	if (langBtn) langBtn.href = buildPath({ ...state, lang: LANGS.find((l) => l !== lang) });
+	if (location.pathname.replace(/(.)\/$/, '$1') !== path) history[replace ? 'replaceState' : 'pushState'](null, '', path);
 }
 
 // abre (o cierra) lo que diga la url
 function applyRoute() {
-	const name = routeName();
+	const route = parsePath(location.pathname);
+	const name = route.section;
+	const project = projects.some((p) => p.slug === route.project) ? route.project : '';
+	setLang(route.lang);
 	setInksMenu(false);
-	if (!name) return openPopups().forEach((n) => togglePopup(n, false, true));
-	if (!openPopups().includes(name)) togglePopup(name, true);
+	if (!name) {
+		activePopups().forEach((n) => togglePopup(n, false, true));
+		routed = true;
+		return updateRoute(true);
+	}
+	wantedProject = project;
+	if (!activePopups().includes(name)) togglePopup(name, true);
+	else syncProject();
+	routed = true;
+	updateRoute(true);
 	// en size-s, la tinta queda delante con su texto, como si se hubiera elegido en el menú
 	const ink = inks && inks.querySelector(`.ink[data-popup="${name}"]`);
 	if (!ink || !inksToggle || !isSmall()) return;
@@ -775,6 +907,8 @@ document.addEventListener('click', (e) => {
 		1. el slider se para en seco
 		2. todas sus imágenes hacen fundido (.is-project) y entra la capa blanca con blur
 		3. entra el proyecto: la info (línea a línea) y las imágenes del masonry una detrás de otra
+	Un proyecto tiene su url (/work/<slug>): abrirlo o cerrarlo es cambiar wantedProject y llamar a syncProject (ver 5.2).
+	Al pasar el ratón por una imagen del slider salen el nombre del proyecto y sus etiquetas (js/hover-tags.js).
 	Cerrar (X, Esc, tinta Work o, en size-s, el botón del menú): el mismo camino al revés;
 	sale el proyecto, vuelven las imágenes del slider y este sigue moviéndose.
 	Con un proyecto abierto, cerrar el popup "work" solo cierra el proyecto (popupHooks.work.beforeClose).
@@ -811,7 +945,7 @@ if (works) {
 			item.small = web.s ? folder + web.s : (video ? '' : item.url);
 			item.widths = web.sw && web.sw < web.w ? [web.sw, web.w] : null;
 			item.ratio = web.w ? web.w / web.h : 0;
-			item.alt = item.alt || p.title;
+			item.alt = item.alt || tr(p.title, 'es');
 			return item;
 		}),
 	}));
@@ -838,7 +972,7 @@ if (works) {
 		pools.forEach((pool) => pool[round] && slides.push(pool[round]));
 	}
 	track.innerHTML = slides.map(({ p, i }) => `
-		<a href="#" draggable="false" class="unit-marquee-item works-item col3-12 col5-12-m col10-12-s p-h" data-project="${p.id}" data-media="${i}" aria-label="${p.title}">
+		<a href="/work/${p.slug}" draggable="false" class="unit-marquee-item works-item col3-12 col5-12-m col10-12-s p-h" data-project="${p.slug}" data-media="${i}">
 			<span class="unit-media">${slideTag(p.media[i])}</span>
 		</a>`).join('');
 
@@ -846,6 +980,22 @@ if (works) {
 	const slideVideos = videoGroup(track, slider);
 	const gridVideos = videoGroup(grid);
 	slideVideos.refresh();
+
+	// nombre y etiquetas del proyecto junto al ratón (en táctil no salen)
+	const bySlug = (slug) => list.find((p) => p.slug === slug);
+	const hoverTags = new HoverTags(slider, '.works-item', (item) => {
+		const project = bySlug(item.dataset.project);
+		return project && { id: `${lang}/${project.slug}`, title: tr(project.title, lang), tags: (project.tags || []).map((id) => tagName(content, id, lang)) };
+	});
+
+	function labelSlides() {
+		track.querySelectorAll('.works-item').forEach((el) => {
+			const project = bySlug(el.dataset.project);
+			el.href = buildPath({ lang, section: 'work', project: project.slug });
+			el.setAttribute('aria-label', tr(project.title, lang));
+		});
+	}
+	labelSlides();
 
 	// las imágenes del slider se descargan ya, mientras se ve la home, en el orden en que van a salir
 	// y de PRELOAD en PRELOAD (sin prisa, para no estorbar a la entrada). Al abrir Work se piden todas las que falten
@@ -885,8 +1035,7 @@ if (works) {
 	/* -- Proyecto */
 
 	let current = null;   // { project, cells }
-	let busy = false;
-	let closeQueued = false;   // se pidió cerrar mientras se abría: se cierra al terminar
+	let busy = false;     // se está abriendo o cerrando: lo que se pida mientras tanto se hace al terminar (syncProject)
 	let timers = [];
 	const later = (seconds, fn) => timers.push(setTimeout(fn, seconds * 1000));
 	const clearLater = () => { timers.forEach(clearTimeout); timers = []; };
@@ -904,7 +1053,9 @@ if (works) {
 		const style = getComputedStyle(grid);
 		const cols = parseInt(style.getPropertyValue('--cols'), 10) || 2;
 		const gap = parseFloat(style.columnGap) || 0;
-		const { boxes, height } = layoutCells(current.cells, { cols, width: grid.clientWidth, gap });
+		// en móvil, el orden puede ser otro (mediaS)
+		const cells = cols < 2 ? orderForMobile(current.cells, current.project.mediaS) : current.cells;
+		const { boxes, height } = layoutCells(cells, { cols, width: grid.clientWidth, gap });
 		boxes.forEach(({ cell, left, top, width, height: h }, n) => {
 			Object.assign(cell.el.style, { left: `${left}px`, top: `${top}px`, width: `${width}px`, height: `${h}px` });
 			cell.el.style.setProperty('--i', n);   // entran en el orden en que se ven
@@ -918,7 +1069,7 @@ if (works) {
 	function knownRatios(project) {
 		const ratios = project.media.map((m) => m.ratio);
 		track.querySelectorAll('.works-item').forEach((el) => {
-			if (el.dataset.project === project.id) ratios[+el.dataset.media] ||= ratioOf(el.querySelector('img, video'));
+			if (el.dataset.project === project.slug) ratios[+el.dataset.media] ||= ratioOf(el.querySelector('img, video'));
 		});
 		return ratios;
 	}
@@ -931,7 +1082,7 @@ if (works) {
 		const cells = [...grid.children].map((el, n) => {
 			const item = project.media[n];
 			const media = el.querySelector('img, video');
-			const cell = { el, wide: !!item.wide, ratio: ratios[n] || ratioOf(media) };
+			const cell = { el, src: item.src, wide: !!item.wide, ratio: ratios[n] || ratioOf(media) };
 			el.style.setProperty('--i', n);
 			if (!cell.ratio) {
 				media.addEventListener(media.tagName === 'VIDEO' ? 'loadedmetadata' : 'load', () => {
@@ -942,24 +1093,43 @@ if (works) {
 			return cell;
 		});
 
+		renderInfo(project);
+		return cells;
+	}
+
+	function renderInfo(project) {
+		const credits = tr(project.credits, lang) || [];
 		info.innerHTML = `
 			<div class="works-info-in f-col a-s j-b g-6">
-				<button type="button" class="works-close txt-h3" aria-label="Cerrar proyecto" data-view>Close</button>
+				<button type="button" class="works-close txt-h3" data-view>${t('project.close')}</button>
 				<div class="works-info-scroll f-g-1">
 					<div class="f-col a-s g-4">
 						<div class="f-col a-s g-2">
-							<div data-view="box"><h2 class="txt-h2">${project.title}</h2></div>
+							<div data-view="box"><h2 class="txt-h2">${tr(project.title, lang)}</h2></div>
 							<p class="txt-h3" data-view>${project.year}</p>
 						</div>
-						<div class="row f-row g-1 f-w" data-view>${project.tags.map((t) => `<div class="tag tag-box">${t}</div>`).join('')}</div>
-						<div class="unit-txt" data-view>${[].concat(project.description).map((p) => `<p>${p}</p>`).join('')}</div>
-						${project.credits ? `<div class="works-credits unit-txt" data-view>${project.credits.map(([label, value]) => `<p><strong>${label}:</strong> ${value}</p>`).join('')}</div>` : ''}
+						<div class="row f-row g-1 f-w" data-view>${project.tags.map((id) => `<div class="tag tag-box">${tagName(content, id, lang)}</div>`).join('')}</div>
+						<div class="unit-txt" data-view>${paragraphs(project.description)}</div>
+						${credits.length ? `<div class="works-credits unit-txt" data-view>${credits.map(([label, value]) => `<p><strong>${label}:</strong> ${value}</p>`).join('')}</div>` : ''}
 					</div>
 				</div>
 			</div>
 			`;
-		return cells;
 	}
+
+	// al cambiar de idioma: enlaces del slider y, si hay un proyecto abierto, su info (ya colocada, sin animar)
+	onLang.push(() => {
+		labelSlides();
+		if (!current) return;
+		const shown = !!info.querySelector('[data-view].view');
+		const scroll = info.querySelector('.works-info-scroll')?.scrollTop || 0;
+		info.classList.add('is-resizing');
+		renderInfo(current.project);
+		if (shown) info.querySelectorAll('[data-view]').forEach((el) => el.classList.add('view'));
+		info.querySelector('.works-info-scroll').scrollTop = scroll;
+		info.offsetHeight;   // aplica los cambios sin transición
+		info.classList.remove('is-resizing');
+	});
 
 	// los elementos de la info (data-view y data-view="box") entran uno detrás de otro, en su orden;
 	// al salir lo hacen todos a la vez con .view-out (el box sube, data-view hace fundido)
@@ -980,12 +1150,25 @@ if (works) {
 		['load', 'loadeddata', 'error'].forEach((type) => media.addEventListener(type, show, { once: true }));
 	}
 
-	function openProject(item) {
-		const project = list.find((p) => p.id === item.dataset.project);
+	// abre o cierra lo que haga falta para que se vea wantedProject (si está ocupado, se mira otra vez al terminar)
+	syncProject = () => {
+		if (busy || !works.classList.contains('active')) return;
+		const open = current ? current.project.slug : '';
+		if (open === wantedProject) return;
+		if (current) closeProject();   // al terminar de cerrarse se abre el otro, si lo hay
+		else openProject(bySlug(wantedProject));
+	};
+	function wantProject(slug) {
+		wantedProject = slug;
+		updateRoute();
+		syncProject();
+	}
+
+	function openProject(project) {
 		if (!project || busy) return;
 		busy = true;
-		closeQueued = false;
 		clearLater();
+		hoverTags.pause(true);
 
 		// 1. el slider se para en seco
 		marquee.freeze();
@@ -1008,14 +1191,12 @@ if (works) {
 			slideVideos.toggle(false);
 			gridVideos.toggle(true);
 			busy = false;
-			if (closeQueued) closeProject();
+			syncProject();
 		});
 	}
 
 	function closeProject() {
-		if (!current) return;
-		closeQueued = busy;
-		if (busy) return;
+		if (!current || busy) return;
 		busy = true;
 		clearLater();
 
@@ -1032,6 +1213,8 @@ if (works) {
 			gridVideos.toggle(false);
 			slideVideos.toggle(true);
 			marquee.resume();   // 3. sigue moviéndose
+			hoverTags.pause(false);
+			syncProject();
 			// el proyecto se vacía cuando ya no se ve (si se abre otro antes, lo sustituye)
 			later(WORKS_TIMES.clear, () => {
 				if (current) return;
@@ -1044,7 +1227,7 @@ if (works) {
 	// sin animación (p. ej. al abrir otro popup con un proyecto abierto)
 	function resetProject() {
 		clearLater();
-		closeQueued = false;
+		hoverTags.pause(false);
 		coverHalftone('project', false);
 		works.classList.remove('is-project');
 		gridVideos.toggle(false);
@@ -1057,10 +1240,12 @@ if (works) {
 
 	track.addEventListener('click', (e) => {
 		const item = e.target.closest('.works-item');
-		if (item) openProject(item);
+		if (!item || e.metaKey || e.ctrlKey || e.shiftKey) return;   // abrir en otra pestaña
+		e.preventDefault();
+		if (!busy) wantProject(item.dataset.project);
 	});
 	info.addEventListener('click', (e) => {
-		if (e.target.closest('.works-close')) closeProject();
+		if (e.target.closest('.works-close')) wantProject('');
 	});
 
 	popupHooks.work = {
@@ -1068,7 +1253,7 @@ if (works) {
 		// la tinta Work, el botón del menú (size-s) y el logo cierran la sección entera (force)
 		beforeClose() {
 			if (!current) return false;
-			closeProject();
+			wantProject('');
 			return true;
 		},
 		// el orden de entrada (--i) tiene que estar puesto antes de que empiecen las transiciones
@@ -1081,10 +1266,13 @@ if (works) {
 			coverHalftone('works', open);
 			slideVideos.toggle(open);
 			if (!open) gridVideos.toggle(false);
+			hoverTags.toggle(open);
 			if (open) {
 				marquee.play();
 				if (current && busy) resetProject();   // se volvió a abrir mientras salía el proyecto
+				syncProject();   // se entra directamente en un proyecto (por su url)
 			} else {
+				wantedProject = '';
 				marquee.stop();
 				if (!current) return;
 				// se cierra la sección con un proyecto abierto: el proyecto sale con la sección y luego se vacía
@@ -1112,11 +1300,23 @@ if (playSection) {
 	let play = null;
 	let playTimer;
 
+	// el texto de partida cambia con el idioma, mientras no se haya escrito otro
+	const playTxt = playSection.querySelector('.play-txt');
+	const starts = LANGS.map((l) => uiText(content, 'play.text', l));
+	starts.push(playTxt.textContent);
+	function writePlay() {
+		if (!starts.includes(playTxt.textContent.trim()) || playTxt.textContent === t('play.text')) return;
+		playTxt.textContent = t('play.text');
+		if (play) play.bitmap.queue();
+	}
+	onLang.push(writePlay);
+
 	popupHooks.play = {
 		beforeOpen() {
 			if (!play) play = createPlay(playSection);
+			writePlay();
 		},
-		toggle(open) {
+		toggle(open, next) {
 			clearTimeout(playTimer);
 			if (open) {
 				if (play) play.open();
@@ -1125,7 +1325,8 @@ if (playSection) {
 			} else {
 				coverHalftone('play', false);
 				if (play) play.close();
-				halftones.forEach((h) => h.renderer && h.playIntro());
+				// si se va a Work, el nombre vuelve más deprisa: el slider espera a que esté (SWITCH)
+				halftones.forEach((h) => h.renderer && h.playIntro(next === 'work' ? PLAY_BACK : undefined));
 			}
 		},
 	};

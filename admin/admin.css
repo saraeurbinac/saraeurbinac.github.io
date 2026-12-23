@@ -71,6 +71,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .admin-nav-item.ink-c::before { background-color: var(--ink-c);}
 .admin-nav-item.ink-m::before { background-color: var(--ink-m);}
 .admin-nav-item.ink-y::before { background-color: var(--ink-y);}
+.admin-nav-item.ink-k::before { background-color: var(--ink-k);}
 .admin-nav-item:hover::before { transform: scale(1.2);}
 .admin-nav-item.active { font-weight: 500;}
 .admin-nav-group { display: flex; flex-direction: column; gap: var(--unit-2);}
@@ -92,7 +93,15 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .admin-folder { font-family: var(--font-2); font-size: 1.1rem; color: var(--admin-txt-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;}
 
 /* vista */
-.admin-main { overflow: auto; padding: var(--unit-6) var(--unit-10) var(--unit-20);}
+.admin-content { display: flex; flex-direction: column; min-width: 0; min-height: 0;}
+.admin-main { flex: 1 1 auto; min-height: 0; overflow: auto; padding: var(--unit-6) var(--unit-10) var(--unit-20);}
+
+/* selector de idioma: el de la izquierda es el que se edita. .is-missing: a ese idioma le faltan textos */
+.admin-langs { display: flex; align-items: center; gap: var(--unit); padding: var(--unit-4) var(--unit-10); border-bottom: .1rem solid var(--admin-line);}
+.admin-langs .admin-help { margin-left: var(--unit-3);}
+.admin-langs .cta-box { position: relative; min-width: var(--unit-10);}
+.admin-langs .cta-box.is-missing::after { content: ''; position: absolute; top: calc(var(--unit) * -1); right: calc(var(--unit) * -1); width: var(--unit-2); height: var(--unit-2); border-radius: 100%; background-color: var(--ink-m);}
+.admin-lang { padding: 0 var(--unit); border-radius: .2rem; background-color: var(--c-grey); font-size: 1rem; line-height: 1.5em; color: var(--admin-txt-2);}
 .admin-view { display: flex; flex-direction: column; gap: var(--unit-6);}
 .admin-view-head { display: flex; align-items: center; justify-content: space-between; gap: var(--unit-4); min-height: var(--unit-10);}
 
@@ -112,8 +121,22 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .admin-input { width: 100%; min-height: var(--unit-10); padding: var(--unit-2) var(--unit-3); background-color: var(--c-grey); border: 0; border-radius: var(--unit); font-family: var(--font-2); font-size: 1.4rem; line-height: 1.5em; font-weight: 300; color: var(--c-txt); outline: none; transition: box-shadow .2s var(--bezier);}
 .admin-input:focus { box-shadow: inset 0 0 0 .1rem var(--ink-k);}
 .admin-input-s { width: 12rem;}
-.admin-textarea { resize: vertical; field-sizing: content; min-height: 16rem;}
+.admin-textarea { white-space: pre-wrap; resize: vertical; field-sizing: content; min-height: 16rem;}
 .admin-textarea-s { min-height: var(--unit-20);}
+
+/* dirección del proyecto: /work/ + campo */
+.admin-slug { display: flex; align-items: center; gap: var(--unit); color: var(--admin-txt-2);}
+
+/* listas de textos en los dos idiomas (categorías y textos fijos) */
+.admin-subtitle { font-size: 1.8rem; line-height: 1.4em; font-weight: var(--fw-strong);}
+.admin-texts { display: flex; flex-direction: column; gap: var(--unit-4);}
+.admin-texts .admin-tag-list { margin-bottom: var(--unit-6);}
+.admin-tag-list { display: flex; flex-direction: column; gap: var(--unit-2); max-width: 90rem; list-style: none;}
+.admin-text-row { display: grid; grid-template-columns: 1fr 1fr 10rem; gap: var(--unit-2); align-items: center;}
+.admin-texts .admin-text-row { grid-template-columns: 18rem 1fr 1fr;}
+.admin-text-lang { position: relative; display: block;}
+.admin-text-lang::before { content: attr(data-l); position: absolute; top: 50%; left: var(--unit-3); translate: 0 -50%; font-family: var(--font-2); font-size: 1rem; color: var(--admin-txt-2); pointer-events: none;}
+.admin-text-lang .admin-input { padding-left: var(--unit-9);}
 
 /* foto del about */
 .admin-photo { position: relative; aspect-ratio: 3 / 4; width: 100%; max-width: 32rem; background-color: var(--c-grey); border-radius: var(--unit); overflow: hidden;}
@@ -172,6 +195,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .admin-grid.is-mobile { width: 100%; max-width: 36rem; margin: 0 auto;}
 .admin-grid { position: relative; column-gap: var(--gutter); min-height: var(--unit-20); border-radius: var(--unit); transition: box-shadow .2s var(--bezier);}
 .admin-grid.is-drop { box-shadow: 0 0 0 .2rem var(--ink-c);}
+.admin-order { font-size: 1.2rem; color: var(--admin-txt-2); text-align: center;}
+.admin-order button { text-decoration: underline; text-underline-offset: .15em; color: var(--c-txt);}
 .admin-grid-empty { padding: var(--unit-10); text-align: center; color: var(--admin-txt-2); background-color: var(--c-grey); border-radius: var(--unit); margin-top: calc(var(--unit-20) * -1);}
 
 .admin-cell { position: absolute; overflow: hidden; background-color: var(--c-grey); cursor: grab; user-select: none; touch-action: none; transition: left .35s var(--bezier), top .35s var(--bezier), width .35s var(--bezier), height .35s var(--bezier), opacity .3s var(--bezier);}
@@ -224,6 +249,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 	.admin-save { width: auto;}
 	.admin-folder { display: none;}
 	.admin-main { overflow: visible; padding: var(--unit-6) var(--unit-4) var(--unit-20);}
+	.admin-langs { padding: var(--unit-3) var(--unit-4);}
+	.admin-text-row,
+	.admin-texts .admin-text-row { grid-template-columns: 1fr;}
 	.admin-view-head { flex-wrap: wrap;}
 	.admin-credit { grid-template-columns: 1fr auto;}
 	.admin-credit .admin-input:first-child { grid-column: 1 / -1;}

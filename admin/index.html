@@ -94,6 +94,7 @@
                         <button type="button" class="admin-add txt-h3" data-project-add>+ New project</button>
                     </div>
                     <button type="button" class="admin-nav-item ink-y txt-h3" data-nav="contact">Contact</button>
+                    <button type="button" class="admin-nav-item ink-k txt-h3" data-nav="texts">Textos</button>
                 </nav>
 
                 <div class="admin-side-foot">
@@ -104,7 +105,15 @@
                 </div>
             </aside>
 
-            <main class="admin-main" data-view-host></main>
+            <div class="admin-content">
+                <!-- idioma de los textos que se ven y se editan; el número son los que faltan por traducir -->
+                <div class="admin-langs" role="group" aria-label="Idioma de los textos">
+                    <button type="button" class="cta-box txt-h3" data-lang="es">ES</button>
+                    <button type="button" class="cta-box txt-h3" data-lang="en">EN</button>
+                    <span class="admin-help" data-lang-missing></span>
+                </div>
+                <main class="admin-main" data-view-host></main>
+            </div>
         </div>
 
         <!-- vistas (admin.js las copia en .admin-main) -->
@@ -115,11 +124,17 @@
                     <h2 class="admin-title">About</h2>
                 </header>
                 <div class="admin-cols">
-                    <label class="admin-field admin-col-wide">
-                        <span class="admin-label txt-h3">Texto</span>
+                    <div class="admin-col-form">
+                    <label class="admin-field">
+                        <span class="admin-label txt-h3">Texto <span class="admin-lang"></span></span>
                         <textarea class="admin-input admin-textarea" rows="14" data-field="about.text" placeholder="Un párrafo por bloque. Deja una línea en blanco entre párrafos."></textarea>
                         <span class="admin-help">Deja una línea en blanco entre párrafos. Admite enlaces y negritas en HTML: &lt;a href="..."&gt;, &lt;strong&gt;.</span>
                     </label>
+                        <label class="admin-field">
+                            <span class="admin-label txt-h3">Pie de la foto <span class="admin-lang"></span></span>
+                            <input type="text" class="admin-input" data-text="caption">
+                        </label>
+                    </div>
                     <div class="admin-field">
                         <span class="admin-label txt-h3">Foto</span>
                         <div class="admin-photo" data-about-photo>
@@ -146,14 +161,31 @@
                 <div class="admin-cols">
                     <div class="admin-col-form">
                         <label class="admin-field">
-                            <span class="admin-label txt-h3">Texto</span>
+                            <span class="admin-label txt-h3">Texto <span class="admin-lang"></span></span>
                             <textarea class="admin-input admin-textarea admin-textarea-s" rows="3" data-field="contact.text"></textarea>
                             <span class="admin-help">Deja una línea en blanco entre párrafos.</span>
                         </label>
                         <label class="admin-field">
                             <span class="admin-label txt-h3">Correo</span>
                             <input type="email" class="admin-input" data-field="contact.email">
-                            <span class="admin-help">Sale debajo del texto, como enlace.</span>
+                        </label>
+                        <label class="admin-field">
+                            <span class="admin-label txt-h3">Texto del correo <span class="admin-lang"></span></span>
+                            <input type="text" class="admin-input" data-text="emailLabel">
+                            <span class="admin-help">Lo que se lee en la web; al pulsarlo se abre un correo para ti.</span>
+                        </label>
+                        <label class="admin-field">
+                            <span class="admin-label txt-h3">Enlace para mensajes</span>
+                            <input type="url" class="admin-input" data-field="contact.dm" placeholder="https://ig.me/m/tu-usuario">
+                            <span class="admin-help">La dirección entera de tu Instagram (o de donde quieras recibir mensajes).</span>
+                        </label>
+                        <label class="admin-field">
+                            <span class="admin-label txt-h3">Texto de los mensajes <span class="admin-lang"></span></span>
+                            <input type="text" class="admin-input" data-text="dmLabel">
+                        </label>
+                        <label class="admin-field">
+                            <span class="admin-label txt-h3">Pie del vídeo <span class="admin-lang"></span></span>
+                            <input type="text" class="admin-input" data-text="caption">
                         </label>
                     </div>
                     <div class="admin-field">
@@ -182,6 +214,12 @@
                 </header>
                 <p class="admin-help">El orden de la lista es el de la web (afecta a cómo se mezclan las imágenes del slider). Arrastra para cambiarlo.</p>
                 <ul class="admin-work-list" data-work-list></ul>
+
+                <header class="admin-view-head">
+                    <h3 class="admin-subtitle">Categorías</h3>
+                </header>
+                <p class="admin-help">Lista común a todos los proyectos: si cambias aquí un nombre, cambia en todos. Para añadir una, escríbela en un proyecto.</p>
+                <ul class="admin-tag-list" data-tag-list></ul>
             </section>
         </template>
 
@@ -195,30 +233,37 @@
                 <div class="admin-cols">
                     <div class="admin-col-form">
                         <label class="admin-field">
-                            <span class="admin-label txt-h3">Título</span>
+                            <span class="admin-label txt-h3">Título <span class="admin-lang"></span></span>
                             <input type="text" class="admin-input" data-field="title">
+                        </label>
+                        <label class="admin-field">
+                            <span class="admin-label txt-h3">Dirección</span>
+                            <span class="admin-slug"><span class="txt-body">/work/</span><input type="text" class="admin-input" data-field="slug" autocapitalize="off" spellcheck="false"></span>
+                            <span class="admin-help">Para compartir el proyecto. Si la cambias, los enlaces que ya hayas compartido dejan de abrirlo.</span>
                         </label>
                         <label class="admin-field">
                             <span class="admin-label txt-h3">Año</span>
                             <input type="text" class="admin-input admin-input-s" data-field="year" inputmode="numeric">
                         </label>
                         <div class="admin-field">
-                            <span class="admin-label txt-h3">Categorías</span>
+                            <span class="admin-label txt-h3">Categorías <span class="admin-lang"></span></span>
                             <div class="admin-tags" data-tags>
-                                <input type="text" class="admin-tags-input" data-tags-input placeholder="Escribe y pulsa Enter">
+                                <input type="text" class="admin-tags-input" data-tags-input placeholder="Escribe y pulsa Enter" list="tag-options">
+                                <datalist id="tag-options" data-tag-options></datalist>
                             </div>
-                            <span class="admin-help">Enter o coma para añadir. Arrastra para ordenar.</span>
+                            <span class="admin-help">Enter o coma para añadir. Arrastra para ordenar. Sus traducciones están en Work, debajo de la lista.</span>
                         </div>
                         <label class="admin-field">
-                            <span class="admin-label txt-h3">Descripción</span>
+                            <span class="admin-label txt-h3">Descripción <span class="admin-lang"></span></span>
                             <textarea class="admin-input admin-textarea" rows="10" data-field="description"></textarea>
                             <span class="admin-help">Deja una línea en blanco entre párrafos. Admite &lt;a&gt; y &lt;strong&gt;.</span>
                         </label>
                         <div class="admin-field">
-                            <span class="admin-label txt-h3">Créditos <span class="admin-optional">(opcional)</span></span>
+                            <span class="admin-label txt-h3">Créditos <span class="admin-optional">(opcional)</span> <span class="admin-lang"></span></span>
                             <div class="admin-credits" data-credits></div>
                             <div class="admin-actions">
                                 <button type="button" class="cta-box txt-h3" data-credit-add>+ Añadir crédito</button>
+                                <button type="button" class="cta-box txt-h3" data-credit-copy hidden></button>
                             </div>
                         </div>
                     </div>
@@ -236,10 +281,21 @@
                             </label>
                         </div>
                         <p class="admin-help">Así se ve en la web. Arrastra las fotos para cambiar el orden; suelta archivos encima para añadirlos. La primera es la portada del proyecto en el slider.</p>
+                        <p class="admin-order txt-body" data-order hidden><span data-order-text></span> <button type="button" data-order-reset>Volver al orden de escritorio</button></p>
                         <div class="admin-grid" data-grid></div>
                         <p class="admin-grid-empty txt-h3" data-grid-empty hidden>Suelta aquí las fotos del proyecto</p>
                     </div>
                 </div>
+            </section>
+        </template>
+
+        <template data-tpl="texts">
+            <section class="admin-view">
+                <header class="admin-view-head">
+                    <h2 class="admin-title">Textos</h2>
+                </header>
+                <p class="admin-help">Los textos fijos de la web: cabecera, menú y controles de Play. Cada uno en los dos idiomas.</p>
+                <div class="admin-texts" data-texts></div>
             </section>
         </template>
 

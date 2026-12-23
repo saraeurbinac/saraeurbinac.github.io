@@ -1,41 +1,89 @@
 {
 	"about": {
-		"text": [
-			"Hi, I'm Sara :)",
-			"I like working across everything: branding, editorial, printmaking, photography, web and apps. I studied Graphic Design at IED Madrid, then spent two years at PUM! Estudio designing and building websites and apps. Right now I'm doing a master's in Digital Arts and Creative Technologies, also at IED, because I want to bring creative coding into my work.",
-			"I care a lot about the details, from the grain of a print to every pixel on a screen. I like how each medium asks for something different, and I enjoy moving between them.",
-			"I see design as a tool for people and social issues, both on screen and on paper. I'm drawn to projects about migration, memory and sustainability, and I try to give each one a form that feels close to the people behind it."
-		],
-		"photo": "img/about-me.jpg"
+		"text": {
+			"es": [
+				"Hola, soy Sara :)",
+				"Me gusta trabajar en todo: branding, editorial, gráfica impresa, fotografía, web y apps. Estudié Diseño Gráfico en el IED Madrid y después pasé dos años en PUM! Estudio diseñando y desarrollando webs y apps. Ahora estoy haciendo un máster en Artes Digitales y Tecnologías Creativas, también en el IED, porque quiero llevar el creative coding a mi trabajo.",
+				"Me importan mucho los detalles, desde el grano de una impresión hasta cada píxel de una pantalla. Me gusta que cada medio pida algo distinto, y disfruto moviéndome entre ellos.",
+				"Veo el diseño como una herramienta para las personas y las causas sociales, tanto en pantalla como en papel. Me atraen los proyectos sobre migración, memoria y sostenibilidad, e intento darle a cada uno una forma que se sienta cercana a las personas que hay detrás."
+			],
+			"en": [
+				"Hi, I'm Sara :)",
+				"I like working across everything: branding, editorial, printmaking, photography, web and apps. I studied Graphic Design at IED Madrid, then spent two years at PUM! Estudio designing and building websites and apps. Right now I'm doing a master's in Digital Arts and Creative Technologies, also at IED, because I want to bring creative coding into my work.",
+				"I care a lot about the details, from the grain of a print to every pixel on a screen. I like how each medium asks for something different, and I enjoy moving between them.",
+				"I see design as a tool for people and social issues, both on screen and on paper. I'm drawn to projects about migration, memory and sustainability, and I try to give each one a form that feels close to the people behind it."
+			]
+		},
+		"photo": "img/about-me.jpg",
+		"caption": {
+			"es": "Me encanta la música en directo, por cierto",
+			"en": "I love live music btw"
+		}
 	},
 	"contact": {
-		"text": [
-			"Talk to me ;)"
-		],
+		"text": {
+			"es": [
+				"Di hola :)"
+			],
+			"en": [
+				"Say hi :)"
+			]
+		},
 		"email": "saraeurbinac@gmail.com",
-		"video": "video/parkour.mp4"
+		"emailLabel": {
+			"es": "Escríbeme",
+			"en": "Email me"
+		},
+		"dm": "",
+		"dmLabel": {
+			"es": "Mándame un DM",
+			"en": "DM me"
+		},
+		"video": "video/parkour.mp4",
+		"caption": {
+			"es": "Michael Scott soy yo",
+			"en": "Michael Scott is me"
+		}
 	},
 	"projects": [
 		{
 			"id": "9132000",
-			"title": "9.132.000 – Historias de reconstrucción",
+			"slug": "9132000-historias-de-reconstruccion",
+			"title": {
+				"es": "9.132.000 – Historias de reconstrucción",
+				"en": "9.132.000 – Historias de reconstrucción"
+			},
 			"year": "2025",
-			"description": [
-				"9.132.000 is an editorial and photographic project in which I explore the Venezuelan diaspora in Madrid from an intimate and human perspective. Through portraits, personal testimonies and archival material, the project seeks to transform a massive statistic into individual stories, giving a face and a voice to those who have migrated.",
-				"The proposal takes the form of a box containing envelopes dedicated to each participant. When opened, the reader accesses publications designed as personal archives, including photographs, texts and slides that invite slow and reflective reading. The project uses design as a narrative tool to reflect on identity, adaptation and reconstruction, creating a close connection between the migrant and the viewer."
-			],
+			"description": {
+				"es": [
+					"9.132.000 es un proyecto editorial y fotográfico en el que exploro la diáspora venezolana en Madrid desde una mirada íntima y humana. A través de retratos, testimonios personales y material de archivo, el proyecto busca transformar una estadística masiva en historias individuales, dando rostro y voz a quienes han migrado.",
+					"La propuesta toma la forma de una caja que contiene sobres dedicados a cada participante. Al abrirlos, el lector accede a publicaciones diseñadas como archivos personales, con fotografías, textos y diapositivas que invitan a una lectura lenta y reflexiva. El proyecto usa el diseño como herramienta narrativa para reflexionar sobre la identidad, la adaptación y la reconstrucción, creando una conexión cercana entre la persona migrante y quien mira."
+				],
+				"en": [
+					"9.132.000 is an editorial and photographic project in which I explore the Venezuelan diaspora in Madrid from an intimate and human perspective. Through portraits, personal testimonies and archival material, the project seeks to transform a massive statistic into individual stories, giving a face and a voice to those who have migrated.",
+					"The proposal takes the form of a box containing envelopes dedicated to each participant. When opened, the reader accesses publications designed as personal archives, including photographs, texts and slides that invite slow and reflective reading. The project uses design as a narrative tool to reflect on identity, adaptation and reconstruction, creating a close connection between the migrant and the viewer."
+				]
+			},
 			"tags": [
 				"Documentary",
 				"Editorial",
 				"Photography",
 				"Screen printing"
 			],
-			"credits": [
-				[
-					"Tutors",
-					"Irene Estrella, Aitor Baigorri, Jaime Narváez"
+			"credits": {
+				"es": [
+					[
+						"Tutores",
+						"Irene Estrella, Aitor Baigorri, Jaime Narváez"
+					]
+				],
+				"en": [
+					[
+						"Tutors",
+						"Irene Estrella, Aitor Baigorri, Jaime Narváez"
+					]
 				]
-			],
+			},
 			"folder": "9.132.000",
 			"media": [
 				{
@@ -88,23 +136,43 @@
 		},
 		{
 			"id": "point-of-reference",
-			"title": "Point of Reference Studio",
+			"slug": "point-of-reference-studio",
+			"title": {
+				"es": "Point of Reference Studio",
+				"en": "Point of Reference Studio"
+			},
 			"year": "2026",
-			"description": [
-				"Point of Reference Studio is a multidisciplinary studio based in Madrid, working across four continents with clients invested in the power of good design.",
-				"In this project, motion is how the studio's identity comes together. On the home page, 3D arrows, like the one in the logo, form the name POR. When the cursor approaches, they scatter and then find their way back. The same idea runs through the rest of the site. Titles rise into view word by word, the logo rewrites itself with the name of each section as pages load, and project images unfold on hover. Elements are constantly assembling and settling into place, giving the site the experimental spirit of the studio.",
-				"Project made at PUM! Estudio",
-				"<a href=\"https://pointofreference.studio/\">Go to site</a>"
-			],
+			"description": {
+				"es": [
+					"Point of Reference Studio es un estudio multidisciplinar con sede en Madrid que trabaja en cuatro continentes con clientes que creen en el poder del buen diseño.",
+					"En este proyecto, la identidad del estudio se construye con el movimiento. En la home, unas flechas en 3D, como la del logo, forman el nombre POR. Cuando el cursor se acerca, se dispersan y después encuentran el camino de vuelta. La misma idea recorre el resto de la web. Los títulos aparecen palabra a palabra, el logo se reescribe con el nombre de cada sección mientras cargan las páginas y las imágenes de los proyectos se despliegan al pasar el ratón. Los elementos se ensamblan y se colocan en su sitio constantemente, y le dan a la web el espíritu experimental del estudio.",
+					"Proyecto realizado en PUM! Estudio",
+					"<a href=\"https://pointofreference.studio/\">Ir a la web</a>"
+				],
+				"en": [
+					"Point of Reference Studio is a multidisciplinary studio based in Madrid, working across four continents with clients invested in the power of good design.",
+					"In this project, motion is how the studio's identity comes together. On the home page, 3D arrows, like the one in the logo, form the name POR. When the cursor approaches, they scatter and then find their way back. The same idea runs through the rest of the site. Titles rise into view word by word, the logo rewrites itself with the name of each section as pages load, and project images unfold on hover. Elements are constantly assembling and settling into place, giving the site the experimental spirit of the studio.",
+					"Project made at PUM! Estudio",
+					"<a href=\"https://pointofreference.studio/\">Go to site</a>"
+				]
+			},
 			"tags": [
 				"Front-end development"
 			],
-			"credits": [
-				[
-					"Design",
-					"Point of Reference Studio"
+			"credits": {
+				"es": [
+					[
+						"Diseño",
+						"Point of Reference Studio"
+					]
+				],
+				"en": [
+					[
+						"Design",
+						"Point of Reference Studio"
+					]
 				]
-			],
+			},
 			"folder": "point-of-reference",
 			"media": [
 				{
@@ -119,25 +187,47 @@
 		},
 		{
 			"id": "neo",
-			"title": "Taller Neo",
+			"slug": "taller-neo",
+			"title": {
+				"es": "Taller Neo",
+				"en": "Taller Neo"
+			},
 			"year": "2021",
-			"description": [
-				"Taller Neo is a recycling center based in Caracas where waste is transformed into valuable objects. It was founded in 2021 by Gabriel Santana and specializes in sustainable products such as planters, eyewear and T-shirts made from recycled materials, promoting a circular economy.",
-				"The logo uses a clean, versatile sans-serif typeface suitable for a wide range of products. The letter “o” incorporates an arrow detail that references the recycling symbol, reinforcing the brand’s commitment to sustainability and environmental responsibility."
-			],
+			"description": {
+				"es": [
+					"Taller Neo es un centro de reciclaje de Caracas donde los residuos se transforman en objetos de valor. Lo fundó Gabriel Santana en 2021 y está especializado en productos sostenibles como macetas, gafas y camisetas hechas con materiales reciclados, promoviendo una economía circular.",
+					"El logo usa una tipografía sans serif limpia y versátil, adecuada para una amplia gama de productos. La letra “o” incorpora una flecha que hace referencia al símbolo del reciclaje y refuerza el compromiso de la marca con la sostenibilidad y la responsabilidad ambiental."
+				],
+				"en": [
+					"Taller Neo is a recycling center based in Caracas where waste is transformed into valuable objects. It was founded in 2021 by Gabriel Santana and specializes in sustainable products such as planters, eyewear and T-shirts made from recycled materials, promoting a circular economy.",
+					"The logo uses a clean, versatile sans-serif typeface suitable for a wide range of products. The letter “o” incorporates an arrow detail that references the recycling symbol, reinforcing the brand’s commitment to sustainability and environmental responsibility."
+				]
+			},
 			"tags": [
 				"Branding"
 			],
-			"credits": [
-				[
-					"Software",
-					"Illustrator"
+			"credits": {
+				"es": [
+					[
+						"Software",
+						"Illustrator"
+					],
+					[
+						"Producción del merch",
+						"Fibras recicladas, algodón y plástico"
+					]
 				],
-				[
-					"Merch production",
-					"Recycled fibers, cotton and plastic"
+				"en": [
+					[
+						"Software",
+						"Illustrator"
+					],
+					[
+						"Merch production",
+						"Recycled fibers, cotton and plastic"
+					]
 				]
-			],
+			},
 			"folder": "neo",
 			"media": [
 				{
@@ -162,12 +252,22 @@
 		},
 		{
 			"id": "capsa",
-			"title": "Capsa",
+			"slug": "capsa",
+			"title": {
+				"es": "Capsa",
+				"en": "Capsa"
+			},
 			"year": "2023",
-			"description": [
-				"Capsa is a conceptual project that explores how human beings behave inside and outside their comfort zone. Through a capsule collection of two garments, the project symbolizes these opposing states: one piece represents the calm and security of staying within the comfort zone, while the other reflects the anxiety and rigidity experienced when stepping outside of it. It shows how these two worlds collide when the barrier between the familiar and the unknown is broken.",
-				"The collection plays with graphic elements, imagery and physical formats to create rhythm and contrast, using linear text to generate visual continuity, inspired by the language of advertising banners."
-			],
+			"description": {
+				"es": [
+					"Capsa es un proyecto conceptual que explora cómo nos comportamos los seres humanos dentro y fuera de nuestra zona de confort. A través de una colección cápsula de dos prendas, el proyecto simboliza estos estados opuestos: una pieza representa la calma y la seguridad de permanecer en la zona de confort, mientras que la otra refleja la ansiedad y la rigidez que se sienten al salir de ella. Muestra cómo chocan estos dos mundos cuando se rompe la barrera entre lo familiar y lo desconocido.",
+					"La colección juega con elementos gráficos, imágenes y formatos físicos para crear ritmo y contraste, y usa el texto lineal para generar continuidad visual, inspirada en el lenguaje de las lonas publicitarias."
+				],
+				"en": [
+					"Capsa is a conceptual project that explores how human beings behave inside and outside their comfort zone. Through a capsule collection of two garments, the project symbolizes these opposing states: one piece represents the calm and security of staying within the comfort zone, while the other reflects the anxiety and rigidity experienced when stepping outside of it. It shows how these two worlds collide when the barrier between the familiar and the unknown is broken.",
+					"The collection plays with graphic elements, imagery and physical formats to create rhythm and contrast, using linear text to generate visual continuity, inspired by the language of advertising banners."
+				]
+			},
 			"tags": [
 				"Branding",
 				"Fashion",
@@ -176,20 +276,36 @@
 				"Editorial",
 				"Photography"
 			],
-			"credits": [
-				[
-					"Participants",
-					"Anna Jin, Javier Sánchez, Paula Pérez, Sara Urbina"
+			"credits": {
+				"es": [
+					[
+						"Participantes",
+						"Anna Jin, Javier Sánchez, Paula Pérez, Sara Urbina"
+					],
+					[
+						"Tutores",
+						"Raúl Iglesias, Diego Iglesias, Aitor Baigorri, Irene Estrella, Davit Ruiz"
+					],
+					[
+						"Marco",
+						"Proyecto de OVVIEW"
+					]
 				],
-				[
-					"Tutors",
-					"Raúl Iglesias, Diego Iglesias, Aitor Baigorri, Irene Estrella, Davit Ruiz"
-				],
-				[
-					"Framework",
-					"Proyecto de OVVIEW"
+				"en": [
+					[
+						"Participants",
+						"Anna Jin, Javier Sánchez, Paula Pérez, Sara Urbina"
+					],
+					[
+						"Tutors",
+						"Raúl Iglesias, Diego Iglesias, Aitor Baigorri, Irene Estrella, Davit Ruiz"
+					],
+					[
+						"Framework",
+						"OVVIEW project"
+					]
 				]
-			],
+			},
 			"folder": "capsa",
 			"media": [
 				"capsa-01-2.jpg",
@@ -207,40 +323,75 @@
 		},
 		{
 			"id": "resourcied",
-			"title": "Resourcied",
+			"slug": "resourcied",
+			"title": {
+				"es": "Resourcied",
+				"en": "Resourcied"
+			},
 			"year": "2022",
-			"description": [
-				"Resourcied is an innovative platform for designers that brings together a wide variety of editorial mockups in different sizes and binding types. Its goal is to help designers present their work in a realistic and professional way.",
-				"The platform functions as a visual resource bank, offering .psd files that can be used by any user.",
-				"<a href=\"https://resourcied.cargo.site/\">Go to site</a>"
-			],
+			"description": {
+				"es": [
+					"Resourcied es una plataforma innovadora para diseñadores que reúne una gran variedad de mockups editoriales en distintos tamaños y tipos de encuadernación. Su objetivo es ayudarles a presentar su trabajo de forma realista y profesional.",
+					"La plataforma funciona como un banco de recursos visuales, con archivos .psd que cualquier persona puede utilizar.",
+					"<a href=\"https://resourcied.cargo.site/\">Ir a la web</a>"
+				],
+				"en": [
+					"Resourcied is an innovative platform for designers that brings together a wide variety of editorial mockups in different sizes and binding types. Its goal is to help designers present their work in a realistic and professional way.",
+					"The platform functions as a visual resource bank, offering .psd files that can be used by any user.",
+					"<a href=\"https://resourcied.cargo.site/\">Go to site</a>"
+				]
+			},
 			"tags": [
 				"Web design",
 				"Editorial",
 				"Photography"
 			],
-			"credits": [
-				[
-					"Participants",
-					"Group workshop"
+			"credits": {
+				"es": [
+					[
+						"Participantes",
+						"Taller en grupo"
+					],
+					[
+						"Rol",
+						"Impresión, producción"
+					],
+					[
+						"Software",
+						"InDesign, Illustrator, Photoshop"
+					],
+					[
+						"Técnica de impresión",
+						"Risografía"
+					],
+					[
+						"Tutores",
+						"Aitor Baigorri, The Kids Are Right"
+					]
 				],
-				[
-					"Role",
-					"Printing, production"
-				],
-				[
-					"Software",
-					"InDesign, Illustrator, Photoshop"
-				],
-				[
-					"Printing technique",
-					"Risography"
-				],
-				[
-					"Tutors",
-					"Aitor Baigorri, The Kids Are Right"
+				"en": [
+					[
+						"Participants",
+						"Group workshop"
+					],
+					[
+						"Role",
+						"Printing, production"
+					],
+					[
+						"Software",
+						"InDesign, Illustrator, Photoshop"
+					],
+					[
+						"Printing technique",
+						"Risography"
+					],
+					[
+						"Tutors",
+						"Aitor Baigorri, The Kids Are Right"
+					]
 				]
-			],
+			},
 			"folder": "resourcied",
 			"media": [
 				{
@@ -276,45 +427,86 @@
 		},
 		{
 			"id": "trans",
-			"title": "TRANS",
+			"slug": "trans",
+			"title": {
+				"es": "TRANS",
+				"en": "TRANS"
+			},
 			"year": "2026",
-			"description": [
-				"TRANS is the website of a research group at the Polytechnic University of Madrid focused on transdisciplinary practices in architecture. Built on the brand identity by Maria Carmona, the site turns its constant transformation into movement. The logo cycles endlessly through different forms.",
-				"That idea reaches every interaction. Content is organized as overlapping windows that open over one another, from projects to sub-projects and members, so the page is always changing layers. On the home page, each project has its own color: hovering over it changes the background and places a figure at a random position behind the title, so no two visits look the same. The structure is designed to grow as new projects and members join.",
-				"Project made at PUM! Estudio"
-			],
+			"description": {
+				"es": [
+					"TRANS es la web de un grupo de investigación de la Universidad Politécnica de Madrid centrado en las prácticas transdisciplinares en arquitectura. A partir de la identidad de marca de Maria Carmona, la web convierte su transformación constante en movimiento. El logo pasa sin fin por distintas formas.",
+					"Esa idea llega a cada interacción. El contenido se organiza en ventanas superpuestas que se abren unas sobre otras, de los proyectos a los subproyectos y los miembros, de modo que la página siempre está cambiando de capas. En la home, cada proyecto tiene su propio color: al pasar el ratón cambia el fondo y aparece una figura en una posición aleatoria detrás del título, así que ninguna visita es igual a otra. La estructura está pensada para crecer a medida que se sumen nuevos proyectos y miembros.",
+					"Proyecto realizado en PUM! Estudio"
+				],
+				"en": [
+					"TRANS is the website of a research group at the Polytechnic University of Madrid focused on transdisciplinary practices in architecture. Built on the brand identity by Maria Carmona, the site turns its constant transformation into movement. The logo cycles endlessly through different forms.",
+					"That idea reaches every interaction. Content is organized as overlapping windows that open over one another, from projects to sub-projects and members, so the page is always changing layers. On the home page, each project has its own color: hovering over it changes the background and places a figure at a random position behind the title, so no two visits look the same. The structure is designed to grow as new projects and members join.",
+					"Project made at PUM! Estudio"
+				]
+			},
 			"tags": [
 				"UX/UI",
 				"Front-end development"
 			],
-			"credits": [
-				[
-					"Brand identity",
-					"Maria Carmona"
+			"credits": {
+				"es": [
+					[
+						"Identidad de marca",
+						"Maria Carmona"
+					]
+				],
+				"en": [
+					[
+						"Brand identity",
+						"Maria Carmona"
+					]
 				]
-			],
+			},
 			"folder": "",
-			"media": []
+			"media": [
+
+			]
 		},
 		{
 			"id": "museo-migrante-migrante",
-			"title": "Museo Migrante Migrante",
+			"slug": "museo-migrante-migrante",
+			"title": {
+				"es": "Museo Migrante Migrante",
+				"en": "Museo Migrante Migrante"
+			},
 			"year": "2026",
-			"description": [
-				"Museo Migrante Migrante is an itinerant and participatory art project led by the artist Angélica Dass to collect, preserve and activate migrant memories in Spain. Through portraits, personal testimonies and meaningful objects, it builds a living archive that presents the diversity of migratory journeys as part of our social and cultural reality.",
-				"Animation receives special attention in this project. On the home page, a grid of all the archive's stories follows the cursor, revealing a different part of the collection as it moves across the screen. In the archive list, a blue block glides between entries, adjusting to the height of each one as the cursor passes over it. The icons and the menu are animated as well, down to the smallest detail. These details make exploring the archive feel like moving through a collection of memories.",
-				"Project made at PUM! Estudio",
-				"<a href=\"https://museomigrantemigrante.es/\">Go to site</a>"
-			],
+			"description": {
+				"es": [
+					"Museo Migrante Migrante es un proyecto artístico itinerante y participativo dirigido por la artista Angélica Dass para recopilar, preservar y activar memorias migrantes en España. A través de retratos, testimonios personales y objetos significativos, construye un archivo vivo que presenta la diversidad de los recorridos migratorios como parte de nuestra realidad social y cultural.",
+					"La animación recibe una atención especial en este proyecto. En la home, una cuadrícula con todas las historias del archivo sigue al cursor y revela una parte distinta de la colección según se mueve por la pantalla. En la lista del archivo, un bloque azul se desliza entre las entradas y se ajusta a la altura de cada una cuando el cursor pasa por encima. Los iconos y el menú también están animados, hasta el más mínimo detalle. Todo ello hace que explorar el archivo se sienta como recorrer una colección de recuerdos.",
+					"Proyecto realizado en PUM! Estudio",
+					"<a href=\"https://museomigrantemigrante.es/\">Ir a la web</a>"
+				],
+				"en": [
+					"Museo Migrante Migrante is an itinerant and participatory art project led by the artist Angélica Dass to collect, preserve and activate migrant memories in Spain. Through portraits, personal testimonies and meaningful objects, it builds a living archive that presents the diversity of migratory journeys as part of our social and cultural reality.",
+					"Animation receives special attention in this project. On the home page, a grid of all the archive's stories follows the cursor, revealing a different part of the collection as it moves across the screen. In the archive list, a blue block glides between entries, adjusting to the height of each one as the cursor passes over it. The icons and the menu are animated as well, down to the smallest detail. These details make exploring the archive feel like moving through a collection of memories.",
+					"Project made at PUM! Estudio",
+					"<a href=\"https://museomigrantemigrante.es/\">Go to site</a>"
+				]
+			},
 			"tags": [
 				"Front-end development"
 			],
-			"credits": [
-				[
-					"Design",
-					"Paseo Studio"
+			"credits": {
+				"es": [
+					[
+						"Diseño",
+						"Paseo Studio"
+					]
+				],
+				"en": [
+					[
+						"Design",
+						"Paseo Studio"
+					]
 				]
-			],
+			},
 			"folder": "museo-migrante-migrante",
 			"media": [
 				"menu.mp4",
@@ -329,12 +521,22 @@
 		},
 		{
 			"id": "caracas-print",
-			"title": "Caracas Print",
+			"slug": "caracas-print",
+			"title": {
+				"es": "Caracas Print",
+				"en": "Caracas Print"
+			},
 			"year": "2024",
-			"description": [
-				"Caracas Print is an experimental project in which I explore different printing techniques to portray my hometown. Working from my own photographs, I developed two four-color prints of Caracas, using screen printing and risography to bring each scene to life. The project plays with the power of color and overlay. Built from flat inks, the images take shape gradually as the layers mix, one over another.",
-				"I also made risograph cards as a tribute to Carlos Cruz-Diez's iconic floor design at Maiquetía Airport. Their overlapping vertical lines nod to a space and an artwork that capture the visual and cultural essence of Venezuela."
-			],
+			"description": {
+				"es": [
+					"Caracas Print es un proyecto experimental en el que exploro distintas técnicas de impresión para retratar mi ciudad natal. A partir de mis propias fotografías, desarrollé dos impresiones de Caracas a cuatro tintas, usando serigrafía y risografía para dar vida a cada escena. El proyecto juega con el poder del color y la superposición. Construidas con tintas planas, las imágenes toman forma poco a poco a medida que las capas se mezclan, una sobre otra.",
+					"También hice tarjetas en risografía como homenaje al icónico suelo que Carlos Cruz-Diez diseñó para el aeropuerto de Maiquetía. Sus líneas verticales superpuestas son un guiño a un espacio y una obra que capturan la esencia visual y cultural de Venezuela."
+				],
+				"en": [
+					"Caracas Print is an experimental project in which I explore different printing techniques to portray my hometown. Working from my own photographs, I developed two four-color prints of Caracas, using screen printing and risography to bring each scene to life. The project plays with the power of color and overlay. Built from flat inks, the images take shape gradually as the layers mix, one over another.",
+					"I also made risograph cards as a tribute to Carlos Cruz-Diez's iconic floor design at Maiquetía Airport. Their overlapping vertical lines nod to a space and an artwork that capture the visual and cultural essence of Venezuela."
+				]
+			},
 			"tags": [
 				"Risography",
 				"Screen printing",
@@ -368,26 +570,48 @@
 		},
 		{
 			"id": "basura-o-riqueza",
-			"title": "Basura o Riqueza",
+			"slug": "basura-o-riqueza",
+			"title": {
+				"es": "Basura o Riqueza",
+				"en": "Basura o Riqueza"
+			},
 			"year": "2026",
-			"description": [
-				"Basura o Riqueza is the first book by Gabriel Santana, founder of Taller Neo, a recycling center in Caracas. It is not a book about recycling but about decisions, and about how the way we look at mistakes, crises and failures can change what we do with them. The author dedicates it to his father.",
-				"The cover begins with a drawing Gabriel made at the age of two, in which he portrays him. From a photograph of that drawing, I extracted the brushstrokes and kept them untouched. The yellow, blue and green strokes grow across the front, spine and back cover, as a nod to the drawing rather than a literal reproduction. A bold, condensed grotesque typeface contrasts with the free strokes and stays legible over the colors. As in the book, something kept from the past finds a new purpose."
-			],
+			"description": {
+				"es": [
+					"Basura o Riqueza es el primer libro de Gabriel Santana, fundador de Taller Neo, un centro de reciclaje en Caracas. No es un libro sobre reciclaje sino sobre decisiones, y sobre cómo la forma en que miramos los errores, las crisis y los fracasos puede cambiar lo que hacemos con ellos. El autor se lo dedica a su padre.",
+					"La portada parte de un dibujo que Gabriel hizo a los dos años, en el que lo retrata. A partir de una fotografía de ese dibujo, extraje los trazos y los mantuve intactos. Los trazos amarillos, azules y verdes crecen por la portada, el lomo y la contraportada, como un guiño al dibujo más que como una reproducción literal. Una tipografía grotesca, condensada y en negrita contrasta con los trazos libres y se mantiene legible sobre los colores. Como en el libro, algo que se guardó del pasado encuentra un nuevo propósito."
+				],
+				"en": [
+					"Basura o Riqueza is the first book by Gabriel Santana, founder of Taller Neo, a recycling center in Caracas. It is not a book about recycling but about decisions, and about how the way we look at mistakes, crises and failures can change what we do with them. The author dedicates it to his father.",
+					"The cover begins with a drawing Gabriel made at the age of two, in which he portrays him. From a photograph of that drawing, I extracted the brushstrokes and kept them untouched. The yellow, blue and green strokes grow across the front, spine and back cover, as a nod to the drawing rather than a literal reproduction. A bold, condensed grotesque typeface contrasts with the free strokes and stays legible over the colors. As in the book, something kept from the past finds a new purpose."
+				]
+			},
 			"tags": [
 				"Editorial",
 				"Cover design"
 			],
-			"credits": [
-				[
-					"Autor",
-					"Gabriel Santana"
+			"credits": {
+				"es": [
+					[
+						"Autor",
+						"Gabriel Santana"
+					],
+					[
+						"Software",
+						"InDesign, Photoshop"
+					]
 				],
-				[
-					"Software",
-					"InDesign, Photoshop"
+				"en": [
+					[
+						"Author",
+						"Gabriel Santana"
+					],
+					[
+						"Software",
+						"InDesign, Photoshop"
+					]
 				]
-			],
+			},
 			"folder": "basura-o-riqueza",
 			"media": [
 				{
@@ -409,5 +633,185 @@
 				}
 			]
 		}
-	]
+	],
+	"tags": [
+		{
+			"id": "Documentary",
+			"es": "Documental",
+			"en": "Documentary"
+		},
+		{
+			"id": "Editorial",
+			"es": "Editorial",
+			"en": "Editorial"
+		},
+		{
+			"id": "Photography",
+			"es": "Fotografía",
+			"en": "Photography"
+		},
+		{
+			"id": "Screen printing",
+			"es": "Serigrafía",
+			"en": "Screen printing"
+		},
+		{
+			"id": "Front-end development",
+			"es": "Desarrollo front-end",
+			"en": "Front-end development"
+		},
+		{
+			"id": "Branding",
+			"es": "Branding",
+			"en": "Branding"
+		},
+		{
+			"id": "Fashion",
+			"es": "Moda",
+			"en": "Fashion"
+		},
+		{
+			"id": "Art direction",
+			"es": "Dirección de arte",
+			"en": "Art direction"
+		},
+		{
+			"id": "Web design",
+			"es": "Diseño web",
+			"en": "Web design"
+		},
+		{
+			"id": "UX/UI",
+			"es": "UX/UI",
+			"en": "UX/UI"
+		},
+		{
+			"id": "Risography",
+			"es": "Risografía",
+			"en": "Risography"
+		},
+		{
+			"id": "Cover design",
+			"es": "Diseño de portada",
+			"en": "Cover design"
+		}
+	],
+	"ui": {
+		"site.title": {
+			"es": "Sara Urbina — Diseñadora gráfica",
+			"en": "Sara Urbina — Graphic designer"
+		},
+		"site.description": {
+			"es": "Sara Urbina, diseñadora gráfica de Caracas, Venezuela. Portfolio de dirección de arte, identidad, editorial y fotografía.",
+			"en": "Sara Urbina, graphic designer from Caracas, Venezuela. Portfolio of art direction, identity, editorial and photography."
+		},
+		"header.role": {
+			"es": "Diseñadora gráfica",
+			"en": "Graphic designer"
+		},
+		"header.from": {
+			"es": "De Caracas, Venezuela",
+			"en": "From Caracas, Venezuela"
+		},
+		"header.based": {
+			"es": "Vivo en Madrid, España",
+			"en": "Based in Madrid, Spain"
+		},
+		"nav.about": {
+			"es": "Sobre mí",
+			"en": "About"
+		},
+		"nav.work": {
+			"es": "Proyectos",
+			"en": "Work"
+		},
+		"nav.contact": {
+			"es": "Contacto",
+			"en": "Contact"
+		},
+		"nav.play": {
+			"es": "Play",
+			"en": "Play"
+		},
+		"project.close": {
+			"es": "Cerrar",
+			"en": "Close"
+		},
+		"play.text": {
+			"es": "¡escribe!",
+			"en": "type here!"
+		},
+		"play.hint-text": {
+			"es": "Escribe lo que quieras",
+			"en": "Type anything here"
+		},
+		"play.hint-controls": {
+			"es": "Contrólalo todo aquí",
+			"en": "Control everything here"
+		},
+		"play.controls": {
+			"es": "Controles",
+			"en": "Controls"
+		},
+		"play.close": {
+			"es": "Cerrar",
+			"en": "Close"
+		},
+		"play.share": {
+			"es": "Compartir",
+			"en": "Share"
+		},
+		"play.weight": {
+			"es": "Grosor",
+			"en": "Font weight"
+		},
+		"play.blur-type": {
+			"es": "Tipo de blur",
+			"en": "Blur type"
+		},
+		"play.blur": {
+			"es": "Blur",
+			"en": "Blur"
+		},
+		"play.shape": {
+			"es": "Forma",
+			"en": "Shape"
+		},
+		"play.angle": {
+			"es": "Ángulo",
+			"en": "Angle"
+		},
+		"play.frequency": {
+			"es": "Frecuencia",
+			"en": "Frequency"
+		},
+		"play.uniform": {
+			"es": "Uniforme",
+			"en": "Uniform"
+		},
+		"play.irregular": {
+			"es": "Irregular",
+			"en": "Irregular"
+		},
+		"play.circle": {
+			"es": "Círculo",
+			"en": "Circle"
+		},
+		"play.line": {
+			"es": "Línea",
+			"en": "Line"
+		},
+		"play.cross": {
+			"es": "Cruz",
+			"en": "Cross"
+		},
+		"play.diamond": {
+			"es": "Rombo",
+			"en": "Diamond"
+		},
+		"play.square": {
+			"es": "Cuadrado",
+			"en": "Square"
+		}
+	}
 }
