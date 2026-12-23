@@ -3,20 +3,20 @@
 		"text": {
 			"es": [
 				"Hola, soy Sara :)",
-				"Me gusta trabajar en todo: branding, editorial, gráfica impresa, fotografía, web y apps. Estudié Diseño Gráfico en el IED Madrid y después pasé dos años en PUM! Estudio diseñando y desarrollando webs y apps. Ahora estoy haciendo un máster en Artes Digitales y Tecnologías Creativas, también en el IED, porque quiero llevar el creative coding a mi trabajo.",
-				"Me importan mucho los detalles, desde el grano de una impresión hasta cada píxel de una pantalla. Me gusta que cada medio pida algo distinto, y disfruto moviéndome entre ellos.",
-				"Veo el diseño como una herramienta para las personas y las causas sociales, tanto en pantalla como en papel. Me atraen los proyectos sobre migración, memoria y sostenibilidad, e intento darle a cada uno una forma que se sienta cercana a las personas que hay detrás."
+				"'Graphic design is my passion' soy yo: branding, editorial, grabado, fotografía y diseño digital. Estudié Diseño Gráfico en el IED Madrid y luego pasé dos años en PUM! Estudio diseñando y desarrollando páginas web y apps, y escribiendo código (hasta que llegó la IA y lo hizo por mí). Ahora estoy haciendo un máster en Digital Arts and Creative Technologies, en el IED, porque quiero llevar el 'creative coding' (la IA, jajaja) a mi trabajo. Y creo de verdad que la creatividad humana no se puede reemplazar.",
+				"Me importan mucho los detalles, desde el grano de una impresión hasta cada píxel en una pantalla. Me gusta cómo cada medio pide algo distinto y disfruto trabajar con todos. No soy solo diseñadora digital. Me interesa muchísimo el diseño analógico y cómo ambos pueden complementarse para comunicar mejor.",
+				"Veo el diseño como una herramienta para las personas y los temas sociales, tanto en pantalla como en papel. Me atraen los proyectos sobre migración, memoria y sostenibilidad, y trato de darle a cada uno una forma que se sienta cercana a las personas que están detrás y para quienes todavía no conocen el proyecto."
 			],
 			"en": [
 				"Hi, I'm Sara :)",
-				"I like working across everything: branding, editorial, printmaking, photography, web and apps. I studied Graphic Design at IED Madrid, then spent two years at PUM! Estudio designing and building websites and apps. Right now I'm doing a master's in Digital Arts and Creative Technologies, also at IED, because I want to bring creative coding into my work.",
-				"I care a lot about the details, from the grain of a print to every pixel on a screen. I like how each medium asks for something different, and I enjoy moving between them.",
-				"I see design as a tool for people and social issues, both on screen and on paper. I'm drawn to projects about migration, memory and sustainability, and I try to give each one a form that feels close to the people behind it."
+				"Graphic design is my true passion: branding, editorial, printmaking, photography and digital design. I studied Graphic Design at IED Madrid, then spent two years at PUM! Estudio designing and building websites and apps, and writing code (until AI came along and did it for me). Right now I'm doing a master's in Digital Arts and Creative Technologies, at IED, because I want to bring creative coding (AI hahaha) into my work. And I truly believe human creativity can't be replaced.",
+				"I care a lot about the details, from the grain of a print to every pixel on a screen. I like how each medium asks for something different, and I enjoy working with all of them. I'm not only a digital designer: I'm extremely interested in analog design and in how the two can talk to each other to communicate better.",
+				"I see design as a tool for people and social issues, both on screen and on paper. I'm drawn to projects about migration, memory and sustainability, and I try to give each one a form that feels close to the people behind it and welcoming to those who don't know the project yet."
 			]
 		},
 		"photo": "img/about-me.jpg",
 		"caption": {
-			"es": "Me encanta la música en directo, por cierto",
+			"es": "Amo la música en vivo",
 			"en": "I love live music btw"
 		}
 	},
@@ -464,9 +464,7 @@
 				]
 			},
 			"folder": "",
-			"media": [
-
-			]
+			"media": []
 		},
 		{
 			"id": "museo-migrante-migrante",
