@@ -24,7 +24,7 @@
 		"text": {
 			"es": [
 				"Si te gusta mi trabajo, escríbeme :)",
-				"Y no dudes en mandarme un meme (el trabajo también debería que ser divertido)"
+				"Y no dudes en mandarme un meme (el trabajo también debería ser divertido)"
 			],
 			"en": [
 				"If you like my work, say hi :)",
@@ -35,11 +35,6 @@
 		"emailLabel": {
 			"es": "Mi correo aquí",
 			"en": "Email me"
-		},
-		"dm": "",
-		"dmLabel": {
-			"es": "Mándame un DM",
-			"en": "DM me"
 		},
 		"video": "video/parkour.mp4",
 		"caption": {
