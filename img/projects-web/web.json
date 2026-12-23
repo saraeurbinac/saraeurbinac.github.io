@@ -1,530 +1,552 @@
 {
-  "9.132.000/9-132-000-07.jpg" : {
-    "h" : 1333,
-    "l" : "web/9-132-000-07-jpg-l.jpg",
-    "s" : "web/9-132-000-07-jpg-s.jpg",
-    "size" : 312458,
-    "sw" : 1620,
-    "w" : 2000
-  },
-  "9.132.000/9-132-000-09.jpg" : {
-    "h" : 1333,
-    "l" : "web/9-132-000-09-jpg-l.jpg",
-    "s" : "web/9-132-000-09-jpg-s.jpg",
-    "size" : 562603,
-    "sw" : 1620,
-    "w" : 2000
-  },
-  "9.132.000/9-132-000-24.jpg" : {
-    "h" : 1333,
-    "l" : "web/9-132-000-24-jpg-l.jpg",
-    "s" : "web/9-132-000-24-jpg-s.jpg",
-    "size" : 821205,
-    "sw" : 1620,
-    "w" : 2000
-  },
-  "9.132.000/9-132-000-30.jpg" : {
-    "h" : 1333,
-    "l" : "web/9-132-000-30-jpg-l.jpg",
-    "s" : "web/9-132-000-30-jpg-s.jpg",
-    "size" : 458803,
-    "sw" : 1620,
-    "w" : 2000
-  },
-  "9.132.000/9-132-000-31.jpg" : {
-    "h" : 1333,
-    "l" : "web/9-132-000-31-jpg-l.jpg",
-    "s" : "web/9-132-000-31-jpg-s.jpg",
-    "size" : 286008,
-    "sw" : 1620,
-    "w" : 2000
-  },
-  "9.132.000/9-132-000-34.jpg" : {
-    "h" : 1333,
-    "l" : "web/9-132-000-34-jpg-l.jpg",
-    "s" : "web/9-132-000-34-jpg-s.jpg",
-    "size" : 408738,
-    "sw" : 1620,
-    "w" : 2000
-  },
-  "9.132.000/9-132-000-38.jpg" : {
-    "h" : 1333,
-    "l" : "web/9-132-000-38-jpg-l.jpg",
-    "s" : "web/9-132-000-38-jpg-s.jpg",
-    "size" : 505777,
-    "sw" : 1620,
-    "w" : 2000
-  },
-  "9.132.000/9-132-000-40.jpg" : {
-    "h" : 1333,
-    "l" : "web/9-132-000-40-jpg-l.jpg",
-    "s" : "web/9-132-000-40-jpg-s.jpg",
-    "size" : 442222,
-    "sw" : 1620,
-    "w" : 2000
-  },
-  "9.132.000/9-132-000-48.jpg" : {
-    "h" : 1333,
-    "l" : "web/9-132-000-48-jpg-l.jpg",
-    "s" : "web/9-132-000-48-jpg-s.jpg",
-    "size" : 363377,
-    "sw" : 1620,
-    "w" : 2000
-  },
-  "9.132.000/9-132-000-59.jpg" : {
-    "h" : 1333,
-    "l" : "web/9-132-000-59-jpg-l.jpg",
-    "s" : "web/9-132-000-59-jpg-s.jpg",
-    "size" : 177347,
-    "sw" : 1620,
-    "w" : 2000
-  },
-  "9.132.000/9-132-000-65.jpg" : {
-    "h" : 1333,
-    "l" : "web/9-132-000-65-jpg-l.jpg",
-    "s" : "web/9-132-000-65-jpg-s.jpg",
-    "size" : 161319,
-    "sw" : 1620,
-    "w" : 2000
-  },
-  "9.132.000/9-132-000-67.jpg" : {
-    "h" : 1333,
-    "l" : "web/9-132-000-67-jpg-l.jpg",
-    "s" : "web/9-132-000-67-jpg-s.jpg",
-    "size" : 181062,
-    "sw" : 1620,
-    "w" : 2000
-  },
-  "9.132.000/9-132-000-71.jpg" : {
-    "h" : 1333,
-    "l" : "web/9-132-000-71-jpg-l.jpg",
-    "s" : "web/9-132-000-71-jpg-s.jpg",
-    "size" : 478435,
-    "sw" : 1620,
-    "w" : 2000
-  },
-  "9.132.000/9-132-000-75.jpg" : {
-    "h" : 1333,
-    "l" : "web/9-132-000-75-jpg-l.jpg",
-    "s" : "web/9-132-000-75-jpg-s.jpg",
-    "size" : 355506,
-    "sw" : 1620,
-    "w" : 2000
-  },
-  "9.132.000/9132000-publicaciones-2.mp4" : {
-    "done" : true,
-    "h" : 1800,
-    "s" : "web/9132000-publicaciones-2-mp4-s.jpg",
-    "size" : 4891656,
-    "v" : "web/9132000-publicaciones-2-mp4-v.mp4",
-    "w" : 1440
-  },
-  "9.132.000/caja.jpg" : {
-    "h" : 1333,
-    "l" : "web/caja-jpg-l.jpg",
-    "s" : "web/caja-jpg-s.jpg",
-    "size" : 280127,
-    "sw" : 1620,
-    "w" : 2000
-  },
-  "basura-o-riqueza/bor-01-3.jpg" : {
-    "h" : 1333,
-    "l" : "web/bor-01-3-jpg-l.jpg",
-    "s" : "web/bor-01-3-jpg-s.jpg",
-    "size" : 1811786,
-    "sw" : 1620,
-    "w" : 2000
-  },
-  "basura-o-riqueza/BoR-04.jpg" : {
-    "h" : 2000,
-    "l" : "web/BoR-04-jpg-l.jpg",
-    "s" : "web/BoR-04-jpg-s.jpg",
-    "size" : 2384991,
-    "sw" : 1080,
-    "w" : 1600
-  },
-  "basura-o-riqueza/BoR-05.jpg" : {
-    "h" : 1333,
-    "l" : "web/BoR-05-jpg-l.jpg",
-    "s" : "web/BoR-05-jpg-s.jpg",
-    "size" : 2078649,
-    "sw" : 1620,
-    "w" : 2000
-  },
-  "basura-o-riqueza/BoR-07.jpg" : {
-    "h" : 1333,
-    "l" : "web/BoR-07-jpg-l.jpg",
-    "s" : "web/BoR-07-jpg-s.jpg",
-    "size" : 2254672,
-    "sw" : 1620,
-    "w" : 2000
-  },
-  "basura-o-riqueza/BoR-08.jpg" : {
-    "h" : 1333,
-    "l" : "web/BoR-08-jpg-l.jpg",
-    "s" : "web/BoR-08-jpg-s.jpg",
-    "size" : 2447200,
-    "sw" : 1620,
-    "w" : 2000
-  },
-  "basura-o-riqueza/BoR-11.jpg" : {
-    "h" : 2000,
-    "l" : "web/BoR-11-jpg-l.jpg",
-    "s" : "web/BoR-11-jpg-s.jpg",
-    "size" : 2142592,
-    "sw" : 1080,
-    "w" : 1600
-  },
-  "basura-o-riqueza/img-3680.jpg" : {
-    "h" : 1500,
-    "l" : "web/img-3680-jpg-l.jpg",
-    "s" : "web/img-3680-jpg-s.jpg",
-    "size" : 590930,
-    "sw" : 1440,
-    "w" : 2000
-  },
-  "capsa/capsa-01-2.jpg" : {
-    "h" : 1800,
-    "l" : "web/capsa-01-2-jpg-l.jpg",
-    "s" : "web/capsa-01-2-jpg-s.jpg",
-    "size" : 523122,
-    "sw" : 1080,
-    "w" : 1440
-  },
-  "capsa/capsa-02-2.jpg" : {
-    "h" : 1800,
-    "l" : "web/capsa-02-2-jpg-l.jpg",
-    "s" : "web/capsa-02-2-jpg-s.jpg",
-    "size" : 482136,
-    "sw" : 1080,
-    "w" : 1440
-  },
-  "capsa/capsa-03-2.jpg" : {
-    "h" : 1800,
-    "l" : "web/capsa-03-2-jpg-l.jpg",
-    "s" : "web/capsa-03-2-jpg-s.jpg",
-    "size" : 380654,
-    "sw" : 1080,
-    "w" : 1439
-  },
-  "capsa/capsa-04-2.jpg" : {
-    "h" : 1800,
-    "l" : "web/capsa-04-2-jpg-l.jpg",
-    "s" : "web/capsa-04-2-jpg-s.jpg",
-    "size" : 468698,
-    "sw" : 1080,
-    "w" : 1440
-  },
-  "capsa/capsa-05-2.jpg" : {
-    "h" : 1800,
-    "l" : "web/capsa-05-2-jpg-l.jpg",
-    "s" : "web/capsa-05-2-jpg-s.jpg",
-    "size" : 427432,
-    "sw" : 1080,
-    "w" : 1441
-  },
-  "capsa/capsa-06-2.jpg" : {
-    "h" : 1800,
-    "l" : "web/capsa-06-2-jpg-l.jpg",
-    "s" : "web/capsa-06-2-jpg-s.jpg",
-    "size" : 585115,
-    "sw" : 1080,
-    "w" : 1440
-  },
-  "capsa/capsa-07-2.jpg" : {
-    "h" : 960,
-    "l" : "web/capsa-07-2-jpg-l.jpg",
-    "s" : "web/capsa-07-2-jpg-s.jpg",
-    "size" : 224403,
-    "sw" : 1200,
-    "w" : 1200
-  },
-  "caracas-print/animacionfinal.mp4" : {
-    "done" : true,
-    "h" : 1080,
-    "s" : "web/animacionfinal-mp4-s.jpg",
-    "size" : 25018392,
-    "v" : "web/animacionfinal-mp4-v.mp4",
-    "w" : 1920
-  },
-  "caracas-print/chacao-02-3.jpg" : {
-    "h" : 1599,
-    "l" : "web/chacao-02-3-jpg-l.jpg",
-    "s" : "web/chacao-02-3-jpg-s.jpg",
-    "size" : 470361,
-    "sw" : 1351,
-    "w" : 2000
-  },
-  "caracas-print/fotosfinales.jpg" : {
-    "h" : 2000,
-    "l" : "web/fotosfinales-jpg-l.jpg",
-    "s" : "web/fotosfinales-jpg-s.jpg",
-    "size" : 1064368,
-    "sw" : 1080,
-    "w" : 1600
-  },
-  "caracas-print/mg-8047-copy-4.jpg" : {
-    "h" : 1292,
-    "l" : "web/mg-8047-copy-4-jpg-l.jpg",
-    "s" : "web/mg-8047-copy-4-jpg-s.jpg",
-    "size" : 591118,
-    "sw" : 1411,
-    "w" : 1688
-  },
-  "caracas-print/mg-8052.jpg" : {
-    "h" : 2000,
-    "l" : "web/mg-8052-jpg-l.jpg",
-    "s" : "web/mg-8052-jpg-s.jpg",
-    "size" : 1251217,
-    "sw" : 1080,
-    "w" : 1125
-  },
-  "caracas-print/mg-8055-copy-2.jpg" : {
-    "h" : 1468,
-    "l" : "web/mg-8055-copy-2-jpg-l.jpg",
-    "s" : "web/mg-8055-copy-2-jpg-s.jpg",
-    "size" : 739739,
-    "sw" : 1242,
-    "w" : 1688
-  },
-  "caracas-print/mg-8063.jpg" : {
-    "h" : 2000,
-    "l" : "web/mg-8063-jpg-l.jpg",
-    "s" : "web/mg-8063-jpg-s.jpg",
-    "size" : 951206,
-    "sw" : 1080,
-    "w" : 1125
-  },
-  "museo-migrante-migrante/archive.mp4" : {
-    "done" : true,
-    "h" : 1350,
-    "s" : "web/archive-mp4-s.jpg",
-    "size" : 353048,
-    "v" : "web/archive-mp4-v.mp4",
-    "w" : 1080
-  },
-  "museo-migrante-migrante/footer.mp4" : {
-    "done" : true,
-    "h" : 1350,
-    "s" : "web/footer-mp4-s.jpg",
-    "size" : 640548,
-    "v" : "web/footer-mp4-v.mp4",
-    "w" : 1080
-  },
-  "museo-migrante-migrante/home.mp4" : {
-    "done" : true,
-    "h" : 1350,
-    "s" : "web/home-mp4-s.jpg",
-    "size" : 13309410,
-    "v" : "web/home-mp4-v.mp4",
-    "w" : 1080
-  },
-  "museo-migrante-migrante/menu.mp4" : {
-    "done" : true,
-    "h" : 1350,
-    "s" : "web/menu-mp4-s.jpg",
-    "size" : 1717451,
-    "v" : "web/menu-mp4-v.mp4",
-    "w" : 1080
-  },
-  "museo-migrante-migrante/scroll.mp4" : {
-    "done" : true,
-    "h" : 960,
-    "s" : "web/scroll-mp4-s.jpg",
-    "size" : 6323825,
-    "v" : "web/scroll-mp4-v.mp4",
-    "w" : 1440
-  },
-  "neo/Neo-1.jpg" : {
-    "h" : 1333,
-    "l" : "web/Neo-1-jpg-l.jpg",
-    "s" : "web/Neo-1-jpg-s.jpg",
-    "size" : 1580746,
-    "sw" : 1620,
-    "w" : 2000
-  },
-  "neo/Neo-2.jpg" : {
-    "h" : 2000,
-    "l" : "web/Neo-2-jpg-l.jpg",
-    "s" : "web/Neo-2-jpg-s.jpg",
-    "size" : 2462663,
-    "sw" : 1080,
-    "w" : 1600
-  },
-  "neo/Neo-3.jpg" : {
-    "h" : 1333,
-    "l" : "web/Neo-3-jpg-l.jpg",
-    "s" : "web/Neo-3-jpg-s.jpg",
-    "size" : 586109,
-    "sw" : 1620,
-    "w" : 2000
-  },
-  "neo/Neo-PF-01.jpg" : {
-    "h" : 1333,
-    "l" : "web/Neo-PF-01-jpg-l.jpg",
-    "s" : "web/Neo-PF-01-jpg-s.jpg",
-    "size" : 1074903,
-    "sw" : 1620,
-    "w" : 2000
-  },
-  "neo/Neo-PF-02.jpg" : {
-    "h" : 2000,
-    "l" : "web/Neo-PF-02-jpg-l.jpg",
-    "s" : "web/Neo-PF-02-jpg-s.jpg",
-    "size" : 596843,
-    "sw" : 1080,
-    "w" : 1333
-  },
-  "neo/Neo-PF-03.jpg" : {
-    "h" : 2000,
-    "l" : "web/Neo-PF-03-jpg-l.jpg",
-    "s" : "web/Neo-PF-03-jpg-s.jpg",
-    "size" : 775396,
-    "sw" : 1080,
-    "w" : 1333
-  },
-  "neo/Neo-PF-04.jpg" : {
-    "h" : 2000,
-    "l" : "web/Neo-PF-04-jpg-l.jpg",
-    "s" : "web/Neo-PF-04-jpg-s.jpg",
-    "size" : 482003,
-    "sw" : 1080,
-    "w" : 1333
-  },
-  "neo/taller-neo.mp4" : {
-    "done" : true,
-    "h" : 1080,
-    "s" : "web/taller-neo-mp4-s.jpg",
-    "size" : 22674040,
-    "v" : "web/taller-neo-mp4-v.mp4",
-    "w" : 1920
-  },
-  "point-of-reference/por-3d.mp4" : {
-    "done" : true,
-    "h" : 1350,
-    "s" : "web/por-3d-mp4-s.jpg",
-    "size" : 3758403,
-    "v" : "web/por-3d-mp4-v.mp4",
-    "w" : 1080
-  },
-  "point-of-reference/por-arrows.mp4" : {
-    "done" : true,
-    "h" : 1350,
-    "s" : "web/por-arrows-mp4-s.jpg",
-    "size" : 4103865,
-    "v" : "web/por-arrows-mp4-v.mp4",
-    "w" : 1080
-  },
-  "point-of-reference/por-logo.mp4" : {
-    "done" : true,
-    "h" : 1350,
-    "s" : "web/por-logo-mp4-s.jpg",
-    "size" : 391824,
-    "v" : "web/por-logo-mp4-v.mp4",
-    "w" : 1080
-  },
-  "point-of-reference/por-menu.mp4" : {
-    "done" : true,
-    "h" : 1350,
-    "s" : "web/por-menu-mp4-s.jpg",
-    "size" : 3435350,
-    "v" : "web/por-menu-mp4-v.mp4",
-    "w" : 1080
-  },
-  "point-of-reference/por-project.mp4" : {
-    "done" : true,
-    "h" : 1350,
-    "s" : "web/por-project-mp4-s.jpg",
-    "size" : 1897708,
-    "v" : "web/por-project-mp4-v.mp4",
-    "w" : 1080
-  },
-  "resourcied/resourcied-02.jpg" : {
-    "h" : 1333,
-    "l" : "web/resourcied-02-jpg-l.jpg",
-    "s" : "web/resourcied-02-jpg-s.jpg",
-    "size" : 431881,
-    "sw" : 1620,
-    "w" : 2000
-  },
-  "resourcied/resourcied-03.jpg" : {
-    "h" : 1333,
-    "l" : "web/resourcied-03-jpg-l.jpg",
-    "s" : "web/resourcied-03-jpg-s.jpg",
-    "size" : 415486,
-    "sw" : 1620,
-    "w" : 2000
-  },
-  "resourcied/resourcied-04.jpg" : {
-    "h" : 2000,
-    "l" : "web/resourcied-04-jpg-l.jpg",
-    "s" : "web/resourcied-04-jpg-s.jpg",
-    "size" : 304503,
-    "sw" : 1080,
-    "w" : 1333
-  },
-  "resourcied/resourcied-05.jpg" : {
-    "h" : 1333,
-    "l" : "web/resourcied-05-jpg-l.jpg",
-    "s" : "web/resourcied-05-jpg-s.jpg",
-    "size" : 610194,
-    "sw" : 1620,
-    "w" : 2000
-  },
-  "resourcied/resourcied-06.jpg" : {
-    "h" : 2000,
-    "l" : "web/resourcied-06-jpg-l.jpg",
-    "s" : "web/resourcied-06-jpg-s.jpg",
-    "size" : 466342,
-    "sw" : 1080,
-    "w" : 1333
-  },
-  "resourcied/resourcied-07.jpg" : {
-    "h" : 2000,
-    "l" : "web/resourcied-07-jpg-l.jpg",
-    "s" : "web/resourcied-07-jpg-s.jpg",
-    "size" : 391624,
-    "sw" : 1080,
-    "w" : 1333
-  },
-  "resourcied/resourcied-08.jpg" : {
-    "h" : 2000,
-    "l" : "web/resourcied-08-jpg-l.jpg",
-    "s" : "web/resourcied-08-jpg-s.jpg",
-    "size" : 362021,
-    "sw" : 1080,
-    "w" : 1333
-  },
-  "resourcied/resourcied-09.jpg" : {
-    "h" : 1333,
-    "l" : "web/resourcied-09-jpg-l.jpg",
-    "s" : "web/resourcied-09-jpg-s.jpg",
-    "size" : 588720,
-    "sw" : 1620,
-    "w" : 2000
-  },
-  "resourcied/resourcied-11.jpg" : {
-    "h" : 1333,
-    "l" : "web/resourcied-11-jpg-l.jpg",
-    "s" : "web/resourcied-11-jpg-s.jpg",
-    "size" : 373528,
-    "sw" : 1620,
-    "w" : 2000
-  },
-  "resourcied/Resourcied-PF-02.jpg" : {
-    "h" : 1333,
-    "l" : "web/Resourcied-PF-02-jpg-l.jpg",
-    "s" : "web/Resourcied-PF-02-jpg-s.jpg",
-    "size" : 319819,
-    "sw" : 1620,
-    "w" : 2000
-  },
-  "resourcied/Resourcied-PF-03.jpg" : {
-    "h" : 2000,
-    "l" : "web/Resourcied-PF-03-jpg-l.jpg",
-    "s" : "web/Resourcied-PF-03-jpg-s.jpg",
-    "size" : 341297,
-    "sw" : 1080,
-    "w" : 1333
+  "9.132.000/9-132-000-07.jpg": {
+    "h": 1333,
+    "l": "web/9-132-000-07-jpg-l.jpg",
+    "s": "web/9-132-000-07-jpg-s.jpg",
+    "size": 312458,
+    "sw": 1620,
+    "w": 2000
+  },
+  "9.132.000/9-132-000-09.jpg": {
+    "h": 1333,
+    "l": "web/9-132-000-09-jpg-l.jpg",
+    "s": "web/9-132-000-09-jpg-s.jpg",
+    "size": 562603,
+    "sw": 1620,
+    "w": 2000
+  },
+  "9.132.000/9-132-000-24.jpg": {
+    "h": 1333,
+    "l": "web/9-132-000-24-jpg-l.jpg",
+    "s": "web/9-132-000-24-jpg-s.jpg",
+    "size": 821205,
+    "sw": 1620,
+    "w": 2000
+  },
+  "9.132.000/9-132-000-30.jpg": {
+    "h": 1333,
+    "l": "web/9-132-000-30-jpg-l.jpg",
+    "s": "web/9-132-000-30-jpg-s.jpg",
+    "size": 458803,
+    "sw": 1620,
+    "w": 2000
+  },
+  "9.132.000/9-132-000-31.jpg": {
+    "h": 1333,
+    "l": "web/9-132-000-31-jpg-l.jpg",
+    "s": "web/9-132-000-31-jpg-s.jpg",
+    "size": 286008,
+    "sw": 1620,
+    "w": 2000
+  },
+  "9.132.000/9-132-000-34.jpg": {
+    "h": 1333,
+    "l": "web/9-132-000-34-jpg-l.jpg",
+    "s": "web/9-132-000-34-jpg-s.jpg",
+    "size": 408738,
+    "sw": 1620,
+    "w": 2000
+  },
+  "9.132.000/9-132-000-38.jpg": {
+    "h": 1333,
+    "l": "web/9-132-000-38-jpg-l.jpg",
+    "s": "web/9-132-000-38-jpg-s.jpg",
+    "size": 505777,
+    "sw": 1620,
+    "w": 2000
+  },
+  "9.132.000/9-132-000-40.jpg": {
+    "h": 1333,
+    "l": "web/9-132-000-40-jpg-l.jpg",
+    "s": "web/9-132-000-40-jpg-s.jpg",
+    "size": 442222,
+    "sw": 1620,
+    "w": 2000
+  },
+  "9.132.000/9-132-000-48.jpg": {
+    "h": 1333,
+    "l": "web/9-132-000-48-jpg-l.jpg",
+    "s": "web/9-132-000-48-jpg-s.jpg",
+    "size": 363377,
+    "sw": 1620,
+    "w": 2000
+  },
+  "9.132.000/9-132-000-59.jpg": {
+    "h": 1333,
+    "l": "web/9-132-000-59-jpg-l.jpg",
+    "s": "web/9-132-000-59-jpg-s.jpg",
+    "size": 177347,
+    "sw": 1620,
+    "w": 2000
+  },
+  "9.132.000/9-132-000-65.jpg": {
+    "h": 1333,
+    "l": "web/9-132-000-65-jpg-l.jpg",
+    "s": "web/9-132-000-65-jpg-s.jpg",
+    "size": 161319,
+    "sw": 1620,
+    "w": 2000
+  },
+  "9.132.000/9-132-000-67.jpg": {
+    "h": 1333,
+    "l": "web/9-132-000-67-jpg-l.jpg",
+    "s": "web/9-132-000-67-jpg-s.jpg",
+    "size": 181062,
+    "sw": 1620,
+    "w": 2000
+  },
+  "9.132.000/9-132-000-71.jpg": {
+    "h": 1333,
+    "l": "web/9-132-000-71-jpg-l.jpg",
+    "s": "web/9-132-000-71-jpg-s.jpg",
+    "size": 478435,
+    "sw": 1620,
+    "w": 2000
+  },
+  "9.132.000/9-132-000-75.jpg": {
+    "h": 1333,
+    "l": "web/9-132-000-75-jpg-l.jpg",
+    "s": "web/9-132-000-75-jpg-s.jpg",
+    "size": 355506,
+    "sw": 1620,
+    "w": 2000
+  },
+  "9.132.000/9132000-publicaciones-2.mp4": {
+    "done": true,
+    "h": 1800,
+    "s": "web/9132000-publicaciones-2-mp4-s.jpg",
+    "size": 4891656,
+    "v": "web/9132000-publicaciones-2-mp4-v.mp4",
+    "w": 1440
+  },
+  "9.132.000/caja.jpg": {
+    "h": 1333,
+    "l": "web/caja-jpg-l.jpg",
+    "s": "web/caja-jpg-s.jpg",
+    "size": 280127,
+    "sw": 1620,
+    "w": 2000
+  },
+  "basura-o-riqueza/bor-01-3.jpg": {
+    "h": 1333,
+    "l": "web/bor-01-3-jpg-l.jpg",
+    "s": "web/bor-01-3-jpg-s.jpg",
+    "size": 1811786,
+    "sw": 1620,
+    "w": 2000
+  },
+  "basura-o-riqueza/BoR-04.jpg": {
+    "h": 2000,
+    "l": "web/BoR-04-jpg-l.jpg",
+    "s": "web/BoR-04-jpg-s.jpg",
+    "size": 2384991,
+    "sw": 1080,
+    "w": 1600
+  },
+  "basura-o-riqueza/BoR-05.jpg": {
+    "h": 1333,
+    "l": "web/BoR-05-jpg-l.jpg",
+    "s": "web/BoR-05-jpg-s.jpg",
+    "size": 2078649,
+    "sw": 1620,
+    "w": 2000
+  },
+  "basura-o-riqueza/BoR-07.jpg": {
+    "h": 1333,
+    "l": "web/BoR-07-jpg-l.jpg",
+    "s": "web/BoR-07-jpg-s.jpg",
+    "size": 2254672,
+    "sw": 1620,
+    "w": 2000
+  },
+  "basura-o-riqueza/BoR-08.jpg": {
+    "h": 1333,
+    "l": "web/BoR-08-jpg-l.jpg",
+    "s": "web/BoR-08-jpg-s.jpg",
+    "size": 2447200,
+    "sw": 1620,
+    "w": 2000
+  },
+  "basura-o-riqueza/BoR-11.jpg": {
+    "h": 2000,
+    "l": "web/BoR-11-jpg-l.jpg",
+    "s": "web/BoR-11-jpg-s.jpg",
+    "size": 2142592,
+    "sw": 1080,
+    "w": 1600
+  },
+  "basura-o-riqueza/img-3680.jpg": {
+    "h": 1500,
+    "l": "web/img-3680-jpg-l.jpg",
+    "s": "web/img-3680-jpg-s.jpg",
+    "size": 590930,
+    "sw": 1440,
+    "w": 2000
+  },
+  "capsa/capsa-01-2.jpg": {
+    "h": 1800,
+    "l": "web/capsa-01-2-jpg-l.jpg",
+    "s": "web/capsa-01-2-jpg-s.jpg",
+    "size": 523122,
+    "sw": 1080,
+    "w": 1440
+  },
+  "capsa/capsa-02-2.jpg": {
+    "h": 1800,
+    "l": "web/capsa-02-2-jpg-l.jpg",
+    "s": "web/capsa-02-2-jpg-s.jpg",
+    "size": 482136,
+    "sw": 1080,
+    "w": 1440
+  },
+  "capsa/capsa-03-2.jpg": {
+    "h": 1800,
+    "l": "web/capsa-03-2-jpg-l.jpg",
+    "s": "web/capsa-03-2-jpg-s.jpg",
+    "size": 380654,
+    "sw": 1080,
+    "w": 1439
+  },
+  "capsa/capsa-04-2.jpg": {
+    "h": 1800,
+    "l": "web/capsa-04-2-jpg-l.jpg",
+    "s": "web/capsa-04-2-jpg-s.jpg",
+    "size": 468698,
+    "sw": 1080,
+    "w": 1440
+  },
+  "capsa/capsa-05-2.jpg": {
+    "h": 1800,
+    "l": "web/capsa-05-2-jpg-l.jpg",
+    "s": "web/capsa-05-2-jpg-s.jpg",
+    "size": 427432,
+    "sw": 1080,
+    "w": 1441
+  },
+  "capsa/capsa-06-2.jpg": {
+    "h": 1800,
+    "l": "web/capsa-06-2-jpg-l.jpg",
+    "s": "web/capsa-06-2-jpg-s.jpg",
+    "size": 585115,
+    "sw": 1080,
+    "w": 1440
+  },
+  "capsa/capsa-07-2.jpg": {
+    "h": 960,
+    "l": "web/capsa-07-2-jpg-l.jpg",
+    "s": "web/capsa-07-2-jpg-s.jpg",
+    "size": 224403,
+    "sw": 1200,
+    "w": 1200
+  },
+  "caracas-print/animacionfinal.mp4": {
+    "done": true,
+    "h": 1080,
+    "s": "web/animacionfinal-mp4-s.jpg",
+    "size": 25018392,
+    "v": "web/animacionfinal-mp4-v.mp4",
+    "w": 1920
+  },
+  "caracas-print/chacao-02-3.jpg": {
+    "h": 1599,
+    "l": "web/chacao-02-3-jpg-l.jpg",
+    "s": "web/chacao-02-3-jpg-s.jpg",
+    "size": 470361,
+    "sw": 1351,
+    "w": 2000
+  },
+  "caracas-print/fotosfinales.jpg": {
+    "h": 2000,
+    "l": "web/fotosfinales-jpg-l.jpg",
+    "s": "web/fotosfinales-jpg-s.jpg",
+    "size": 1064368,
+    "sw": 1080,
+    "w": 1600
+  },
+  "caracas-print/mg-8047-copy-4.jpg": {
+    "h": 1292,
+    "l": "web/mg-8047-copy-4-jpg-l.jpg",
+    "s": "web/mg-8047-copy-4-jpg-s.jpg",
+    "size": 591118,
+    "sw": 1411,
+    "w": 1688
+  },
+  "caracas-print/mg-8052.jpg": {
+    "h": 2000,
+    "l": "web/mg-8052-jpg-l.jpg",
+    "s": "web/mg-8052-jpg-s.jpg",
+    "size": 1251217,
+    "sw": 1080,
+    "w": 1125
+  },
+  "caracas-print/mg-8055-copy-2.jpg": {
+    "h": 1468,
+    "l": "web/mg-8055-copy-2-jpg-l.jpg",
+    "s": "web/mg-8055-copy-2-jpg-s.jpg",
+    "size": 739739,
+    "sw": 1242,
+    "w": 1688
+  },
+  "caracas-print/mg-8063.jpg": {
+    "h": 2000,
+    "l": "web/mg-8063-jpg-l.jpg",
+    "s": "web/mg-8063-jpg-s.jpg",
+    "size": 951206,
+    "sw": 1080,
+    "w": 1125
+  },
+  "museo-migrante-migrante/archive.mp4": {
+    "done": true,
+    "h": 1350,
+    "s": "web/archive-mp4-s.jpg",
+    "size": 353048,
+    "v": "web/archive-mp4-v.mp4",
+    "w": 1080
+  },
+  "museo-migrante-migrante/footer.mp4": {
+    "done": true,
+    "h": 1350,
+    "s": "web/footer-mp4-s.jpg",
+    "size": 640548,
+    "v": "web/footer-mp4-v.mp4",
+    "w": 1080
+  },
+  "museo-migrante-migrante/home.mp4": {
+    "done": true,
+    "h": 1350,
+    "s": "web/home-mp4-s.jpg",
+    "size": 13309410,
+    "v": "web/home-mp4-v.mp4",
+    "w": 1080
+  },
+  "museo-migrante-migrante/menu.mp4": {
+    "done": true,
+    "h": 1350,
+    "s": "web/menu-mp4-s.jpg",
+    "size": 1717451,
+    "v": "web/menu-mp4-v.mp4",
+    "w": 1080
+  },
+  "museo-migrante-migrante/scroll.mp4": {
+    "done": true,
+    "h": 960,
+    "s": "web/scroll-mp4-s.jpg",
+    "size": 6323825,
+    "v": "web/scroll-mp4-v.mp4",
+    "w": 1440
+  },
+  "neo/Neo-1.jpg": {
+    "h": 1333,
+    "l": "web/Neo-1-jpg-l.jpg",
+    "s": "web/Neo-1-jpg-s.jpg",
+    "size": 1580746,
+    "sw": 1620,
+    "w": 2000
+  },
+  "neo/Neo-2.jpg": {
+    "h": 2000,
+    "l": "web/Neo-2-jpg-l.jpg",
+    "s": "web/Neo-2-jpg-s.jpg",
+    "size": 2462663,
+    "sw": 1080,
+    "w": 1600
+  },
+  "neo/Neo-3.jpg": {
+    "h": 1333,
+    "l": "web/Neo-3-jpg-l.jpg",
+    "s": "web/Neo-3-jpg-s.jpg",
+    "size": 586109,
+    "sw": 1620,
+    "w": 2000
+  },
+  "neo/Neo-PF-01.jpg": {
+    "h": 1333,
+    "l": "web/Neo-PF-01-jpg-l.jpg",
+    "s": "web/Neo-PF-01-jpg-s.jpg",
+    "size": 1074903,
+    "sw": 1620,
+    "w": 2000
+  },
+  "neo/Neo-PF-02.jpg": {
+    "h": 2000,
+    "l": "web/Neo-PF-02-jpg-l.jpg",
+    "s": "web/Neo-PF-02-jpg-s.jpg",
+    "size": 596843,
+    "sw": 1080,
+    "w": 1333
+  },
+  "neo/Neo-PF-03.jpg": {
+    "h": 2000,
+    "l": "web/Neo-PF-03-jpg-l.jpg",
+    "s": "web/Neo-PF-03-jpg-s.jpg",
+    "size": 775396,
+    "sw": 1080,
+    "w": 1333
+  },
+  "neo/Neo-PF-04.jpg": {
+    "h": 2000,
+    "l": "web/Neo-PF-04-jpg-l.jpg",
+    "s": "web/Neo-PF-04-jpg-s.jpg",
+    "size": 482003,
+    "sw": 1080,
+    "w": 1333
+  },
+  "neo/taller-neo.mp4": {
+    "done": true,
+    "h": 1080,
+    "s": "web/taller-neo-mp4-s.jpg",
+    "size": 22674040,
+    "v": "web/taller-neo-mp4-v.mp4",
+    "w": 1920
+  },
+  "point-of-reference/por-3d.mp4": {
+    "done": true,
+    "h": 1350,
+    "s": "web/por-3d-mp4-s.jpg",
+    "size": 3758403,
+    "v": "web/por-3d-mp4-v.mp4",
+    "w": 1080
+  },
+  "point-of-reference/por-arrows.mp4": {
+    "done": true,
+    "h": 1350,
+    "s": "web/por-arrows-mp4-s.jpg",
+    "size": 4103865,
+    "v": "web/por-arrows-mp4-v.mp4",
+    "w": 1080
+  },
+  "point-of-reference/por-logo.mp4": {
+    "done": true,
+    "h": 1350,
+    "s": "web/por-logo-mp4-s.jpg",
+    "size": 391824,
+    "v": "web/por-logo-mp4-v.mp4",
+    "w": 1080
+  },
+  "point-of-reference/por-menu.mp4": {
+    "done": true,
+    "h": 1350,
+    "s": "web/por-menu-mp4-s.jpg",
+    "size": 3435350,
+    "v": "web/por-menu-mp4-v.mp4",
+    "w": 1080
+  },
+  "point-of-reference/por-project.mp4": {
+    "done": true,
+    "h": 1350,
+    "s": "web/por-project-mp4-s.jpg",
+    "size": 1897708,
+    "v": "web/por-project-mp4-v.mp4",
+    "w": 1080
+  },
+  "resourcied/resourcied-02.jpg": {
+    "h": 1333,
+    "l": "web/resourcied-02-jpg-l.jpg",
+    "s": "web/resourcied-02-jpg-s.jpg",
+    "size": 431881,
+    "sw": 1620,
+    "w": 2000
+  },
+  "resourcied/resourcied-03.jpg": {
+    "h": 1333,
+    "l": "web/resourcied-03-jpg-l.jpg",
+    "s": "web/resourcied-03-jpg-s.jpg",
+    "size": 415486,
+    "sw": 1620,
+    "w": 2000
+  },
+  "resourcied/resourcied-04.jpg": {
+    "h": 2000,
+    "l": "web/resourcied-04-jpg-l.jpg",
+    "s": "web/resourcied-04-jpg-s.jpg",
+    "size": 304503,
+    "sw": 1080,
+    "w": 1333
+  },
+  "resourcied/resourcied-05.jpg": {
+    "h": 1333,
+    "l": "web/resourcied-05-jpg-l.jpg",
+    "s": "web/resourcied-05-jpg-s.jpg",
+    "size": 610194,
+    "sw": 1620,
+    "w": 2000
+  },
+  "resourcied/resourcied-06.jpg": {
+    "h": 2000,
+    "l": "web/resourcied-06-jpg-l.jpg",
+    "s": "web/resourcied-06-jpg-s.jpg",
+    "size": 466342,
+    "sw": 1080,
+    "w": 1333
+  },
+  "resourcied/resourcied-07.jpg": {
+    "h": 2000,
+    "l": "web/resourcied-07-jpg-l.jpg",
+    "s": "web/resourcied-07-jpg-s.jpg",
+    "size": 391624,
+    "sw": 1080,
+    "w": 1333
+  },
+  "resourcied/resourcied-08.jpg": {
+    "h": 2000,
+    "l": "web/resourcied-08-jpg-l.jpg",
+    "s": "web/resourcied-08-jpg-s.jpg",
+    "size": 362021,
+    "sw": 1080,
+    "w": 1333
+  },
+  "resourcied/resourcied-09.jpg": {
+    "h": 1333,
+    "l": "web/resourcied-09-jpg-l.jpg",
+    "s": "web/resourcied-09-jpg-s.jpg",
+    "size": 588720,
+    "sw": 1620,
+    "w": 2000
+  },
+  "resourcied/resourcied-11.jpg": {
+    "h": 1333,
+    "l": "web/resourcied-11-jpg-l.jpg",
+    "s": "web/resourcied-11-jpg-s.jpg",
+    "size": 373528,
+    "sw": 1620,
+    "w": 2000
+  },
+  "resourcied/Resourcied-PF-02.jpg": {
+    "h": 1333,
+    "l": "web/Resourcied-PF-02-jpg-l.jpg",
+    "s": "web/Resourcied-PF-02-jpg-s.jpg",
+    "size": 319819,
+    "sw": 1620,
+    "w": 2000
+  },
+  "resourcied/Resourcied-PF-03.jpg": {
+    "h": 2000,
+    "l": "web/Resourcied-PF-03-jpg-l.jpg",
+    "s": "web/Resourcied-PF-03-jpg-s.jpg",
+    "size": 341297,
+    "sw": 1080,
+    "w": 1333
+  },
+  "neo/totebag-neo.jpg": {
+    "size": 487399,
+    "s": "web/totebag-neo-jpg-s.jpg",
+    "w": 1030,
+    "h": 1333,
+    "sw": 1030,
+    "l": "web/totebag-neo-jpg-l.jpg"
+  },
+  "neo/logo.mp4": {
+    "size": 475245,
+    "s": "web/logo-mp4-s.jpg",
+    "w": 1080,
+    "h": 1350
+  },
+  "neo/img-9814.jpg": {
+    "size": 1271561,
+    "s": "web/img-9814-jpg-s.jpg",
+    "w": 1500,
+    "h": 2000,
+    "sw": 1080,
+    "l": "web/img-9814-jpg-l.jpg"
   }
 }

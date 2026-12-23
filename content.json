@@ -38,7 +38,7 @@
 		},
 		"video": "video/parkour.mp4",
 		"caption": {
-			"es": "En mi descanso viendo The Office",
+			"es": "Michael Scott soy yo",
 			"en": "Find me watching The Office on my break"
 		}
 	},
@@ -221,37 +221,16 @@
 			"tags": [
 				"Branding"
 			],
-			"credits": {
-				"es": [
-					[
-						"Software",
-						"Illustrator"
-					],
-					[
-						"Producción del merch",
-						"Fibras recicladas, algodón y plástico"
-					]
-				],
-				"en": [
-					[
-						"Software",
-						"Illustrator"
-					],
-					[
-						"Merch production",
-						"Recycled fibers, cotton and plastic"
-					]
-				]
-			},
 			"folder": "neo",
 			"media": [
+				"logo.mp4",
+				"Neo-2.jpg",
 				{
 					"src": "Neo-3.jpg",
 					"wide": true,
 					"slider": false
 				},
 				"taller-neo.mp4",
-				"Neo-2.jpg",
 				"Neo-PF-03.jpg",
 				{
 					"src": "Neo-PF-01.jpg",
@@ -262,7 +241,9 @@
 					"wide": true
 				},
 				"Neo-PF-02.jpg",
-				"Neo-PF-04.jpg"
+				"totebag-neo.jpg",
+				"Neo-PF-04.jpg",
+				"img-9814.jpg"
 			]
 		},
 		{
