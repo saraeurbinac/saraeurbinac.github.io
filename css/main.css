@@ -333,18 +333,24 @@ html.is-scrubbing, html.is-scrubbing * { cursor: ew-resize !important; user-sele
 .mobile-device #cursor { display: none;}
 
 
-/* -- Nombre y etiquetas junto al ratón (slider de Work, js/hover-tags.js): una píldora con el nombre y, debajo, las etiquetas
-	.is-in: se ve. El sitio (transform) lo pone el JS en .hover-tags; la entrada y la salida, .hover-tags-box.
+/* -- Nombre y etiquetas junto al ratón (slider de Work, js/hover-tags.js): un bloque con el nombre y, debajo, un tag que rota
+	.is-in: se ven. El sitio (transform) lo pone el JS en .hover-tags; la entrada y la salida, .hover-tags-box.
+	.hover-tags-txt: una por etiqueta, una encima de otra. .is-current: la que se ve; .is-out: la que se va (hacia arriba). Las demás esperan debajo.
 */
 .hover-tags { position: fixed; top: 0; left: 0; z-index: 9998; width: max-content; pointer-events: none; will-change: transform;}
-.hover-tags-box { padding: 1rem var(--unit-4); border-radius: 1.8rem; background-color: var(--c-black); color: #bbb; font-size: var(--txt-h6); line-height: 1.2em; text-align: center; white-space: nowrap; opacity: 0; transform: scale(.01); transform-origin: center bottom; transition: opacity .2s var(--bezier), transform .2s var(--bezier);}
+.hover-tags-box { display: flex; flex-direction: column; align-items: center; gap: var(--unit); white-space: nowrap; opacity: 0; transform: scale(.01); transform-origin: center bottom; transition: opacity .2s var(--bezier), transform .2s var(--bezier);}
 .hover-tags.is-in .hover-tags-box { opacity: 1; transform: scale(1);}
-.hover-tags-box > span { display: block;}
-.hover-tags-title { color: var(--c-white);}
-.hover-tags-title + .hover-tags-line { margin-top: var(--unit);}
+.hover-tags-title { padding: var(--unit-2) var(--unit-4); border-radius: var(--unit-10); background-color: var(--c-black); color: var(--c-white); font-size: var(--txt-h6); line-height: 1.2em;}
+.hover-tags-tag { display: grid; grid-template-columns: 100%; padding: var(--unit-2); border-radius: var(--unit); background-color: var(--c-white); overflow: hidden; transition: width .4s var(--bezier);}
+.hover-tags-txt { grid-area: 1 / 1; justify-self: center; width: max-content; transform: translateY(calc(100% + var(--unit-2)));}
+.hover-tags-txt.is-current { transform: translateY(0); transition: transform .4s var(--bezier);}
+.hover-tags-txt.is-out { transform: translateY(calc(-100% - var(--unit-2))); transition: transform .4s var(--bezier);}
 .mobile-device .hover-tags { display: none;}
 @media (prefers-reduced-motion: reduce) {
-	.hover-tags-box { transition: none;}
+	.hover-tags-box,
+	.hover-tags-tag,
+	.hover-tags-txt.is-current,
+	.hover-tags-txt.is-out { transition: none;}
 }
 
 
