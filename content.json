@@ -142,7 +142,8 @@
 			"media": [
 				{
 					"src": "Neo-3.jpg",
-					"wide": true
+					"wide": true,
+					"slider": false
 				},
 				"taller-neo.mp4",
 				"Neo-2.jpg",
@@ -345,7 +346,10 @@
 					"src": "animacionfinal.mp4",
 					"slider": false
 				},
-				"fotosfinales.jpg",
+				{
+					"src": "fotosfinales.jpg",
+					"slider": false
+				},
 				{
 					"src": "chacao-02-3.jpg",
 					"slider": false
