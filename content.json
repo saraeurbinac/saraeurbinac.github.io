@@ -23,15 +23,17 @@
 	"contact": {
 		"text": {
 			"es": [
-				"Di hola :)"
+				"Si te gusta mi trabajo, escríbeme :)",
+				"Y no dudes en mandarme un meme (el trabajo también debería que ser divertido)"
 			],
 			"en": [
-				"Say hi :)"
+				"If you like my work, say hi :)",
+				"And don’t hesitate to send a meme (work should also be fun)"
 			]
 		},
 		"email": "saraeurbinac@gmail.com",
 		"emailLabel": {
-			"es": "Escríbeme",
+			"es": "Mi correo aquí",
 			"en": "Email me"
 		},
 		"dm": "",
@@ -41,8 +43,8 @@
 		},
 		"video": "video/parkour.mp4",
 		"caption": {
-			"es": "Michael Scott soy yo",
-			"en": "Michael Scott is me"
+			"es": "En mi descanso viendo The Office",
+			"en": "Find me watching The Office on my break"
 		}
 	},
 	"projects": [
@@ -56,12 +58,12 @@
 			"year": "2025",
 			"description": {
 				"es": [
-					"9.132.000 es un proyecto editorial y fotográfico en el que exploro la diáspora venezolana en Madrid desde una mirada íntima y humana. A través de retratos, testimonios personales y material de archivo, el proyecto busca transformar una estadística masiva en historias individuales, dando rostro y voz a quienes han migrado.",
-					"La propuesta toma la forma de una caja que contiene sobres dedicados a cada participante. Al abrirlos, el lector accede a publicaciones diseñadas como archivos personales, con fotografías, textos y diapositivas que invitan a una lectura lenta y reflexiva. El proyecto usa el diseño como herramienta narrativa para reflexionar sobre la identidad, la adaptación y la reconstrucción, creando una conexión cercana entre la persona migrante y quien mira."
+					"9.132.000 es un proyecto editorial y fotográfico en el que exploro la diáspora venezolana en Madrid desde una mirada humana. A través de retratos, testimonios personales y material de archivo, el proyecto busca transformar una estadística masiva en historias individuales, dando cara y voz a quienes han migrado.",
+					"El proyecto se presenta en una caja que contiene sobres dedicados a cada protagonista. El acto de abrir el sobre es parte de hacer visible\nal migrante. El individuo deja de ser un número\ny se convierte en una persona con nombre que\nempieza a contar su historia. Cada sobre contiene en su interior una publicación que relata la historia de la persona migrante a la\nque representa. Estas publicaciones son el centro\ndel proyecto. Son el espacio donde el proceso\nmigratorio se humaniza: donde aparecen los\nnombres, los gestos, los recuerdos y los afectos\nque componen cada historia. Cada fotografía funciona como una pieza de memoria que permite entender mejor el trayecto, la reconstrucción y la identidad de cada persona."
 				],
 				"en": [
-					"9.132.000 is an editorial and photographic project in which I explore the Venezuelan diaspora in Madrid from an intimate and human perspective. Through portraits, personal testimonies and archival material, the project seeks to transform a massive statistic into individual stories, giving a face and a voice to those who have migrated.",
-					"The proposal takes the form of a box containing envelopes dedicated to each participant. When opened, the reader accesses publications designed as personal archives, including photographs, texts and slides that invite slow and reflective reading. The project uses design as a narrative tool to reflect on identity, adaptation and reconstruction, creating a close connection between the migrant and the viewer."
+					"9,132,000 is an editorial and photographic project in which I explore the Venezuelan diaspora in Madrid from a human perspective. Through portraits, personal testimonies and archival material, it sets out to turn a massive statistic into individual stories, giving a face and a voice to those who have migrated.",
+					"The project is presented as a box containing an envelope for each participant. Opening an envelope is part of making the migrant visible: the person stops being a number and becomes someone with a name, who begins to tell their story. Inside, a publication tells the story of the migrant that envelope represents. These publications are the core of the project, the space where the migration process is humanized, with the names, gestures, memories and loved ones that make up each story. Each photograph works as a piece of memory that helps us better understand each person's journey, reconstruction and identity."
 				]
 			},
 			"tags": [
@@ -132,6 +134,24 @@
 					"src": "9-132-000-67.jpg",
 					"wide": true
 				}
+			],
+			"mediaS": [
+				"caja.jpg",
+				"9-132-000-75.jpg",
+				"9-132-000-09.jpg",
+				"9-132-000-07.jpg",
+				"9-132-000-30.jpg",
+				"9-132-000-34.jpg",
+				"9-132-000-31.jpg",
+				"9-132-000-24.jpg",
+				"9-132-000-71.jpg",
+				"9132000-publicaciones-2.mp4",
+				"9-132-000-38.jpg",
+				"9-132-000-40.jpg",
+				"9-132-000-48.jpg",
+				"9-132-000-65.jpg",
+				"9-132-000-59.jpg",
+				"9-132-000-67.jpg"
 			]
 		},
 		{
@@ -144,9 +164,9 @@
 			"year": "2026",
 			"description": {
 				"es": [
-					"Point of Reference Studio es un estudio multidisciplinar con sede en Madrid que trabaja en cuatro continentes con clientes que creen en el poder del buen diseño.",
-					"En este proyecto, la identidad del estudio se construye con el movimiento. En la home, unas flechas en 3D, como la del logo, forman el nombre POR. Cuando el cursor se acerca, se dispersan y después encuentran el camino de vuelta. La misma idea recorre el resto de la web. Los títulos aparecen palabra a palabra, el logo se reescribe con el nombre de cada sección mientras cargan las páginas y las imágenes de los proyectos se despliegan al pasar el ratón. Los elementos se ensamblan y se colocan en su sitio constantemente, y le dan a la web el espíritu experimental del estudio.",
-					"Proyecto realizado en PUM! Estudio",
+					"Point of Reference Studio es un estudio multidisciplinar con sede en Madrid que trabaja en cuatro continentes con clientes que apuestan por el poder del buen diseño.",
+					"En este proyecto, el movimiento es la forma en que se arma la identidad del estudio. En la home, flechas en 3D, como la del logo, componen el nombre POR. Cuando el cursor se acerca, se dispersan y luego encuentran el camino de vuelta. La misma idea recorre el resto de la web: los títulos suben a la vista palabra por palabra, el logo se reescribe con el nombre de cada sección al cargar las páginas y las imágenes de los proyectos se despliegan al pasar el cursor. Los elementos se arman y se acomodan constantemente, y le dan a la web el espíritu experimental del estudio.",
+					"Proyecto hecho en PUM! Estudio",
 					"<a href=\"https://pointofreference.studio/\">Ir a la web</a>"
 				],
 				"en": [
@@ -260,8 +280,8 @@
 			"year": "2023",
 			"description": {
 				"es": [
-					"Capsa es un proyecto conceptual que explora cómo nos comportamos los seres humanos dentro y fuera de nuestra zona de confort. A través de una colección cápsula de dos prendas, el proyecto simboliza estos estados opuestos: una pieza representa la calma y la seguridad de permanecer en la zona de confort, mientras que la otra refleja la ansiedad y la rigidez que se sienten al salir de ella. Muestra cómo chocan estos dos mundos cuando se rompe la barrera entre lo familiar y lo desconocido.",
-					"La colección juega con elementos gráficos, imágenes y formatos físicos para crear ritmo y contraste, y usa el texto lineal para generar continuidad visual, inspirada en el lenguaje de las lonas publicitarias."
+					"Capsa es un proyecto conceptual que explora cómo el ser humano se comporta dentro y fuera de su zona de confort. A través de una colección cápsula de dos prendas, el proyecto simboliza estos dos estados opuestos: una prenda representa la calma y seguridad de estar dentro de la zona de confort, mientras que la otra refleja la ansiedad y rigidez que se experimenta al salir de ella. Muestra cómo estos dos mundos colisionan cuando se rompe la barrera que separa lo familiar de lo desconocido.",
+					"La colección juega con elementos gráficos, imágenes y formatos físicos para crear ritmo y contraste, utilizando texto lineal para generar continuidad visual, inspirándose en el estilo de banners publicitarios."
 				],
 				"en": [
 					"Capsa is a conceptual project that explores how human beings behave inside and outside their comfort zone. Through a capsule collection of two garments, the project symbolizes these opposing states: one piece represents the calm and security of staying within the comfort zone, while the other reflects the anxiety and rigidity experienced when stepping outside of it. It shows how these two worlds collide when the barrier between the familiar and the unknown is broken.",
@@ -331,7 +351,7 @@
 			"year": "2022",
 			"description": {
 				"es": [
-					"Resourcied es una plataforma innovadora para diseñadores que reúne una gran variedad de mockups editoriales en distintos tamaños y tipos de encuadernación. Su objetivo es ayudarles a presentar su trabajo de forma realista y profesional.",
+					"Resourcied es una plataforma para diseñadores que reúne una gran variedad de mockups editoriales en distintos tamaños y tipos de encuadernación. Su objetivo es ayudarles a presentar su trabajo de forma realista y profesional.",
 					"La plataforma funciona como un banco de recursos visuales, con archivos .psd que cualquier persona puede utilizar.",
 					"<a href=\"https://resourcied.cargo.site/\">Ir a la web</a>"
 				],
@@ -476,9 +496,9 @@
 			"year": "2026",
 			"description": {
 				"es": [
-					"Museo Migrante Migrante es un proyecto artístico itinerante y participativo dirigido por la artista Angélica Dass para recopilar, preservar y activar memorias migrantes en España. A través de retratos, testimonios personales y objetos significativos, construye un archivo vivo que presenta la diversidad de los recorridos migratorios como parte de nuestra realidad social y cultural.",
-					"La animación recibe una atención especial en este proyecto. En la home, una cuadrícula con todas las historias del archivo sigue al cursor y revela una parte distinta de la colección según se mueve por la pantalla. En la lista del archivo, un bloque azul se desliza entre las entradas y se ajusta a la altura de cada una cuando el cursor pasa por encima. Los iconos y el menú también están animados, hasta el más mínimo detalle. Todo ello hace que explorar el archivo se sienta como recorrer una colección de recuerdos.",
-					"Proyecto realizado en PUM! Estudio",
+					"Museo Migrante Migrante es un proyecto artístico, itinerante y participativo impulsado por la artista Angélica Dass para recoger, preservar y activar las memorias migrantes en España. A través de retratos, testimonios personales y objetos significativos, construye un archivo vivo que presenta la diversidad de las trayectorias migratorias como parte de nuestra realidad social y cultural.",
+					"En este proyecto se presta especial atención a la animación. En la home, una cuadrícula con todas las historias del archivo sigue al cursor y va mostrando una parte distinta de la colección a medida que se mueve por la pantalla. En la lista del archivo, un bloque azul se desliza entre las entradas y se ajusta a la altura de cada una cuando el cursor pasa por encima. Los iconos y el menú también están animados, hasta en el más mínimo detalle. Estos detalles hacen que explorar el archivo se sienta como recorrer una colección de memorias.",
+					"Proyecto hecho en PUM! Estudio",
 					"<a href=\"https://museomigrantemigrante.es/\">Ir a la web</a>"
 				],
 				"en": [
@@ -527,12 +547,12 @@
 			"year": "2024",
 			"description": {
 				"es": [
-					"Caracas Print es un proyecto experimental en el que exploro distintas técnicas de impresión para retratar mi ciudad natal. A partir de mis propias fotografías, desarrollé dos impresiones de Caracas a cuatro tintas, usando serigrafía y risografía para dar vida a cada escena. El proyecto juega con el poder del color y la superposición. Construidas con tintas planas, las imágenes toman forma poco a poco a medida que las capas se mezclan, una sobre otra.",
-					"También hice tarjetas en risografía como homenaje al icónico suelo que Carlos Cruz-Diez diseñó para el aeropuerto de Maiquetía. Sus líneas verticales superpuestas son un guiño a un espacio y una obra que capturan la esencia visual y cultural de Venezuela."
+					"Caracas Print es un proyecto experimental en el que exploro diferentes técnicas de impresión para representar mi ciudad natal. A través de imágenes propias, he trabajado el tema de Caracas en dos cuatricromías, utilizando serigrafía y risografía para dar vida a cada escena. La intención detrás de este proyecto es aprovechar el poder del color y la superposición: usando colores planos, consigo crear imágenes vibrantes que cobran forma al mezclarse capa por capa.",
+					"Además, incluí una serie de tarjetas en risografía como homenaje al icónico diseño del piso del Aeropuerto Maiquetía, obra de Carlos Cruz-Diez. Es un guiño a un espacio y una obra que capturan la esencia visual y cultural de Venezuela."
 				],
 				"en": [
-					"Caracas Print is an experimental project in which I explore different printing techniques to portray my hometown. Working from my own photographs, I developed two four-color prints of Caracas, using screen printing and risography to bring each scene to life. The project plays with the power of color and overlay. Built from flat inks, the images take shape gradually as the layers mix, one over another.",
-					"I also made risograph cards as a tribute to Carlos Cruz-Diez's iconic floor design at Maiquetía Airport. Their overlapping vertical lines nod to a space and an artwork that capture the visual and cultural essence of Venezuela."
+					"Caracas Print is an experimental project in which I explore different printing techniques to portray my hometown. Working from my own images, I developed two four-color prints on the theme of Caracas, using screen printing and risography to bring each scene to life. The aim of the project is to take advantage of the power of color and overlay: working with flat colors, I build vibrant images that take shape as the layers mix, one on top of another.",
+					"I also included a series of risograph cards as a tribute to the iconic floor design at Maiquetía Airport, by Carlos Cruz-Diez. It is a nod to a space and an artwork that capture the visual and cultural essence of Venezuela."
 				]
 			},
 			"tags": [
@@ -576,12 +596,12 @@
 			"year": "2026",
 			"description": {
 				"es": [
-					"Basura o Riqueza es el primer libro de Gabriel Santana, fundador de Taller Neo, un centro de reciclaje en Caracas. No es un libro sobre reciclaje sino sobre decisiones, y sobre cómo la forma en que miramos los errores, las crisis y los fracasos puede cambiar lo que hacemos con ellos. El autor se lo dedica a su padre.",
-					"La portada parte de un dibujo que Gabriel hizo a los dos años, en el que lo retrata. A partir de una fotografía de ese dibujo, extraje los trazos y los mantuve intactos. Los trazos amarillos, azules y verdes crecen por la portada, el lomo y la contraportada, como un guiño al dibujo más que como una reproducción literal. Una tipografía grotesca, condensada y en negrita contrasta con los trazos libres y se mantiene legible sobre los colores. Como en el libro, algo que se guardó del pasado encuentra un nuevo propósito."
+					"Basura o Riqueza es el primer libro de Gabriel Santana, fundador de Taller Neo, un centro de reciclaje en Caracas. No es un libro sobre reciclaje, sino sobre decisiones: sobre cómo la forma en que miramos los errores, las crisis y los fracasos puede cambiar lo que hacemos con ellos.",
+					"El autor dedica el libro a su papá. La portada parte de un dibujo, un retrato de su papá, que Gabriel hizo a los dos años. A partir de una fotografía de ese dibujo, extraje los trazos y los dejé intactos. Los trazos amarillos, azules y verdes se extienden por la portada, el lomo y la contraportada, como un guiño al dibujo y no como una reproducción literal. Una tipografía grotesca condensada y contundente contrasta con la libertad de los trazos y se mantiene legible sobre los colores. Igual que en el libro, algo que se guardó del pasado encuentra un nuevo propósito."
 				],
 				"en": [
-					"Basura o Riqueza is the first book by Gabriel Santana, founder of Taller Neo, a recycling center in Caracas. It is not a book about recycling but about decisions, and about how the way we look at mistakes, crises and failures can change what we do with them. The author dedicates it to his father.",
-					"The cover begins with a drawing Gabriel made at the age of two, in which he portrays him. From a photograph of that drawing, I extracted the brushstrokes and kept them untouched. The yellow, blue and green strokes grow across the front, spine and back cover, as a nod to the drawing rather than a literal reproduction. A bold, condensed grotesque typeface contrasts with the free strokes and stays legible over the colors. As in the book, something kept from the past finds a new purpose."
+					"Basura o Riqueza is the first book by Gabriel Santana, founder of Taller Neo, a recycling center in Caracas. It is not a book about recycling but about decisions, and about how the way we look at mistakes, crises and failures can change what we do with them.",
+					"The author dedicates it to his father. The cover begins with a drawing (a portrait) of his father Gabriel made at the age of two. From a photograph of that drawing, I extracted the brushstrokes and kept them untouched. The yellow, blue and green strokes grow across the front, spine and back cover, as a nod to the drawing rather than a literal reproduction. A bold, condensed grotesque typeface contrasts with the free strokes and stays legible over the colors. As in the book, something kept from the past finds a new purpose."
 				]
 			},
 			"tags": [
@@ -712,7 +732,7 @@
 			"en": "From Caracas, Venezuela"
 		},
 		"header.based": {
-			"es": "Vivo en Madrid, España",
+			"es": "Estoy en Madrid, España",
 			"en": "Based in Madrid, Spain"
 		},
 		"nav.about": {
@@ -736,7 +756,7 @@
 			"en": "Close"
 		},
 		"play.text": {
-			"es": "¡escribe!",
+			"es": "¡escribe aquí!",
 			"en": "type here!"
 		},
 		"play.hint-text": {
